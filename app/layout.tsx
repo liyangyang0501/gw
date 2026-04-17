@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import "./globals.css";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import { AuthProvider } from "@/components/AuthProvider";
+import { PostHogTelemetry } from "@/components/PostHogProvider";
 import { PWAInit } from "@/components/PWAInit";
 
 export const metadata: Metadata = {
@@ -43,6 +45,13 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <AuthProvider>
           <LocaleProvider>{children}</LocaleProvider>
+          {/* Side-effect-only. PostHog init + identify + pageview. Kept
+              outside the app tree + behind Suspense (it uses
+              useSearchParams) so page HTML isn't suspended on the
+              server and hydration matches cleanly. */}
+          <Suspense fallback={null}>
+            <PostHogTelemetry />
+          </Suspense>
         </AuthProvider>
         <PWAInit />
       </body>

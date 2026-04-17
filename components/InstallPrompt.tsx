@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useLocale } from "./LocaleProvider";
 import {
@@ -11,6 +11,14 @@ import {
   markInstalled,
   type BeforeInstallPromptEvent,
 } from "@/lib/pwa";
+import { track } from "@/lib/analytics";
+
+function detectPlatform(): "ios" | "android" | "other" {
+  if (typeof navigator === "undefined") return "other";
+  if (isIOS()) return "ios";
+  if (/android/i.test(navigator.userAgent)) return "android";
+  return "other";
+}
 
 // Bottom-sheet-style install prompt. Renders nothing unless:
 // - the app isn't already installed (standalone), AND
@@ -26,6 +34,7 @@ export function InstallPrompt({ triggered }: { triggered: boolean }) {
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
   const [eligible, setEligible] = useState(false);
+  const shownTrackedRef = useRef(false);
 
   useEffect(() => {
     if (isStandalone()) return;
@@ -59,14 +68,24 @@ export function InstallPrompt({ triggered }: { triggered: boolean }) {
 
   const open = triggered && eligible;
 
+  // Fire once per session when the sheet actually becomes visible.
+  useEffect(() => {
+    if (!open || shownTrackedRef.current) return;
+    shownTrackedRef.current = true;
+    track("install_prompt_shown", { platform: detectPlatform() });
+  }, [open]);
+
   async function handleInstall() {
     if (!deferredPrompt) return;
     await deferredPrompt.prompt();
     const { outcome } = await deferredPrompt.userChoice;
+    const platform = detectPlatform();
     if (outcome === "accepted") {
       markInstalled();
+      track("install_accepted", { platform });
     } else {
       markInstallDismissed();
+      track("install_dismissed", { platform });
     }
     setDeferredPrompt(null);
     setEligible(false);
@@ -74,6 +93,7 @@ export function InstallPrompt({ triggered }: { triggered: boolean }) {
 
   function handleDismiss() {
     markInstallDismissed();
+    track("install_dismissed", { platform: detectPlatform() });
     setEligible(false);
   }
 

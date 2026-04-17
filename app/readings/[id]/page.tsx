@@ -223,6 +223,7 @@ export default function ReadingDetailPage() {
           readingId={id}
           open={shareOpen}
           onClose={() => setShareOpen(false)}
+          source="detail_page"
         />
       )}
     </>
