@@ -22,6 +22,7 @@ import {
   retellReading,
   insertMessage,
 } from "@/lib/db/readings";
+import { track, spreadProps } from "@/lib/analytics";
 
 type Phase = "compose" | "shuffling" | "revealing" | "reading";
 
@@ -67,6 +68,8 @@ export default function NewReading() {
     const drawn = drawThree();
     const q = question.trim();
 
+    track("reading_started", { locale, question_length: q.length });
+
     setSpread(drawn);
     setReadingLocale(null); // new reading will use current locale when it fires
     setInterpText("");
@@ -97,6 +100,9 @@ export default function NewReading() {
     // Retell rewrites the OPENING reading; the follow-up chat is reset too
     // since the new opening is a different voice/length and any prior
     // follow-ups were written against the old version.
+    if (readingLocale && readingLocale !== locale) {
+      track("retell_used", { from_locale: readingLocale, to_locale: locale });
+    }
     setInterpText("");
     setTextComplete(false);
     setMessages([]);
@@ -123,6 +129,16 @@ export default function NewReading() {
     setChatStreamText("");
     setChatStreaming(true);
 
+    // Turn index for analytics: counts "user turns in this chat so far",
+    // i.e. 1 for the first follow-up, 2 for the second, etc.
+    const turnIndex = messages.filter((m) => m.role === "user").length + 1;
+    const effectiveLocale = readingLocale ?? locale;
+    track("followup_sent", {
+      locale: effectiveLocale,
+      message_length: text.length,
+      turn_index: turnIndex,
+    });
+
     // Persist the user message now — even if the assistant stream fails
     // later, we still want to remember what the user said.
     const rid = readingIdRef.current;
@@ -130,6 +146,7 @@ export default function NewReading() {
       insertMessage(supabase, rid, { role: "user", content: text });
     }
 
+    const streamStarted = Date.now();
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
@@ -137,7 +154,7 @@ export default function NewReading() {
         body: JSON.stringify({
           question,
           spread,
-          locale: readingLocale ?? locale,
+          locale: effectiveLocale,
           history: historyForApi,
         }),
       });
@@ -163,6 +180,13 @@ export default function NewReading() {
       setMessages((m) => [...m, { role: "assistant", content: acc }]);
       setChatStreamText("");
       setChatStreaming(false);
+
+      track("followup_completed", {
+        locale: effectiveLocale,
+        reply_length: acc.length,
+        turn_index: turnIndex,
+        stream_duration_ms: Date.now() - streamStarted,
+      });
 
       // Persist Luna's reply.
       if (rid) {
@@ -223,6 +247,7 @@ export default function NewReading() {
     if (phase !== "reading" || !spread || readingLocale === null) return;
     const wasRetell = hasOpeningRef.current;
     const ac = new AbortController();
+    const streamStarted = Date.now();
     (async () => {
       try {
         const res = await fetch("/api/reading", {
@@ -234,6 +259,7 @@ export default function NewReading() {
         if (!res.ok || !res.body) {
           setInterpText(t("reading.error.network"));
           setTextComplete(true);
+          track("reading_failed", { locale: readingLocale, reason: "network" });
           return;
         }
         const reader = res.body.getReader();
@@ -247,6 +273,13 @@ export default function NewReading() {
         }
         setTextComplete(true);
         hasOpeningRef.current = true;
+
+        track("reading_completed", {
+          locale: readingLocale,
+          interpretation_length: acc.length,
+          stream_duration_ms: Date.now() - streamStarted,
+          ...spreadProps(spread),
+        });
 
         // Persist to Supabase. Retell overwrites + clears messages;
         // first-time completion finalizes the pending row.
@@ -262,6 +295,10 @@ export default function NewReading() {
         if ((err as { name?: string })?.name === "AbortError") return;
         setInterpText(t("reading.error.interrupted"));
         setTextComplete(true);
+        track("reading_failed", {
+          locale: readingLocale,
+          reason: "interrupted",
+        });
       }
     })();
     return () => ac.abort();
@@ -322,6 +359,7 @@ export default function NewReading() {
           readingId={readingIdRef.current}
           open={shareOpen}
           onClose={() => setShareOpen(false)}
+          source="reading_flow"
         />
       )}
     </>

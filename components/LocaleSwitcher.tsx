@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLocale, LOCALES } from "./LocaleProvider";
 import type { Locale } from "@/lib/i18n";
+import { track } from "@/lib/analytics";
 
 const NAMES: Record<Locale, { short: string; long: string }> = {
   en: { short: "EN", long: "English" },
@@ -74,6 +75,9 @@ export function LocaleSwitcher() {
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
+                      if (l !== locale) {
+                        track("language_switched", { from: locale, to: l });
+                      }
                       setLocale(l);
                       setOpen(false);
                     }}

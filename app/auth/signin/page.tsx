@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Wordmark } from "@/components/Wordmark";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { useAuth } from "@/components/AuthProvider";
 import { useLocale } from "@/components/LocaleProvider";
+import { track } from "@/lib/analytics";
 
 export default function SignInPage() {
   const { t } = useLocale();
@@ -15,6 +16,11 @@ export default function SignInPage() {
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Fire once per landing on this page
+  useEffect(() => {
+    track("signin_started", {});
+  }, []);
 
   const canSubmit =
     email.trim().length > 3 && email.includes("@") && !submitting;
@@ -30,6 +36,7 @@ export default function SignInPage() {
       setError(err);
       return;
     }
+    track("signin_sent", {});
     setSent(true);
   }
 

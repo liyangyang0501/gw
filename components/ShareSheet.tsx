@@ -3,11 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useLocale } from "./LocaleProvider";
+import { track } from "@/lib/analytics";
 
 type Props = {
   readingId: string;
   open: boolean;
   onClose: () => void;
+  /** Which page opened this sheet — used as an analytics property. */
+  source: "reading_flow" | "detail_page";
 };
 
 // Bottom-sheet for sharing a reading as a 9:16 image.
@@ -16,8 +19,10 @@ type Props = {
 // - Revokes the blob URL on unmount to avoid leaking memory
 // - Native share path tries `navigator.share({ files })` first (iOS/Android
 //   where supported), falls back to download
-export function ShareSheet({ readingId, open, onClose }: Props) {
-  const { t } = useLocale();
+export function ShareSheet({ readingId, open, onClose, source }: Props) {
+  const { t, locale } = useLocale();
+  // Guard so share_opened fires once per open, not on every re-render
+  const openedTrackedFor = useRef<string | null>(null);
   const [state, setState] = useState<
     | { kind: "idle" }
     | { kind: "loading" }
@@ -30,6 +35,14 @@ export function ShareSheet({ readingId, open, onClose }: Props) {
 
   useEffect(() => {
     if (!open) return;
+
+    // Track share_opened once per (readingId, open) pair.
+    const openKey = `${readingId}:${source}`;
+    if (openedTrackedFor.current !== openKey) {
+      openedTrackedFor.current = openKey;
+      track("share_opened", { source, locale });
+    }
+
     if (state.kind === "loading") return;
     if (state.kind === "ready" && loadedForRef.current === readingId) return;
 
@@ -41,7 +54,10 @@ export function ShareSheet({ readingId, open, onClose }: Props) {
         const res = await fetch(`/api/share/${readingId}/og`, {
           signal: ac.signal,
         });
-        if (!res.ok) throw new Error("share image " + res.status);
+        if (!res.ok) {
+          track("share_generate_failed", { locale, status: res.status });
+          throw new Error("share image " + res.status);
+        }
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
         loadedForRef.current = readingId;
@@ -54,7 +70,12 @@ export function ShareSheet({ readingId, open, onClose }: Props) {
 
     return () => ac.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, readingId]);
+  }, [open, readingId, source]);
+
+  // Reset the "opened" marker when the sheet closes so reopening fires again.
+  useEffect(() => {
+    if (!open) openedTrackedFor.current = null;
+  }, [open]);
 
   // Cleanup object URLs when this component unmounts for good.
   useEffect(() => {
@@ -77,6 +98,7 @@ export function ShareSheet({ readingId, open, onClose }: Props) {
 
   function handleDownload() {
     if (state.kind !== "ready") return;
+    track("share_downloaded", { locale });
     const a = document.createElement("a");
     a.href = state.url;
     a.download = `noctua-reading-${readingId.slice(0, 8)}.png`;
@@ -102,8 +124,10 @@ export function ShareSheet({ readingId, open, onClose }: Props) {
       navigator.canShare({ files: [file] });
     try {
       if (canShareFiles) {
+        track("share_native", { locale });
         await navigator.share(payload);
       } else if (typeof navigator !== "undefined" && "share" in navigator) {
+        track("share_native", { locale });
         // Fallback: share without files (browser may pop up without the image)
         await navigator.share({
           title: payload.title,

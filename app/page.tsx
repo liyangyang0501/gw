@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Wordmark } from "@/components/Wordmark";
 import { TarotCard } from "@/components/TarotCard";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
@@ -9,6 +9,7 @@ import { UserMenu } from "@/components/UserMenu";
 import { useLocale } from "@/components/LocaleProvider";
 import { CARDS, cardName } from "@/lib/tarot";
 import type { TKey } from "@/lib/i18n";
+import { track } from "@/lib/analytics";
 
 // Deterministic "tonight's card" — same card all day, rotates daily.
 function tonightsCard() {
@@ -24,6 +25,14 @@ export default function Home() {
   const quoteKey = (`quote.${nightly.id}` as TKey);
   const quote =
     t(quoteKey) === quoteKey ? t("quote.default") : t(quoteKey);
+
+  // Fire once per session per locale. Reloads count as a new landing view.
+  useEffect(() => {
+    track("landing_viewed", { locale });
+    // Intentionally only on mount — we don't want to count a locale
+    // switch as a new landing; that has its own event.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <>
