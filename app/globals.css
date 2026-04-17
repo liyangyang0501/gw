@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Redaction&family=Alegreya:ital,wght@0,400..900;1,400..900&family=Alegreya+Sans:ital,wght@0,300..900;1,300..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Redaction&family=Alegreya:ital,wght@0,400..900;1,400..900&family=Alegreya+Sans:ital,wght@0,300..900;1,300..900&family=Noto+Serif+SC:wght@400;500;600;700&family=ZCOOL+XiaoWei&family=Ma+Shan+Zheng&display=swap");
+@import url("https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css");
 @import "tailwindcss";
 
 @theme {
@@ -16,6 +17,15 @@
   --font-display: "Redaction", "Libre Caslon Text", ui-serif, Georgia, serif;
   --font-body: "Alegreya", ui-serif, Georgia, serif;
   --font-label: "Alegreya Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Alegreya", ui-serif, Georgia, serif;
+}
+
+/* Chinese locale: remap font tokens so Tailwind utilities follow */
+html[lang="zh"] {
+  --font-display: "ZCOOL XiaoWei", "Redaction", "Noto Serif SC", ui-serif, Georgia, serif;
+  --font-body: "Noto Serif SC", "Alegreya", ui-serif, Georgia, serif;
+  --font-label: "ZCOOL XiaoWei", "Alegreya Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "LXGW WenKai", "Noto Serif SC", ui-serif, serif;
 }
 
 :root {
@@ -65,9 +75,16 @@ body::after {
   );
 }
 
-main, header, section, footer, article {
+main, section, footer, article {
   position: relative;
   z-index: 2;
+}
+
+/* Header sits above page sections so dropdowns/menus inside it are never
+   clipped by the hero card, blur glows, or other stacking-context traps. */
+header {
+  position: relative;
+  z-index: 40;
 }
 
 .font-display {
@@ -75,10 +92,51 @@ main, header, section, footer, article {
   letter-spacing: -0.01em;
 }
 
+.font-body {
+  font-family: var(--font-body);
+}
+
 .font-label {
   font-family: var(--font-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+html[lang="zh"] .font-label {
+  letter-spacing: 0.15em;
+  text-transform: none;
+}
+
+/* Luna's letter — handwritten-feel reading body
+   EN: Alegreya italic with subtle letter-spacing
+   ZH: LXGW WenKai (楷体-like, reads like a well-handwritten letter) */
+.letter-body {
+  font-family: var(--font-hand);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+html[lang="zh"] .letter-body {
+  font-style: normal;
+  letter-spacing: 0.03em;
+  line-height: 1.95;
+}
+
+/* Drop cap for Luna's letter — matches landing page "note from Luna" */
+.letter-body .dropcap {
+  font-family: var(--font-display);
+  font-style: italic;
+  float: left;
+  font-size: 3.2rem;
+  line-height: 0.85;
+  padding: 0.35rem 0.55rem 0 0;
+  color: var(--color-amber);
+}
+html[lang="zh"] .letter-body .dropcap {
+  font-family: "Ma Shan Zheng", "ZCOOL XiaoWei", serif;
+  font-style: normal;
+  font-size: 3.6rem;
+  padding: 0.15rem 0.5rem 0 0;
 }
 
 .btn-ink {
@@ -148,6 +206,15 @@ main, header, section, footer, article {
   font-style: italic;
 }
 .journal-input:focus { border-color: var(--color-amber-deep); }
+
+/* Locale switcher dropdown open animation */
+.locale-menu-anim {
+  animation: locale-menu-in 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes locale-menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 ::selection {
   background: var(--color-amber);

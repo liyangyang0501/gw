@@ -1,27 +1,38 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Wordmark } from "@/components/Wordmark";
 import { TarotCard } from "@/components/TarotCard";
+import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { useLocale } from "@/components/LocaleProvider";
 import { drawThree, type DrawnCard } from "@/lib/tarot";
+import type { Locale, TKey } from "@/lib/i18n";
+import { WAITING_MESSAGES } from "@/lib/i18n";
+import type { ChatMessage } from "@/lib/luna-prompt";
 
 type Phase = "compose" | "shuffling" | "revealing" | "reading";
 
-const EXAMPLES = [
-  "I'm stuck between two choices and neither feels right.",
-  "Something's off but I can't name it.",
-  "I keep going back to someone I said I wouldn't.",
-];
-
 export default function NewReading() {
+  const { t, locale } = useLocale();
+
   const [phase, setPhase] = useState<Phase>("compose");
   const [question, setQuestion] = useState("");
   const [spread, setSpread] = useState<DrawnCard[] | null>(null);
   const [flipped, setFlipped] = useState<boolean[]>([false, false, false]);
   const [interpText, setInterpText] = useState("");
   const [textComplete, setTextComplete] = useState(false);
+  // Locale the current reading was generated in (null until first fetch kicks off).
+  // Diverges from `locale` when the user switches language after the reading is done,
+  // which is how we know whether to offer a re-tell.
+  const [readingLocale, setReadingLocale] = useState<Locale | null>(null);
+  // Follow-up conversation after the opening reading. Alternates user/assistant.
+  // Partial assistant text during streaming lives in `chatStreamText` so we
+  // only commit to `messages` once the stream is done.
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [chatStreamText, setChatStreamText] = useState("");
+  const [chatStreaming, setChatStreaming] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const canSubmit = question.trim().length > 5;
@@ -30,7 +41,85 @@ export default function NewReading() {
     if (!canSubmit) return;
     const drawn = drawThree();
     setSpread(drawn);
+    setReadingLocale(null); // new reading will use current locale when it fires
+    setInterpText("");
+    setTextComplete(false);
+    setMessages([]);
+    setChatStreamText("");
+    setChatStreaming(false);
     setPhase("shuffling");
+  }
+
+  function handleRetell() {
+    // Same question, same cards — just ask again in the current locale.
+    // Retell rewrites the OPENING reading; the follow-up chat is reset too
+    // since the new opening is a different voice/length and any prior
+    // follow-ups were written against the old version.
+    setInterpText("");
+    setTextComplete(false);
+    setMessages([]);
+    setChatStreamText("");
+    setChatStreaming(false);
+    setReadingLocale(locale); // triggers the fetch effect
+  }
+
+  async function handleSendFollowup(userText: string) {
+    const text = userText.trim();
+    if (!text || chatStreaming || !spread || !interpText) return;
+
+    // Build the history we'll send to the API: opening reading as the
+    // assistant's first turn, then all completed follow-ups, then the
+    // brand-new user turn we're about to send.
+    const historyForApi: ChatMessage[] = [
+      { role: "assistant", content: interpText },
+      ...messages,
+      { role: "user", content: text },
+    ];
+
+    // Optimistic UI: add user turn to the transcript immediately.
+    setMessages((m) => [...m, { role: "user", content: text }]);
+    setChatStreamText("");
+    setChatStreaming(true);
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question,
+          spread,
+          locale: readingLocale ?? locale,
+          history: historyForApi,
+        }),
+      });
+
+      if (!res.ok || !res.body) {
+        const errMsg = t("reading.error.network");
+        setMessages((m) => [...m, { role: "assistant", content: errMsg }]);
+        setChatStreamText("");
+        setChatStreaming(false);
+        return;
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let acc = "";
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        acc += decoder.decode(value, { stream: true });
+        setChatStreamText(acc);
+      }
+      // Commit the completed stream as a message and clear the partial buffer.
+      setMessages((m) => [...m, { role: "assistant", content: acc }]);
+      setChatStreamText("");
+      setChatStreaming(false);
+    } catch {
+      const errMsg = t("reading.error.interrupted");
+      setMessages((m) => [...m, { role: "assistant", content: errMsg }]);
+      setChatStreamText("");
+      setChatStreaming(false);
+    }
   }
 
   // Phase transitions
@@ -40,7 +129,6 @@ export default function NewReading() {
       return () => clearTimeout(t);
     }
     if (phase === "revealing") {
-      // flip cards sequentially: 0.5s, 1.3s, 2.1s after reveal starts
       const timers = [
         setTimeout(() => setFlipped((f) => [true, f[1], f[2]]), 500),
         setTimeout(() => setFlipped((f) => [f[0], true, f[2]]), 1300),
@@ -51,22 +139,31 @@ export default function NewReading() {
     }
   }, [phase]);
 
-  // Stream Luna's interpretation from the server
+  // On first entering "reading" phase, lock the reading's locale to current.
+  // After that, changing `locale` doesn't trigger a new fetch — user has to opt in
+  // via the "re-tell" button (which sets readingLocale = locale).
   useEffect(() => {
-    if (phase !== "reading" || !spread) return;
+    if (phase === "reading" && readingLocale === null) {
+      setReadingLocale(locale);
+    }
+  }, [phase, locale, readingLocale]);
+
+  // Stream Luna's interpretation from the server.
+  // Fires when phase becomes "reading" and readingLocale is set, or when
+  // readingLocale changes (user requested a re-tell in a different language).
+  useEffect(() => {
+    if (phase !== "reading" || !spread || readingLocale === null) return;
     const ac = new AbortController();
     (async () => {
       try {
         const res = await fetch("/api/reading", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question, spread }),
+          body: JSON.stringify({ question, spread, locale: readingLocale }),
           signal: ac.signal,
         });
         if (!res.ok || !res.body) {
-          setInterpText(
-            "Luna couldn't reach you this time. The line between us went quiet. Give it a minute and try again.",
-          );
+          setInterpText(t("reading.error.network"));
           setTextComplete(true);
           return;
         }
@@ -82,27 +179,29 @@ export default function NewReading() {
         setTextComplete(true);
       } catch (err) {
         if ((err as { name?: string })?.name === "AbortError") return;
-        setInterpText(
-          "Something interrupted the reading. Refresh and try again when you're ready.",
-        );
+        setInterpText(t("reading.error.interrupted"));
         setTextComplete(true);
       }
     })();
     return () => ac.abort();
-  }, [phase, spread, question]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, spread, question, readingLocale]);
 
   return (
     <>
       <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
         <Wordmark />
-        {phase === "compose" && (
-          <Link
-            href="/"
-            className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors"
-          >
-            ← back
-          </Link>
-        )}
+        <div className="flex items-center gap-4">
+          <LocaleSwitcher />
+          {phase === "compose" && (
+            <Link
+              href="/"
+              className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors"
+            >
+              {t("header.back")}
+            </Link>
+          )}
+        </div>
       </header>
 
       <main className="flex-1 px-5 pb-20 mx-auto w-full max-w-[720px]">
@@ -123,12 +222,20 @@ export default function NewReading() {
           {(phase === "revealing" || phase === "reading") && spread && (
             <ReadingView
               key="reading"
+              phase={phase}
               question={question}
               spread={spread}
               flipped={flipped}
               interpText={interpText}
               streaming={phase === "reading" && !textComplete}
               complete={textComplete}
+              locale={locale}
+              readingLocale={readingLocale}
+              onRetell={handleRetell}
+              messages={messages}
+              chatStreamText={chatStreamText}
+              chatStreaming={chatStreaming}
+              onSendFollowup={handleSendFollowup}
             />
           )}
         </AnimatePresence>
@@ -153,6 +260,11 @@ function ComposeView({
   onBegin: () => void;
   textareaRef: React.RefObject<HTMLTextAreaElement | null>;
 }) {
+  const { t } = useLocale();
+  const examples = useMemo(
+    () => [t("compose.example.1"), t("compose.example.2"), t("compose.example.3")],
+    [t],
+  );
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
@@ -162,29 +274,30 @@ function ComposeView({
       className="pt-6 sm:pt-12"
     >
       <p className="font-label text-[10px] text-[var(--color-paper-faint)] mb-5">
-        a new reading
+        {t("compose.kicker")}
       </p>
       <h1
         className="font-display italic text-[var(--color-paper)] leading-[1.05] mb-4"
         style={{ fontSize: "clamp(2rem, 8vw, 3.4rem)" }}
       >
-        What&apos;s on your mind
+        {t("compose.h1.line1")}
         <br />
-        <span style={{ color: "var(--color-amber)" }}>tonight?</span>
+        <span style={{ color: "var(--color-amber)" }}>
+          {t("compose.h1.line2")}
+        </span>
       </h1>
       <p
         className="text-[var(--color-paper-dim)] mb-8 max-w-[40ch]"
         style={{ fontSize: "1.05rem", lineHeight: 1.6 }}
       >
-        Write freely. One sentence is enough. Luna won&apos;t rush you, and she
-        won&apos;t judge the question.
+        {t("compose.intro")}
       </p>
 
       <textarea
         ref={textareaRef}
         value={question}
         onChange={(e) => setQuestion(e.target.value)}
-        placeholder="Start wherever. Even the rambling kind of thought counts."
+        placeholder={t("compose.placeholder")}
         className="journal-input"
         rows={5}
         autoFocus
@@ -192,10 +305,10 @@ function ComposeView({
 
       <div className="mt-6">
         <p className="font-label text-[9px] text-[var(--color-paper-faint)] mb-3">
-          or borrow one
+          {t("compose.borrow")}
         </p>
         <div className="flex flex-col sm:flex-row gap-2">
-          {EXAMPLES.map((ex) => (
+          {examples.map((ex) => (
             <button
               key={ex}
               onClick={() => {
@@ -212,15 +325,11 @@ function ComposeView({
       </div>
 
       <div className="mt-10 flex items-center gap-4 flex-wrap">
-        <button
-          onClick={onBegin}
-          disabled={!canSubmit}
-          className="btn-ink"
-        >
-          Draw three cards
+        <button onClick={onBegin} disabled={!canSubmit} className="btn-ink">
+          {t("compose.cta")}
         </button>
         <span className="font-label text-[10px] text-[var(--color-paper-faint)]">
-          past · present · future
+          {t("compose.ppp")}
         </span>
       </div>
     </motion.div>
@@ -231,6 +340,7 @@ function ComposeView({
 // SHUFFLING
 // ────────────────────────────────────────────────────────────────
 function ShufflingView() {
+  const { t } = useLocale();
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -268,30 +378,69 @@ function ShufflingView() {
         animate={{ opacity: [0, 1, 1, 0.6] }}
         transition={{ duration: 1.6, times: [0, 0.2, 0.7, 1] }}
       >
-        Luna is pulling your cards…
+        {t("shuffling.text")}
       </motion.p>
     </motion.div>
   );
 }
 
 // ────────────────────────────────────────────────────────────────
-// READING (reveal + interpretation)
+// READING (reveal + interpretation, handwriting-letter feel)
 // ────────────────────────────────────────────────────────────────
 function ReadingView({
+  phase,
   question,
   spread,
   flipped,
   interpText,
   streaming,
   complete,
+  locale,
+  readingLocale,
+  onRetell,
+  messages,
+  chatStreamText,
+  chatStreaming,
+  onSendFollowup,
 }: {
+  phase: Phase;
   question: string;
   spread: DrawnCard[];
   flipped: boolean[];
   interpText: string;
   streaming: boolean;
   complete: boolean;
+  locale: Locale;
+  readingLocale: Locale | null;
+  onRetell: () => void;
+  messages: ChatMessage[];
+  chatStreamText: string;
+  chatStreaming: boolean;
+  onSendFollowup: (text: string) => void;
 }) {
+  const { t } = useLocale();
+  const canRetell =
+    complete && readingLocale !== null && readingLocale !== locale;
+  // Waiting = in reading phase but the stream hasn't returned a single token yet
+  const waiting = phase === "reading" && !interpText;
+  const [followupInput, setFollowupInput] = useState("");
+  const followupRef = useRef<HTMLTextAreaElement>(null);
+
+  function submitFollowup() {
+    const text = followupInput.trim();
+    if (!text || chatStreaming) return;
+    onSendFollowup(text);
+    setFollowupInput("");
+  }
+
+  // Split the streamed text: first character → drop cap, rest → body
+  const { leadChar, rest } = useMemo(() => {
+    if (!interpText) return { leadChar: "", rest: "" };
+    // For English, first letter is the drop cap. For Chinese, first character.
+    const first = interpText[0] ?? "";
+    return { leadChar: first, rest: interpText.slice(1) };
+  }, [interpText]);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -302,7 +451,7 @@ function ReadingView({
       {/* Echoed question — small, italic, quoted */}
       <div className="mb-8 max-w-[55ch]">
         <p className="font-label text-[10px] text-[var(--color-paper-faint)] mb-2">
-          you asked
+          {t("reading.asked")}
         </p>
         <p
           className="font-display italic text-[var(--color-paper-dim)]"
@@ -318,11 +467,7 @@ function ReadingView({
           <motion.div
             key={i}
             initial={{ opacity: 0, y: -40, rotate: -10 }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              rotate: 0,
-            }}
+            animate={{ opacity: 1, y: 0, rotate: 0 }}
             transition={{
               delay: i * 0.25,
               duration: 0.7,
@@ -339,8 +484,8 @@ function ReadingView({
         ))}
       </div>
 
-      {/* Luna's interpretation */}
-      {interpText ? (
+      {/* Luna's interpretation — letter-style */}
+      {(interpText || waiting) && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -357,7 +502,7 @@ function ReadingView({
               className="font-display italic"
               style={{ color: "var(--color-amber)", fontSize: "1rem" }}
             >
-              — Luna
+              {t("reading.luna")}
             </p>
             <div
               className="h-[1px] flex-1"
@@ -366,15 +511,43 @@ function ReadingView({
             />
           </div>
 
-          <div
-            className="font-body text-[var(--color-paper)] whitespace-pre-line"
-            style={{ fontSize: "1.1rem", lineHeight: 1.75 }}
-          >
-            {interpText}
-            {streaming && (
-              <span className="inline-block w-[0.45em] h-[1.1em] ml-[0.1em] align-[-0.2em] bg-[var(--color-amber)] animate-pulse" />
-            )}
-          </div>
+          {waiting ? (
+            <WaitingIndicator messages={WAITING_MESSAGES[locale]} />
+          ) : (
+            <div
+              className="letter-body text-[var(--color-paper)] whitespace-pre-line"
+              style={{
+                fontSize: locale === "zh" ? "1.08rem" : "1.12rem",
+                lineHeight: locale === "zh" ? 1.95 : 1.8,
+              }}
+            >
+              {leadChar && <span className="dropcap">{leadChar}</span>}
+              {rest}
+              {streaming && (
+                <span className="inline-block w-[0.45em] h-[1.1em] ml-[0.1em] align-[-0.2em] bg-[var(--color-amber)] animate-pulse" />
+              )}
+            </div>
+          )}
+
+          {canRetell && (
+            <motion.div
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="mt-8 flex items-center gap-3 flex-wrap border-t border-[var(--color-line)] pt-5"
+            >
+              <span className="font-label text-[10px] text-[var(--color-paper-faint)]">
+                {t("reading.retell.notice")}
+              </span>
+              <button
+                type="button"
+                onClick={onRetell}
+                className="font-label text-[10px] tracking-[0.12em] text-[var(--color-amber)] hover:text-[var(--color-paper)] transition-colors"
+              >
+                {t("reading.retell.cta")}
+              </button>
+            </motion.div>
+          )}
 
           {complete && (
             <motion.div
@@ -383,27 +556,210 @@ function ReadingView({
               transition={{ delay: 0.3, duration: 0.6 }}
               className="mt-12"
             >
-              <p className="font-label text-[10px] text-[var(--color-paper-faint)] mb-3">
-                ask her more
-              </p>
-              <textarea
-                placeholder="Something she said you want to sit with?"
-                className="journal-input"
-                rows={3}
-              />
-              <div className="mt-5 flex items-center gap-4 flex-wrap">
-                <button className="btn-ghost">Send</button>
-                <Link
-                  href="/"
-                  className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors"
-                >
-                  end the reading ↓
-                </Link>
-              </div>
+              {/* Transcript of back-and-forth after the opening reading */}
+              {(messages.length > 0 || chatStreaming) && (
+                <div className="space-y-8 mb-10">
+                  {messages.map((m, i) => (
+                    <ChatBubble
+                      key={i}
+                      role={m.role}
+                      text={m.content}
+                      locale={locale}
+                    />
+                  ))}
+                  {chatStreaming && (
+                    <ChatBubble
+                      role="assistant"
+                      text={chatStreamText}
+                      locale={locale}
+                      streaming
+                      waitingMessages={WAITING_MESSAGES[locale]}
+                    />
+                  )}
+                </div>
+              )}
+
+              {/* Input for next follow-up — hidden while Luna is replying */}
+              {!chatStreaming && (
+                <div className="border-t border-[var(--color-line)] pt-8">
+                  <p className="font-label text-[10px] text-[var(--color-paper-faint)] mb-3">
+                    {t("reading.followup.label")}
+                  </p>
+                  <textarea
+                    ref={followupRef}
+                    value={followupInput}
+                    onChange={(e) => setFollowupInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      // Cmd/Ctrl + Enter submits
+                      if (
+                        (e.metaKey || e.ctrlKey) &&
+                        e.key === "Enter"
+                      ) {
+                        e.preventDefault();
+                        submitFollowup();
+                      }
+                    }}
+                    placeholder={t("reading.followup.placeholder")}
+                    className="journal-input"
+                    rows={3}
+                  />
+                  <div className="mt-5 flex items-center gap-4 flex-wrap">
+                    <button
+                      type="button"
+                      onClick={submitFollowup}
+                      disabled={!followupInput.trim()}
+                      className="btn-ghost disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                      {t("reading.followup.send")}
+                    </button>
+                    <Link
+                      href="/"
+                      className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors"
+                    >
+                      {t("reading.followup.end")}
+                    </Link>
+                  </div>
+                </div>
+              )}
             </motion.div>
           )}
         </motion.div>
-      ) : null}
+      )}
     </motion.div>
   );
 }
+
+// One exchange in the follow-up conversation. User messages read like a
+// quick journal margin-note; Luna's replies continue in her letter voice but
+// without the drop-cap (that's reserved for the opening reading).
+function ChatBubble({
+  role,
+  text,
+  locale,
+  streaming = false,
+  waitingMessages,
+}: {
+  role: "user" | "assistant";
+  text: string;
+  locale: Locale;
+  streaming?: boolean;
+  waitingMessages?: string[];
+}) {
+  const { t } = useLocale();
+  const isUser = role === "user";
+  const isWaiting = streaming && !text;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4 }}
+    >
+      <p
+        className="font-label text-[10px] text-[var(--color-paper-faint)] mb-2"
+        style={isUser ? undefined : { color: "var(--color-amber)" }}
+      >
+        {isUser ? t("reading.asked") : t("reading.luna")}
+      </p>
+
+      {isUser ? (
+        <p
+          className="font-display italic text-[var(--color-paper-dim)] whitespace-pre-line"
+          style={{ fontSize: "1.05rem", lineHeight: 1.55 }}
+        >
+          &ldquo;{text}&rdquo;
+        </p>
+      ) : isWaiting && waitingMessages ? (
+        <WaitingIndicator messages={waitingMessages} />
+      ) : (
+        <div
+          className="font-body text-[var(--color-paper)] whitespace-pre-line"
+          style={{
+            fontSize: locale === "zh" ? "1.02rem" : "1.06rem",
+            lineHeight: locale === "zh" ? 1.85 : 1.7,
+            fontFamily: locale === "zh" ? "var(--font-hand)" : "var(--font-body)",
+            fontStyle: locale === "zh" ? "normal" : "italic",
+          }}
+        >
+          {text}
+          {streaming && (
+            <span className="inline-block w-[0.45em] h-[1.1em] ml-[0.1em] align-[-0.2em] bg-[var(--color-amber)] animate-pulse" />
+          )}
+        </div>
+      )}
+    </motion.div>
+  );
+}
+
+// Small atmospheric indicator while Luna "is reading the cards".
+// Three breathing dots + a flavor line that cycles through `messages`
+// — Hearthstone-style. First message starts at a random index so the
+// first thing the user sees isn't always the same one.
+function WaitingIndicator({ messages }: { messages: string[] }) {
+  const [idx, setIdx] = useState(() =>
+    Math.floor(Math.random() * messages.length),
+  );
+
+  useEffect(() => {
+    if (messages.length < 2) return;
+    const id = setInterval(() => {
+      setIdx((i) => (i + 1) % messages.length);
+    }, 3800);
+    return () => clearInterval(id);
+  }, [messages.length]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.4 }}
+      className="flex flex-col items-center gap-5 py-8"
+      aria-live="polite"
+    >
+      <div className="flex gap-2" aria-hidden>
+        {[0, 1, 2].map((i) => (
+          <motion.span
+            key={i}
+            className="inline-block w-[6px] h-[6px] rounded-full"
+            style={{ background: "var(--color-amber)" }}
+            animate={{
+              opacity: [0.25, 1, 0.25],
+              scale: [0.85, 1.1, 0.85],
+            }}
+            transition={{
+              duration: 1.6,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: i * 0.25,
+            }}
+          />
+        ))}
+      </div>
+      {/* Fixed min-height avoids the layout jumping as messages of
+          different lengths swap in and out. */}
+      <div className="relative min-h-[1.6rem] w-full text-center">
+        <AnimatePresence mode="wait">
+          <motion.p
+            key={idx}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 0.85, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="font-display italic absolute inset-x-0"
+            style={{
+              color: "var(--color-paper-dim)",
+              fontSize: "1rem",
+              letterSpacing: "0.01em",
+            }}
+          >
+            {messages[idx]}
+          </motion.p>
+        </AnimatePresence>
+      </div>
+    </motion.div>
+  );
+}
+
+// Unused in this file but kept to preserve exports compat if imported elsewhere
+export type { TKey };

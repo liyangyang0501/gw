@@ -2,6 +2,8 @@
 
 import { motion } from "motion/react";
 import type { DrawnCard } from "@/lib/tarot";
+import { cardName } from "@/lib/tarot";
+import { useLocale } from "./LocaleProvider";
 
 type Size = "sm" | "md" | "lg";
 
@@ -29,6 +31,7 @@ export function TarotCard({
   const { w, h, nameSize, numeralSize, glyphSize } = SIZES[size];
   const showFace = flipped && drawn;
   const reversed = drawn?.reversed ?? false;
+  const { locale, t } = useLocale();
 
   return (
     <div className="flex flex-col items-center gap-3" style={{ perspective: 1200 }}>
@@ -84,6 +87,7 @@ export function TarotCard({
               nameSize={nameSize}
               numeralSize={numeralSize}
               glyphSize={glyphSize}
+              displayName={cardName(drawn.card, locale)}
             />
           )}
         </div>
@@ -92,14 +96,14 @@ export function TarotCard({
       {showPositionLabel && drawn && (
         <div className="flex flex-col items-center gap-0.5">
           <span className="font-label text-[10px] text-[var(--color-paper-faint)]">
-            {drawn.position}
+            {t(`pos.${drawn.position}` as "pos.past" | "pos.present" | "pos.future")}
           </span>
           {reversed && (
             <span
               className="font-label text-[9px]"
               style={{ color: "var(--color-wine)" }}
             >
-              reversed
+              {t("pos.reversed")}
             </span>
           )}
         </div>
@@ -190,11 +194,13 @@ function CardFace({
   nameSize,
   numeralSize,
   glyphSize,
+  displayName,
 }: {
   drawn: DrawnCard;
   nameSize: string;
   numeralSize: string;
   glyphSize: string;
+  displayName: string;
 }) {
   const { card } = drawn;
   return (
@@ -234,7 +240,7 @@ function CardFace({
         className={`font-display ${nameSize} text-center leading-tight px-1`}
         style={{ color: "oklch(22% 0.04 35)" }}
       >
-        {card.name}
+        {displayName || card.name}
       </div>
     </div>
   );

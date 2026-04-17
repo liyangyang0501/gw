@@ -1,9 +1,15 @@
+"use client";
+
 import Link from "next/link";
+import { useMemo } from "react";
 import { Wordmark } from "@/components/Wordmark";
 import { TarotCard } from "@/components/TarotCard";
-import { CARDS } from "@/lib/tarot";
+import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { useLocale } from "@/components/LocaleProvider";
+import { CARDS, cardName } from "@/lib/tarot";
+import type { TKey } from "@/lib/i18n";
 
-// Deterministic "tonight's card" so SSR + hydration agree.
+// Deterministic "tonight's card" — same card all day, rotates daily.
 function tonightsCard() {
   const dayOfYear = Math.floor(
     (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000,
@@ -12,19 +18,26 @@ function tonightsCard() {
 }
 
 export default function Home() {
-  const nightly = tonightsCard();
+  const { t, locale } = useLocale();
+  const nightly = useMemo(() => tonightsCard(), []);
+  const quoteKey = (`quote.${nightly.id}` as TKey);
+  const quote =
+    t(quoteKey) === quoteKey ? t("quote.default") : t(quoteKey);
 
   return (
     <>
       <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
         <Wordmark />
-        <Link
-          href="/reading/new"
-          className="btn-ghost"
-          style={{ fontSize: "0.85rem", padding: "0.5rem 0.9rem" }}
-        >
-          begin
-        </Link>
+        <div className="flex items-center gap-4">
+          <LocaleSwitcher />
+          <Link
+            href="/reading/new"
+            className="btn-ghost"
+            style={{ fontSize: "0.85rem", padding: "0.5rem 0.9rem" }}
+          >
+            {t("header.begin")}
+          </Link>
+        </div>
       </header>
 
       <main className="w-full flex-1">
@@ -57,16 +70,16 @@ export default function Home() {
 
           <div className="md:order-1">
             <p className="font-label text-[11px] text-[var(--color-paper-faint)] mb-5">
-              an ai tarot reader · for questions that keep you up
+              {t("landing.kicker")}
             </p>
             <h1
               className="font-display italic leading-[1.02] tracking-[-0.02em] text-[var(--color-paper)]"
               style={{ fontSize: "clamp(2.6rem, 10vw, 5.5rem)" }}
             >
-              <span className="block">Three cards.</span>
-              <span className="block">One question.</span>
+              <span className="block">{t("landing.h1.line1")}</span>
+              <span className="block">{t("landing.h1.line2")}</span>
               <span className="block" style={{ color: "var(--color-amber)" }}>
-                After dark.
+                {t("landing.h1.line3")}
               </span>
             </h1>
 
@@ -74,17 +87,15 @@ export default function Home() {
               className="mt-8 max-w-[30ch] text-[var(--color-paper-dim)]"
               style={{ fontSize: "1.1rem", lineHeight: 1.65 }}
             >
-              Luna has been listening since moons ago. Tell her what you can&apos;t
-              tell anyone else. She won&apos;t tell you what to do—only what you&apos;ve
-              been circling.
+              {t("landing.intro")}
             </p>
 
             <div className="mt-10 flex items-center gap-5 flex-wrap">
               <Link href="/reading/new" className="btn-ink">
-                Begin your reading
+                {t("landing.cta")}
               </Link>
               <span className="font-label text-[10px] text-[var(--color-paper-faint)]">
-                first one&apos;s free
+                {t("landing.free")}
               </span>
             </div>
           </div>
@@ -98,7 +109,7 @@ export default function Home() {
             aria-hidden
           />
           <p className="font-label text-[10px] text-[var(--color-paper-faint)] mb-6">
-            a note from luna
+            {t("landing.letter.label")}
           </p>
           <div
             className="font-body text-[var(--color-paper-dim)] max-w-[55ch]"
@@ -113,21 +124,16 @@ export default function Home() {
                   color: "var(--color-amber)",
                 }}
               >
-                T
+                {t("landing.letter.p1.lead")}
               </span>
-              he cards aren&apos;t here to tell you the future. They&apos;re here so
-              you can stop pretending you don&apos;t know what you know.
+              {t("landing.letter.p1.rest")}
             </p>
-            <p className="mb-5">
-              I won&apos;t rush you. I won&apos;t hand you a horoscope. We&apos;ll sit for a
-              minute, I&apos;ll pull three cards, and we&apos;ll talk about what they
-              bring up.
-            </p>
+            <p className="mb-5">{t("landing.letter.p2")}</p>
             <p
               className="font-display italic"
               style={{ color: "var(--color-paper)" }}
             >
-              — Luna
+              {t("landing.letter.sig")}
             </p>
           </div>
         </section>
@@ -141,7 +147,7 @@ export default function Home() {
               aria-hidden
             />
             <p className="font-label text-[10px] text-[var(--color-paper-faint)]">
-              tonight&apos;s card
+              {t("landing.tonight.label")}
             </p>
           </div>
 
@@ -158,13 +164,13 @@ export default function Home() {
                 className="font-display italic text-[var(--color-paper)] leading-tight mb-3"
                 style={{ fontSize: "clamp(1.4rem, 4.5vw, 1.9rem)" }}
               >
-                {nightly.name}
+                {cardName(nightly, locale)}
               </p>
               <p
                 className="text-[var(--color-paper-dim)]"
                 style={{ fontSize: "1rem", lineHeight: 1.6 }}
               >
-                {quoteFor(nightly.id)}
+                {quote}
               </p>
             </div>
           </div>
@@ -176,17 +182,17 @@ export default function Home() {
             className="font-display italic text-[var(--color-paper)] mb-6"
             style={{ fontSize: "clamp(1.5rem, 5vw, 2.2rem)", lineHeight: 1.2 }}
           >
-            What have you been circling?
+            {t("landing.final.q")}
           </p>
           <Link href="/reading/new" className="btn-ink">
-            Ask Luna
+            {t("landing.final.cta")}
           </Link>
         </section>
       </main>
 
       <footer className="px-5 py-10 border-t border-[var(--color-line)] text-center">
         <p className="font-label text-[9px] text-[var(--color-paper-faint)]">
-          noctua · a quiet room · tarot as mirror, not fortune
+          {t("landing.footer")}
         </p>
       </footer>
 
@@ -201,20 +207,4 @@ export default function Home() {
       `}</style>
     </>
   );
-}
-
-function quoteFor(id: string): string {
-  const q: Record<string, string> = {
-    moon: "Not everything that feels off is a warning. Some of it is your body telling you it's finally safe to notice.",
-    star: "When you're tired of looking for proof, remember you've already made it through worse without any.",
-    lovers: "A choice isn't between two things. It's between who you are and who you're becoming.",
-    hermit: "The lamp isn't for finding the road. It's for trusting your steps on it.",
-    tower: "What's falling apart was already hollow. This isn't the ending — it's the honest part.",
-    wheel: "You can't stop the turn. You can choose what you're holding when it comes back around.",
-    hanged: "The view is different because you're upside-down. Let it stay that way for a minute.",
-    empress: "Soft isn't the opposite of strong. Sometimes it's what strong looks like when it stops performing.",
-    death: "Nothing you love is being taken. Only what you outgrew.",
-    world: "You already know. You're just waiting for permission to act like you know.",
-  };
-  return q[id] ?? "Let the cards speak. You'll recognize the voice.";
 }

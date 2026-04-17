@@ -1,0 +1,343 @@
+// Lightweight i18n for Noctua. No external lib — a typed dict + a React context.
+// When we grow beyond EN/ZH we can migrate to next-intl without touching component code.
+
+export type Locale = "en" | "zh";
+
+export const LOCALES: Locale[] = ["en", "zh"];
+
+export const LOCALE_LABELS: Record<Locale, string> = {
+  en: "EN",
+  zh: "中",
+};
+
+type Dict = {
+  // Header
+  "header.begin": string;
+  "header.back": string;
+  // Landing
+  "landing.kicker": string;
+  "landing.h1.line1": string;
+  "landing.h1.line2": string;
+  "landing.h1.line3": string;
+  "landing.intro": string;
+  "landing.cta": string;
+  "landing.free": string;
+  "landing.letter.label": string;
+  "landing.letter.p1.lead": string; // first letter (drop cap)
+  "landing.letter.p1.rest": string;
+  "landing.letter.p2": string;
+  "landing.letter.sig": string;
+  "landing.tonight.label": string;
+  "landing.final.q": string;
+  "landing.final.cta": string;
+  "landing.footer": string;
+  // Compose
+  "compose.kicker": string;
+  "compose.h1.line1": string;
+  "compose.h1.line2": string;
+  "compose.intro": string;
+  "compose.placeholder": string;
+  "compose.borrow": string;
+  "compose.example.1": string;
+  "compose.example.2": string;
+  "compose.example.3": string;
+  "compose.cta": string;
+  "compose.ppp": string;
+  // Shuffling
+  "shuffling.text": string;
+  // Reading
+  "reading.asked": string;
+  "reading.luna": string;
+  "reading.error.network": string;
+  "reading.error.interrupted": string;
+  "reading.followup.label": string;
+  "reading.followup.placeholder": string;
+  "reading.followup.send": string;
+  "reading.followup.end": string;
+  "reading.retell.notice": string;
+  "reading.retell.cta": string;
+  // Positions
+  "pos.past": string;
+  "pos.present": string;
+  "pos.future": string;
+  "pos.reversed": string;
+  // Card quotes (tonight's card) — keyed by card id
+  "quote.fool": string;
+  "quote.magician": string;
+  "quote.high_priestess": string;
+  "quote.empress": string;
+  "quote.emperor": string;
+  "quote.hierophant": string;
+  "quote.lovers": string;
+  "quote.chariot": string;
+  "quote.strength": string;
+  "quote.hermit": string;
+  "quote.wheel": string;
+  "quote.justice": string;
+  "quote.hanged": string;
+  "quote.death": string;
+  "quote.temperance": string;
+  "quote.devil": string;
+  "quote.tower": string;
+  "quote.star": string;
+  "quote.moon": string;
+  "quote.sun": string;
+  "quote.judgement": string;
+  "quote.world": string;
+  "quote.default": string;
+  // Metadata
+  "meta.title": string;
+  "meta.description": string;
+};
+
+const EN: Dict = {
+  "header.begin": "begin",
+  "header.back": "← back",
+
+  "landing.kicker": "an ai tarot reader · for the questions that keep you up",
+  "landing.h1.line1": "Three cards.",
+  "landing.h1.line2": "One question.",
+  "landing.h1.line3": "After dark.",
+  "landing.intro":
+    "Luna's been here for a while, listening. Tell her the thing you can't tell anyone else. She won't tell you what to do — she'll just show you what you've been circling.",
+  "landing.cta": "Begin your reading",
+  "landing.free": "first one's on the house",
+  "landing.letter.label": "a note from luna",
+  "landing.letter.p1.lead": "T",
+  "landing.letter.p1.rest":
+    "he cards aren't here to predict the future. They're here so you can stop pretending you don't already know what you know.",
+  "landing.letter.p2":
+    "I won't rush you. I won't hand you a horoscope. We'll sit a minute, I'll pull three cards, and we'll talk about whatever they stir up.",
+  "landing.letter.sig": "— Luna",
+  "landing.tonight.label": "tonight's card",
+  "landing.final.q": "What have you been circling?",
+  "landing.final.cta": "Ask Luna",
+  "landing.footer": "noctua · a quiet room · tarot as mirror, not fortune",
+
+  "compose.kicker": "a new reading",
+  "compose.h1.line1": "What's on your mind",
+  "compose.h1.line2": "tonight?",
+  "compose.intro":
+    "Write freely. One sentence is plenty. Luna won't rush. She won't judge.",
+  "compose.placeholder":
+    "Anywhere is fine to start. Even a half-formed thought counts.",
+  "compose.borrow": "or borrow one",
+  "compose.example.1": "I'm stuck between two choices and neither feels right.",
+  "compose.example.2": "Something's off but I can't put it into words.",
+  "compose.example.3": "I keep going back to someone I said I wouldn't.",
+  "compose.cta": "Draw three cards",
+  "compose.ppp": "past · present · future",
+
+  "shuffling.text": "Luna is pulling your cards…",
+
+  "reading.asked": "you asked",
+  "reading.luna": "Luna",
+  "reading.error.network":
+    "Couldn't reach Luna this time. Something went quiet on our end. Give it a minute and try again.",
+  "reading.error.interrupted":
+    "The reading got cut off. Refresh and try again when you're ready.",
+  "reading.followup.label": "ask her more",
+  "reading.followup.placeholder":
+    "Something you want to go back to?",
+  "reading.followup.send": "Send",
+  "reading.followup.end": "end the reading ↓",
+  "reading.retell.notice": "this reading is in chinese.",
+  "reading.retell.cta": "have luna tell it in english →",
+
+  "pos.past": "past",
+  "pos.present": "present",
+  "pos.future": "future",
+  "pos.reversed": "reversed",
+
+  "quote.fool":
+    "The foolish part is what starts anything. The careful part only finishes what the foolish part began.",
+  "quote.magician":
+    "Everything you need is already on the table in front of you. You just haven't touched any of it yet.",
+  "quote.high_priestess":
+    "What you're trying to figure out doesn't get clearer the harder you think. It comes in the quiet.",
+  "quote.empress":
+    "Soft isn't the opposite of strong. Sometimes it's what strong looks like when it stops performing.",
+  "quote.emperor":
+    "A good structure isn't a cage. It's what lets the soft parts exist without falling apart.",
+  "quote.hierophant":
+    "Some old rules were handed down for a reason. Some weren't. The work is telling which is which.",
+  "quote.lovers":
+    "A real choice isn't between two things. It's between who you are and who you're becoming.",
+  "quote.chariot":
+    "Two forces can pull in opposite directions and still get you where you're going. You just have to hold both reins.",
+  "quote.strength":
+    "The strongest move isn't the loudest one. It's the one that refuses to become what's hurting you.",
+  "quote.hermit":
+    "The lamp isn't to find the road. It's to trust your own steps on it.",
+  "quote.wheel":
+    "You can't stop the turn. You can choose what you're holding when it comes back around.",
+  "quote.justice":
+    "Fair doesn't mean equal. It means everyone carries what they actually agreed to carry.",
+  "quote.hanged":
+    "The view is different because you're upside-down. Let it stay that way a minute.",
+  "quote.death":
+    "Nothing you love is being taken. Only what you'd outgrown.",
+  "quote.temperance":
+    "Don't pour hot into cold all at once. Let them meet slowly. That's the whole trick.",
+  "quote.devil":
+    "The chain isn't locked. You just haven't looked down at your own wrist yet.",
+  "quote.tower":
+    "What's falling apart was already hollow. This isn't the ending — it's the honest part.",
+  "quote.star":
+    "When you're tired of looking for proof, remember you've made it through worse without any.",
+  "quote.moon":
+    "Not everything that feels off is a warning. Some of it is your body telling you it's finally safe to notice.",
+  "quote.sun":
+    "Joy doesn't arrive because things got easier. It arrives because you stopped pretending you weren't allowed to have it.",
+  "quote.judgement":
+    "The call isn't asking you to become someone new. It's asking you to admit who you've quietly already become.",
+  "quote.world":
+    "You already know. You're just waiting for permission to act like you do.",
+  "quote.default": "Let the cards speak. You'll recognize the voice.",
+
+  "meta.title": "Noctua — Three cards. One question. After dark.",
+  "meta.description":
+    "A quiet place to ask what you can't ask anyone else. Meet Luna, your AI tarot reader.",
+};
+
+const ZH: Dict = {
+  "header.begin": "开始",
+  "header.back": "← 返回",
+
+  "landing.kicker": "AI 塔罗师 · 接住你深夜的问题",
+  "landing.h1.line1": "三张牌。",
+  "landing.h1.line2": "一个问题。",
+  "landing.h1.line3": "天黑以后。",
+  "landing.intro":
+    "露娜在这儿很久了，一直在听。那些跟别人开不了口的话，可以讲给她。她不替你做决定，只帮你看清——你最近，到底在回避什么。",
+  "landing.cta": "开始占卜",
+  "landing.free": "第一次不收钱",
+  "landing.letter.label": "露娜写的几句",
+  "landing.letter.p1.lead": "牌",
+  "landing.letter.p1.rest":
+    "不是用来预测未来的。它只是让你别再装作不知道——你其实早就知道答案了。",
+  "landing.letter.p2":
+    "我不催你。也不会给你一份星座运势。我们先安静坐一会儿。我抽三张牌，剩下的，就聊聊它们让你想到了什么。",
+  "landing.letter.sig": "—— 露娜",
+  "landing.tonight.label": "今夜的牌",
+  "landing.final.q": "最近心里绕不开的，是什么？",
+  "landing.final.cta": "问问露娜",
+  "landing.footer": "noctua · 一间安静的房间 · 塔罗是镜子，不是预言",
+
+  "compose.kicker": "开始一次新的",
+  "compose.h1.line1": "今晚",
+  "compose.h1.line2": "在想什么？",
+  "compose.intro":
+    "怎么想就怎么写。一句话也行。露娜不会催你，也不会对你问的问题有什么评价。",
+  "compose.placeholder":
+    "从哪句开始都行。哪怕只是一个一闪而过的念头。",
+  "compose.borrow": "也可以挑一句",
+  "compose.example.1": "夹在两个选择中间，哪个都觉得不对。",
+  "compose.example.2": "说不上哪里不对，但就是不对劲。",
+  "compose.example.3": "说过不再见的那个人，我又联系了。",
+  "compose.cta": "抽三张牌",
+  "compose.ppp": "过去 · 当下 · 未来",
+
+  "shuffling.text": "露娜在为你抽牌……",
+
+  "reading.asked": "你问的",
+  "reading.luna": "露娜",
+  "reading.error.network":
+    "这次没接上露娜。线路那边安静了一会儿。过一会儿再试试。",
+  "reading.error.interrupted":
+    "占卜中断了。刷新一下，等你准备好再继续。",
+  "reading.followup.label": "继续聊",
+  "reading.followup.placeholder":
+    "她说的哪句，你还想再聊聊？",
+  "reading.followup.send": "发送",
+  "reading.followup.end": "就到这儿 ↓",
+  "reading.retell.notice": "这次是用英文写的。",
+  "reading.retell.cta": "让露娜用中文重讲一遍 →",
+
+  "pos.past": "过去",
+  "pos.present": "当下",
+  "pos.future": "未来",
+  "pos.reversed": "逆位",
+
+  "quote.fool":
+    "所有事情的开头，都是那个冒失的你。那个谨慎的你，只是把它收尾。",
+  "quote.magician":
+    "你需要的东西，其实已经摆在你面前的桌子上了。你只是还没伸手去碰。",
+  "quote.high_priestess":
+    "你正在想的那件事，越用力越想不清。它会在安静里，自己浮上来。",
+  "quote.empress":
+    "柔软不是强大的反面。有时候，它只是强大卸下表演之后，本来的样子。",
+  "quote.emperor":
+    "好的秩序不是笼子。是让那些柔软的部分，能存在而不散架的东西。",
+  "quote.hierophant":
+    "有些老规矩是有道理才留下来的。有些不是。功夫是要看清哪种是哪种。",
+  "quote.lovers":
+    "真正的选择不在两件事之间。是在你现在的样子，和你正要长成的样子之间。",
+  "quote.chariot":
+    "两股力气往反方向拉，也能把你带到目的地。你只需要两根缰绳都抓住。",
+  "quote.strength":
+    "最有力的动作不是声音最大的那个。是那个拒绝变成伤害你的东西的动作。",
+  "quote.hermit":
+    "灯不是用来照亮路的。是让你敢相信自己脚下的每一步。",
+  "quote.wheel":
+    "轮子在转，你拦不住。但下次它转回来的时候，你手里攥着什么，是你能选的。",
+  "quote.justice":
+    "公平不是平均。是每个人都只承担自己真正答应要承担的那一份。",
+  "quote.hanged":
+    "景色变了，是因为你倒着看。再让它这样一会儿。",
+  "quote.death":
+    "你真正在乎的，没人能从你手里拿走。被拿走的，只是你已经长出去的那些。",
+  "quote.temperance":
+    "别把滚烫的一口气倒进冷的里。让它们慢慢碰上。就是这个诀窍。",
+  "quote.devil":
+    "那根链子其实没锁。你只是还没低头看一眼自己的手腕。",
+  "quote.tower":
+    "正在塌的那个东西，其实早就空了。这不是结束——这是它终于诚实的一刻。",
+  "quote.star":
+    "当你再也不想找证据的时候，记得——更难的日子你也走过来了，那时也没什么证据。",
+  "quote.moon":
+    "不是每一种「不对劲」都是警告。有时候，只是身体终于觉得够安全，才敢让你察觉到。",
+  "quote.sun":
+    "喜悦不是因为事情变容易了才来。它是因为你终于不再假装自己没资格拥有它，才来的。",
+  "quote.judgement":
+    "那声召唤不是让你变成一个新的人。是让你承认——你其实已经悄悄变成了那个人。",
+  "quote.world":
+    "其实你已经知道了。你只是还在等一个许可——让自己活得像真的知道了一样。",
+  "quote.default": "让牌说话。那个声音，你会认出来的。",
+
+  "meta.title": "Noctua · 三张牌。一个问题。天黑以后。",
+  "meta.description":
+    "一间安静的房间，聊那些对谁都开不了口的事。遇见露娜，你的 AI 塔罗师。",
+};
+
+export const DICTS: Record<Locale, Dict> = { en: EN, zh: ZH };
+
+// Flavor text that cycles while Luna's response is loading. Kept as an array
+// (not in the typed dict) so we can easily tweak the pool without fighting
+// TypeScript over key shapes.
+export const WAITING_MESSAGES: Record<Locale, string[]> = {
+  en: [
+    "Luna is sitting with your cards…",
+    "She's holding your question for a moment…",
+    "She's choosing her first sentence…",
+    "The cards are still quiet…",
+    "She needs a minute…",
+    "Luna is breathing in…",
+    "She's re-reading what you asked…",
+  ],
+  zh: [
+    "露娜正在看你的牌……",
+    "她在把你的问题放在心里……",
+    "她在斟酌第一句话……",
+    "牌面还在沉默……",
+    "她需要一会儿……",
+    "露娜深吸了一口气……",
+    "她又把你的问题读了一遍……",
+  ],
+};
+
+export type TKey = keyof Dict;
+
+export function translate(locale: Locale, key: TKey): string {
+  return DICTS[locale][key] ?? DICTS.en[key] ?? key;
+}

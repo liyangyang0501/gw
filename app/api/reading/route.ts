@@ -1,6 +1,7 @@
 import OpenAI from "openai";
-import { LUNA_SYSTEM_PROMPT, buildReadingPrompt } from "@/lib/luna-prompt";
+import { systemPromptFor, buildReadingPrompt } from "@/lib/luna-prompt";
 import type { DrawnCard } from "@/lib/tarot";
+import type { Locale } from "@/lib/i18n";
 
 export const runtime = "nodejs";
 
@@ -11,7 +12,7 @@ const client = new OpenAI({
 
 const MODEL = process.env.LITELLM_MODEL ?? "glm-5.1";
 
-type Body = { question: string; spread: DrawnCard[] };
+type Body = { question: string; spread: DrawnCard[]; locale?: Locale };
 
 export async function POST(req: Request) {
   let body: Body;
@@ -21,17 +22,26 @@ export async function POST(req: Request) {
     return new Response("invalid json", { status: 400 });
   }
 
-  if (!body.question?.trim() || !Array.isArray(body.spread) || body.spread.length !== 3) {
+  if (
+    !body.question?.trim() ||
+    !Array.isArray(body.spread) ||
+    body.spread.length !== 3
+  ) {
     return new Response("missing question or spread", { status: 400 });
   }
+
+  const locale: Locale = body.locale === "zh" ? "zh" : "en";
 
   const stream = await client.chat.completions.create({
     model: MODEL,
     stream: true,
     temperature: 0.85,
     messages: [
-      { role: "system", content: LUNA_SYSTEM_PROMPT },
-      { role: "user", content: buildReadingPrompt(body.question, body.spread) },
+      { role: "system", content: systemPromptFor(locale) },
+      {
+        role: "user",
+        content: buildReadingPrompt(body.question, body.spread, locale),
+      },
     ],
   });
 
@@ -44,11 +54,11 @@ export async function POST(req: Request) {
           if (delta) controller.enqueue(encoder.encode(delta));
         }
       } catch (err) {
-        controller.enqueue(
-          encoder.encode(
-            "\n\n(Luna fell silent for a moment — the line between us went quiet. Try again in a minute.)",
-          ),
-        );
+        const fallback =
+          locale === "zh"
+            ? "\n\n（露娜那边安静了一下——我们之间的线暂时断了。过一会儿再试试。）"
+            : "\n\n(Luna fell silent for a moment — the line between us went quiet. Try again in a minute.)";
+        controller.enqueue(encoder.encode(fallback));
         console.error("luna stream error:", err);
       } finally {
         controller.close();
