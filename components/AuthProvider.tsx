@@ -1,0 +1,142 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import type { Session, User } from "@supabase/supabase-js";
+import { createClient } from "@/lib/supabase/client";
+
+type AuthState = {
+  user: User | null;
+  session: Session | null;
+  /** True while we're still figuring out the initial auth state. */
+  loading: boolean;
+  /**
+   * True if the user is anonymous (signed in but never linked an email).
+   * Anonymous users persist across sessions via localStorage, but can't
+   * reach their data from another device until they upgrade via magic link.
+   */
+  isAnonymous: boolean;
+  /** Send a magic link to the given email. */
+  signInWithEmail: (email: string) => Promise<{ error: string | null }>;
+  /** Sign out — returns to an anonymous session on next load. */
+  signOut: () => Promise<void>;
+};
+
+const AuthContext = createContext<AuthState | null>(null);
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const supabase = useMemo(() => createClient(), []);
+  const [session, setSession] = useState<Session | null>(null);
+  const [loading, setLoading] = useState(true);
+  // Guards against double-firing anonymous sign-in in React strict mode
+  const anonSignInStarted = useRef(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function bootstrap() {
+      const { data } = await supabase.auth.getSession();
+      if (cancelled) return;
+
+      if (data.session) {
+        setSession(data.session);
+        setLoading(false);
+        return;
+      }
+
+      // No session at all — kick off anonymous sign-in so the app
+      // is immediately usable and any reading they start is saved.
+      if (anonSignInStarted.current) return;
+      anonSignInStarted.current = true;
+
+      const { data: anonData, error } = await supabase.auth.signInAnonymously();
+      if (cancelled) return;
+
+      if (error) {
+        console.error("[auth] anonymous sign-in failed:", error);
+        setLoading(false);
+        return;
+      }
+
+      setSession(anonData.session);
+      setLoading(false);
+    }
+
+    bootstrap();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, newSession) => {
+      setSession(newSession);
+      setLoading(false);
+    });
+
+    return () => {
+      cancelled = true;
+      subscription.unsubscribe();
+    };
+  }, [supabase]);
+
+  const signInWithEmail = useCallback(
+    async (email: string) => {
+      const trimmed = email.trim();
+      if (!trimmed) return { error: "email required" };
+
+      // If the user is currently anonymous, updateUser links the email to
+      // the existing anonymous account — their historical readings carry
+      // over. If they aren't anonymous, this is a normal magic-link sign-in.
+      const isAnon = session?.user?.is_anonymous === true;
+
+      if (isAnon) {
+        const { error } = await supabase.auth.updateUser({ email: trimmed });
+        return { error: error?.message ?? null };
+      }
+
+      const { error } = await supabase.auth.signInWithOtp({
+        email: trimmed,
+        options: {
+          emailRedirectTo:
+            typeof window !== "undefined"
+              ? `${window.location.origin}/auth/callback`
+              : undefined,
+        },
+      });
+      return { error: error?.message ?? null };
+    },
+    [supabase, session],
+  );
+
+  const signOut = useCallback(async () => {
+    await supabase.auth.signOut();
+    // The onAuthStateChange listener + bootstrap will handle re-creating
+    // an anonymous session on next load.
+    setSession(null);
+  }, [supabase]);
+
+  const value = useMemo<AuthState>(() => {
+    const user = session?.user ?? null;
+    return {
+      user,
+      session,
+      loading,
+      isAnonymous: user?.is_anonymous === true,
+      signInWithEmail,
+      signOut,
+    };
+  }, [session, loading, signInWithEmail, signOut]);
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
+
+export function useAuth(): AuthState {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error("useAuth must be used inside <AuthProvider>");
+  return ctx;
+}

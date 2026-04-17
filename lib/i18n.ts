@@ -85,6 +85,27 @@ type Dict = {
   "quote.judgement": string;
   "quote.world": string;
   "quote.default": string;
+  // Auth / header user menu
+  "header.signin": string;
+  "header.readings": string;
+  "header.account": string;
+  "header.signout": string;
+  "auth.signin.title": string;
+  "auth.signin.desc": string;
+  "auth.signin.email_placeholder": string;
+  "auth.signin.cta": string;
+  "auth.signin.sent.title": string;
+  "auth.signin.sent.desc": string;
+  "auth.signin.error": string;
+  "auth.signin.back": string;
+  "auth.callback.processing": string;
+  "auth.callback.error": string;
+  // Readings (history) pages
+  "readings.title": string;
+  "readings.empty.title": string;
+  "readings.empty.cta": string;
+  "readings.detail.back": string;
+  "readings.detail.continue": string;
   // Metadata
   "meta.title": string;
   "meta.description": string;
@@ -195,6 +216,31 @@ const EN: Dict = {
     "You already know. You're just waiting for permission to act like you do.",
   "quote.default": "Let the cards speak. You'll recognize the voice.",
 
+  "header.signin": "sign in",
+  "header.readings": "readings",
+  "header.account": "account",
+  "header.signout": "sign out",
+  "auth.signin.title": "Save your readings",
+  "auth.signin.desc":
+    "Enter your email — I'll send a one-click link. No password. Your readings will follow you across devices.",
+  "auth.signin.email_placeholder": "you@example.com",
+  "auth.signin.cta": "Send me a link",
+  "auth.signin.sent.title": "Check your email",
+  "auth.signin.sent.desc":
+    "I sent a link to {email}. Open it on this device and you'll be signed in.",
+  "auth.signin.error": "Something went wrong. Try again.",
+  "auth.signin.back": "← back",
+  "auth.callback.processing": "Signing you in…",
+  "auth.callback.error":
+    "That link didn't work. It may have expired. Try again.",
+
+  "readings.title": "Past readings",
+  "readings.empty.title":
+    "Nothing here yet. Your readings will show up here after you've done one.",
+  "readings.empty.cta": "Start a reading",
+  "readings.detail.back": "← all readings",
+  "readings.detail.continue": "continue this reading →",
+
   "meta.title": "Noctua — Three cards. One question. After dark.",
   "meta.description":
     "A quiet place to ask what you can't ask anyone else. Meet Luna, your AI tarot reader.",
@@ -304,6 +350,29 @@ const ZH: Dict = {
   "quote.world":
     "其实你已经知道了。你只是还在等一个许可——让自己活得像真的知道了一样。",
   "quote.default": "让牌说话。那个声音，你会认出来的。",
+
+  "header.signin": "登录",
+  "header.readings": "历史",
+  "header.account": "账号",
+  "header.signout": "退出",
+  "auth.signin.title": "把你的占卜存下来",
+  "auth.signin.desc":
+    "留个邮箱——我给你发一个一键登录链接。不需要密码。你所有的占卜都会跟过去，换设备也在。",
+  "auth.signin.email_placeholder": "your@email.com",
+  "auth.signin.cta": "给我发链接",
+  "auth.signin.sent.title": "去收一下邮箱",
+  "auth.signin.sent.desc":
+    "链接已经发到 {email}。在这台设备上打开它，就登录成功了。",
+  "auth.signin.error": "出了点问题。再试一次。",
+  "auth.signin.back": "← 返回",
+  "auth.callback.processing": "正在登录……",
+  "auth.callback.error": "这个链接失效了——可能过期了。再试一次。",
+
+  "readings.title": "过往的占卜",
+  "readings.empty.title": "还是空的。做过占卜之后，都会出现在这里。",
+  "readings.empty.cta": "开始一次占卜",
+  "readings.detail.back": "← 全部占卜",
+  "readings.detail.continue": "继续这次占卜 →",
 
   "meta.title": "Noctua · 三张牌。一个问题。天黑以后。",
   "meta.description":
