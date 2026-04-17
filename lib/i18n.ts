@@ -112,6 +112,13 @@ type Dict = {
   "readings.empty.cta": string;
   "readings.detail.back": string;
   "readings.detail.continue": string;
+  // Daily card page
+  "daily.kicker": string;
+  "daily.title": string;
+  "daily.empty.title": string;
+  "daily.empty.desc": string;
+  "daily.cta": string;
+  "daily.fallback.notice": string;
   // Share sheet
   "share.button": string;
   "share.title": string;
@@ -265,6 +272,15 @@ const EN: Dict = {
   "readings.detail.back": "← all readings",
   "readings.detail.continue": "continue this reading →",
 
+  "daily.kicker": "tonight's card",
+  "daily.title": "One card for today",
+  "daily.empty.title": "Luna hasn't pulled a card yet.",
+  "daily.empty.desc":
+    "Check back in a few minutes — or ask her for three of your own.",
+  "daily.cta": "Ask for three of your own →",
+  "daily.fallback.notice":
+    "the quiet version — no note tonight, just the card",
+
   "share.button": "share",
   "share.title": "Take it with you",
   "share.desc":
@@ -417,6 +433,13 @@ const ZH: Dict = {
   "readings.empty.cta": "开始一次占卜",
   "readings.detail.back": "← 全部占卜",
   "readings.detail.continue": "继续这次占卜 →",
+
+  "daily.kicker": "今夜的牌",
+  "daily.title": "今天一张牌",
+  "daily.empty.title": "露娜还没抽牌。",
+  "daily.empty.desc": "过几分钟再来看看——或者直接让她给你抽三张。",
+  "daily.cta": "让她为我抽三张 →",
+  "daily.fallback.notice": "安静的版本——今晚没有附言，只有这张牌",
 
   "share.button": "分享",
   "share.title": "带走这张牌",

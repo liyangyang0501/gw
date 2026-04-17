@@ -142,7 +142,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* TONIGHT'S CARD */}
+        {/* TONIGHT'S CARD — visual teaser; the real daily lives at /daily. */}
         <section className="px-5 py-20 mx-auto max-w-[680px]">
           <div className="flex items-center gap-4 mb-8">
             <div
@@ -155,7 +155,10 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="flex gap-6 items-start">
+          <Link
+            href="/daily"
+            className="flex gap-6 items-start group hover:bg-[oklch(19%_0.018_52/0.5)] transition-colors rounded-[3px] p-3 -m-3"
+          >
             <div className="shrink-0">
               <TarotCard
                 size="md"
@@ -165,7 +168,7 @@ export default function Home() {
             </div>
             <div className="flex-1 pt-1">
               <p
-                className="font-display italic text-[var(--color-paper)] leading-tight mb-3"
+                className="font-display italic text-[var(--color-paper)] leading-tight mb-3 group-hover:text-[var(--color-amber)] transition-colors"
                 style={{ fontSize: "clamp(1.4rem, 4.5vw, 1.9rem)" }}
               >
                 {cardName(nightly, locale)}
@@ -177,7 +180,7 @@ export default function Home() {
                 {quote}
               </p>
             </div>
-          </div>
+          </Link>
         </section>
 
         {/* Final CTA */}
