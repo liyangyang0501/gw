@@ -112,6 +112,17 @@ type Dict = {
   "readings.empty.cta": string;
   "readings.detail.back": string;
   "readings.detail.continue": string;
+  // Share sheet
+  "share.button": string;
+  "share.title": string;
+  "share.desc": string;
+  "share.download": string;
+  "share.native": string;
+  "share.close": string;
+  "share.loading": string;
+  "share.error": string;
+  "share.native.title": string;
+  "share.native.text": string;
   // Metadata
   "meta.title": string;
   "meta.description": string;
@@ -254,6 +265,19 @@ const EN: Dict = {
   "readings.detail.back": "← all readings",
   "readings.detail.continue": "continue this reading →",
 
+  "share.button": "share",
+  "share.title": "Take it with you",
+  "share.desc":
+    "A 9:16 card you can save or post anywhere. The question and the cards stay between us.",
+  "share.download": "Download",
+  "share.native": "Share…",
+  "share.close": "close",
+  "share.loading": "Drawing your card…",
+  "share.error": "Couldn't generate the image. Try again.",
+  "share.native.title": "A reading from Noctua",
+  "share.native.text":
+    "Luna pulled three cards for me tonight. Here's what she said.",
+
   "meta.title": "Noctua — Three cards. One question. After dark.",
   "meta.description":
     "A quiet place to ask what you can't ask anyone else. Meet Luna, your AI tarot reader.",
@@ -393,6 +417,18 @@ const ZH: Dict = {
   "readings.empty.cta": "开始一次占卜",
   "readings.detail.back": "← 全部占卜",
   "readings.detail.continue": "继续这次占卜 →",
+
+  "share.button": "分享",
+  "share.title": "带走这张牌",
+  "share.desc":
+    "一张 9:16 的图，可以存下来或发到任何地方。问题和牌面不会离开我们俩。",
+  "share.download": "保存图片",
+  "share.native": "分享到…",
+  "share.close": "关闭",
+  "share.loading": "露娜在为你画牌……",
+  "share.error": "生成失败，再试一次。",
+  "share.native.title": "露娜的一次占卜",
+  "share.native.text": "今晚露娜给我抽了三张牌。她是这样说的。",
 
   "meta.title": "Noctua · 三张牌。一个问题。天黑以后。",
   "meta.description":

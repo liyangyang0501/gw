@@ -14,6 +14,7 @@ import { WAITING_MESSAGES } from "@/lib/i18n";
 import type { ChatMessage } from "@/lib/luna-prompt";
 import { useAuth } from "@/components/AuthProvider";
 import { InstallPrompt } from "@/components/InstallPrompt";
+import { ShareSheet } from "@/components/ShareSheet";
 import { createClient } from "@/lib/supabase/client";
 import {
   createReading,
@@ -53,6 +54,8 @@ export default function NewReading() {
   // InstallPrompt itself decides whether to render (eligibility, dismissal,
   // standalone detection).
   const [installPromptTriggered, setInstallPromptTriggered] = useState(false);
+  // Controls the share bottom sheet.
+  const [shareOpen, setShareOpen] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   // Also gate on `user` so we don't start a reading before the anonymous
@@ -73,6 +76,7 @@ export default function NewReading() {
     setChatStreaming(false);
     readingIdRef.current = null;
     hasOpeningRef.current = false;
+    setShareOpen(false);
     setPhase("shuffling");
 
     // Persist the pending reading row in the background. Don't block the
@@ -306,12 +310,20 @@ export default function NewReading() {
               chatStreamText={chatStreamText}
               chatStreaming={chatStreaming}
               onSendFollowup={handleSendFollowup}
+              onShare={() => setShareOpen(true)}
             />
           )}
         </AnimatePresence>
       </main>
 
       <InstallPrompt triggered={installPromptTriggered} />
+      {readingIdRef.current && (
+        <ShareSheet
+          readingId={readingIdRef.current}
+          open={shareOpen}
+          onClose={() => setShareOpen(false)}
+        />
+      )}
     </>
   );
 }
@@ -474,6 +486,7 @@ function ReadingView({
   chatStreamText,
   chatStreaming,
   onSendFollowup,
+  onShare,
 }: {
   phase: Phase;
   question: string;
@@ -489,6 +502,7 @@ function ReadingView({
   chatStreamText: string;
   chatStreaming: boolean;
   onSendFollowup: (text: string) => void;
+  onShare: () => void;
 }) {
   const { t } = useLocale();
   const canRetell =
@@ -684,9 +698,16 @@ function ReadingView({
                     >
                       {t("reading.followup.send")}
                     </button>
+                    <button
+                      type="button"
+                      onClick={onShare}
+                      className="font-label text-[10px] text-[var(--color-amber)] hover:text-[var(--color-paper)] transition-colors"
+                    >
+                      {t("share.button")} ↗
+                    </button>
                     <Link
                       href="/"
-                      className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors"
+                      className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors ml-auto"
                     >
                       {t("reading.followup.end")}
                     </Link>
