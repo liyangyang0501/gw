@@ -227,12 +227,18 @@ function CardFace({
         {card.numeral}
       </div>
 
-      {/* Middle: glyph */}
+      {/* Middle: glyph.
+          U+FE0E after the codepoint is the text-presentation variation
+          selector — forces the OS to render zodiac / astrological symbols
+          (♋ ♌ ♃ ♈ …) as text, not color emoji. */}
       <div
         className={`font-display ${glyphSize} leading-none`}
-        style={{ color: "oklch(35% 0.1 55)" }}
+        style={{
+          color: "oklch(35% 0.1 55)",
+          fontVariantEmoji: "text",
+        }}
       >
-        {card.glyph}
+        {card.glyph + "\uFE0E"}
       </div>
 
       {/* Bottom: card name */}
