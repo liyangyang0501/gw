@@ -11,9 +11,6 @@ export const LOCALE_LABELS: Record<Locale, string> = {
 };
 
 type Dict = {
-  // Header
-  "header.begin": string;
-  "header.back": string;
   // Landing
   "landing.kicker": string;
   "landing.h1.line1": string;
@@ -112,9 +109,6 @@ type Dict = {
 };
 
 const EN: Dict = {
-  "header.begin": "begin",
-  "header.back": "← back",
-
   "landing.kicker": "an ai tarot reader · for the questions that keep you up",
   "landing.h1.line1": "Three cards.",
   "landing.h1.line2": "One question.",
@@ -247,9 +241,6 @@ const EN: Dict = {
 };
 
 const ZH: Dict = {
-  "header.begin": "开始",
-  "header.back": "← 返回",
-
   "landing.kicker": "AI 塔罗师 · 接住你深夜的问题",
   "landing.h1.line1": "三张牌。",
   "landing.h1.line2": "一个问题。",

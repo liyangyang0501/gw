@@ -33,7 +33,7 @@ export default function ReadingsListPage() {
     <>
       <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
         <Wordmark />
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <LocaleSwitcher />
           <UserMenu />
         </div>

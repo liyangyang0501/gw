@@ -253,17 +253,9 @@ export default function NewReading() {
     <>
       <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
         <Wordmark />
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <LocaleSwitcher />
           <UserMenu />
-          {phase === "compose" && (
-            <Link
-              href="/"
-              className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors"
-            >
-              {t("header.back")}
-            </Link>
-          )}
         </div>
       </header>
 

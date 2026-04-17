@@ -29,16 +29,9 @@ export default function Home() {
     <>
       <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
         <Wordmark />
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <LocaleSwitcher />
           <UserMenu />
-          <Link
-            href="/reading/new"
-            className="btn-ghost"
-            style={{ fontSize: "0.85rem", padding: "0.5rem 0.9rem" }}
-          >
-            {t("header.begin")}
-          </Link>
         </div>
       </header>
 
