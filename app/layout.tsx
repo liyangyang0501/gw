@@ -2,11 +2,27 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import { AuthProvider } from "@/components/AuthProvider";
+import { PWAInit } from "@/components/PWAInit";
 
 export const metadata: Metadata = {
   title: "Noctua — Three cards. One question. After dark.",
   description:
     "A quiet place to ask what you can't ask anyone else. Meet Luna, your AI tarot reader.",
+  applicationName: "Noctua",
+  // Tells iOS Safari to render in standalone mode with a matching status bar
+  // when the user opens the app from their home screen.
+  appleWebApp: {
+    capable: true,
+    title: "Noctua",
+    statusBarStyle: "black-translucent",
+  },
+  // Manifest is served by app/manifest.ts
+  manifest: "/manifest.webmanifest",
+  formatDetection: {
+    telephone: false,
+    email: false,
+    address: false,
+  },
 };
 
 export const viewport: Viewport = {
@@ -14,6 +30,9 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  // Prevents layout shifts from pinch-zoom in the standalone PWA shell.
+  // Users can still zoom for accessibility via system-level gestures.
+  maximumScale: 5,
 };
 
 export default function RootLayout({
@@ -25,6 +44,7 @@ export default function RootLayout({
         <AuthProvider>
           <LocaleProvider>{children}</LocaleProvider>
         </AuthProvider>
+        <PWAInit />
       </body>
     </html>
   );

@@ -13,6 +13,7 @@ import type { Locale, TKey } from "@/lib/i18n";
 import { WAITING_MESSAGES } from "@/lib/i18n";
 import type { ChatMessage } from "@/lib/luna-prompt";
 import { useAuth } from "@/components/AuthProvider";
+import { InstallPrompt } from "@/components/InstallPrompt";
 import { createClient } from "@/lib/supabase/client";
 import {
   createReading,
@@ -47,6 +48,11 @@ export default function NewReading() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [chatStreamText, setChatStreamText] = useState("");
   const [chatStreaming, setChatStreaming] = useState(false);
+  // Once the first reading completes, fire the install prompt.
+  // `triggered` stays true for the rest of this page lifetime; the
+  // InstallPrompt itself decides whether to render (eligibility, dismissal,
+  // standalone detection).
+  const [installPromptTriggered, setInstallPromptTriggered] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   // Also gate on `user` so we don't start a reading before the anonymous
@@ -183,6 +189,15 @@ export default function NewReading() {
     }
   }, [phase]);
 
+  // When the opening reading finishes for the first time in this session,
+  // wait a beat (so the user can read the closing line) and surface the
+  // install prompt. Only fires once.
+  useEffect(() => {
+    if (!textComplete || installPromptTriggered) return;
+    const t = setTimeout(() => setInstallPromptTriggered(true), 4500);
+    return () => clearTimeout(t);
+  }, [textComplete, installPromptTriggered]);
+
   // On first entering "reading" phase, lock the reading's locale to current.
   // After that, changing `locale` doesn't trigger a new fetch — user has to opt in
   // via the "re-tell" button (which sets readingLocale = locale).
@@ -295,6 +310,8 @@ export default function NewReading() {
           )}
         </AnimatePresence>
       </main>
+
+      <InstallPrompt triggered={installPromptTriggered} />
     </>
   );
 }
