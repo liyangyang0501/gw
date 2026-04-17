@@ -97,6 +97,15 @@ type Dict = {
   "auth.signin.back": string;
   "auth.callback.processing": string;
   "auth.callback.error": string;
+  // Add-to-home-screen install prompt
+  "install.title": string;
+  "install.desc": string;
+  "install.android.cta": string;
+  "install.ios.step1": string;
+  "install.ios.step2": string;
+  "install.ios.step3": string;
+  "install.dismiss": string;
+  "install.later": string;
   // Readings (history) pages
   "readings.title": string;
   "readings.empty.title": string;
@@ -228,6 +237,16 @@ const EN: Dict = {
   "auth.callback.error":
     "That link didn't work. It may have expired. Try again.",
 
+  "install.title": "Keep Luna close",
+  "install.desc":
+    "Add Noctua to your home screen. Opens in one tap, no browser bar, and your readings are there waiting.",
+  "install.android.cta": "Add to home screen",
+  "install.ios.step1": "Tap the share button",
+  "install.ios.step2": "Scroll and tap \"Add to Home Screen\"",
+  "install.ios.step3": "Tap \"Add\" in the top right",
+  "install.dismiss": "not now",
+  "install.later": "maybe later",
+
   "readings.title": "Past readings",
   "readings.empty.title":
     "Nothing here yet. Your readings will show up here after you've done one.",
@@ -358,6 +377,16 @@ const ZH: Dict = {
   "auth.signin.back": "← 返回",
   "auth.callback.processing": "正在登录……",
   "auth.callback.error": "这个链接失效了——可能过期了。再试一次。",
+
+  "install.title": "把露娜放在手边",
+  "install.desc":
+    "把 Noctua 加到主屏幕。一点就开，没有浏览器边框，你的占卜都在里面等着。",
+  "install.android.cta": "添加到主屏幕",
+  "install.ios.step1": "点一下分享按钮",
+  "install.ios.step2": "往下滑，点「添加到主屏幕」",
+  "install.ios.step3": "右上角点「添加」",
+  "install.dismiss": "先不了",
+  "install.later": "下次再说",
 
   "readings.title": "过往的占卜",
   "readings.empty.title": "还是空的。做过占卜之后，都会出现在这里。",
