@@ -12,7 +12,15 @@ export function PWAInit() {
 
     // Only register in production — dev HMR does not play well with SW
     // intercepting navigation requests.
-    if (process.env.NODE_ENV !== "production") return;
+    // Dev escape hatch: append ?enable-sw=1 to any URL to register the SW
+    // locally (needed to smoke-test Web Push against the real service
+    // worker). Persisted in sessionStorage so it survives navigations.
+    const usp = new URLSearchParams(window.location.search);
+    if (usp.get("enable-sw") === "1") {
+      sessionStorage.setItem("noctua.dev.sw", "1");
+    }
+    const devSwEnabled = sessionStorage.getItem("noctua.dev.sw") === "1";
+    if (process.env.NODE_ENV !== "production" && !devSwEnabled) return;
 
     const onLoad = () => {
       navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch((err) => {

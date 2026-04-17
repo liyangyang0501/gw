@@ -119,6 +119,16 @@ type Dict = {
   "daily.empty.desc": string;
   "daily.cta": string;
   "daily.fallback.notice": string;
+  // Push toggle (on /daily)
+  "push.label": string;
+  "push.enable": string;
+  "push.enabled": string;
+  "push.turn_off": string;
+  "push.denied.hint": string;
+  "push.unsupported": string;
+  "push.ios.needs_install": string;
+  "push.working": string;
+  "push.error.generic": string;
   // Share sheet
   "share.button": string;
   "share.title": string;
@@ -281,6 +291,20 @@ const EN: Dict = {
   "daily.fallback.notice":
     "the quiet version — no note tonight, just the card",
 
+  "push.label": "each morning — tonight's card",
+  "push.enable": "turn on",
+  "push.enabled": "on",
+  "push.turn_off": "turn off",
+  "push.denied.hint":
+    "notifications are blocked for this site. enable them in browser settings to turn this on.",
+  "push.unsupported":
+    "this browser doesn't support push notifications.",
+  "push.ios.needs_install":
+    "add Noctua to your home screen first — iOS only delivers push to installed apps.",
+  "push.working": "…",
+  "push.error.generic":
+    "couldn't turn that on. try again in a minute.",
+
   "share.button": "share",
   "share.title": "Take it with you",
   "share.desc":
@@ -440,6 +464,18 @@ const ZH: Dict = {
   "daily.empty.desc": "过几分钟再来看看——或者直接让她给你抽三张。",
   "daily.cta": "让她为我抽三张 →",
   "daily.fallback.notice": "安静的版本——今晚没有附言，只有这张牌",
+
+  "push.label": "每天早上——今天的牌",
+  "push.enable": "开启",
+  "push.enabled": "已开启",
+  "push.turn_off": "关闭",
+  "push.denied.hint":
+    "这个网站的通知被浏览器屏蔽了。去浏览器设置里打开它才能启用。",
+  "push.unsupported": "这个浏览器不支持推送通知。",
+  "push.ios.needs_install":
+    "先把 Noctua 加到主屏幕——iOS 只给已安装的 app 发推送。",
+  "push.working": "……",
+  "push.error.generic": "没能打开，过一会儿再试试。",
 
   "share.button": "分享",
   "share.title": "带走这张牌",

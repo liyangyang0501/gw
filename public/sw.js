@@ -40,6 +40,62 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// ── Web Push ─────────────────────────────────────────────────
+// Server sends a JSON payload via web-push: { title, body, url, tag? }.
+// We never rely on the push event to fetch more data — the payload is
+// the whole message so offline devices still render correctly on the
+// next wake.
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    // Some push services deliver plain text; treat as body.
+    data = { body: event.data ? event.data.text() : "" };
+  }
+
+  const title = data.title || "Noctua";
+  const options = {
+    body: data.body || "",
+    icon: "/apple-icon",
+    badge: "/icon/tab",
+    tag: data.tag || "noctua-daily",
+    // renotify=false prevents the phone from buzzing twice if the same
+    // tag is re-sent within the day (e.g. cron retry).
+    renotify: false,
+    data: { url: data.url || "/daily" },
+  };
+
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || "/";
+  event.waitUntil(
+    (async () => {
+      // If a tab is already open, focus it instead of spawning a new one.
+      const allClients = await self.clients.matchAll({
+        type: "window",
+        includeUncontrolled: true,
+      });
+      for (const client of allClients) {
+        if ("focus" in client) {
+          try {
+            await client.navigate(url);
+          } catch {
+            // Some browsers throw on cross-scope navigate; ignore.
+          }
+          return client.focus();
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow(url);
+      }
+    })(),
+  );
+});
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
 

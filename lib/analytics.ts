@@ -71,6 +71,13 @@ export type EventMap = {
   install_prompt_shown: { platform: "ios" | "android" | "other" };
   install_accepted: { platform: "ios" | "android" | "other" };
   install_dismissed: { platform: "ios" | "android" | "other" };
+
+  // Web Push
+  push_enable_clicked: { surface: "daily_page" };
+  push_permission_granted: {};
+  push_permission_denied: {};
+  push_subscribed: { locale: Locale };
+  push_unsubscribed: {};
 };
 
 export type EventName = keyof EventMap;

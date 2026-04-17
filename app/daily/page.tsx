@@ -7,6 +7,7 @@ import { Wordmark } from "@/components/Wordmark";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { UserMenu } from "@/components/UserMenu";
 import { TarotCard } from "@/components/TarotCard";
+import { PushToggle } from "@/components/PushToggle";
 import { useLocale } from "@/components/LocaleProvider";
 import { createClient } from "@/lib/supabase/client";
 import { getLatestDailyCard, type DailyCardRow } from "@/lib/db/daily";
@@ -123,13 +124,16 @@ export default function DailyPage() {
                   </p>
                 )}
 
-                <div className="mt-10">
+                <div className="mt-10 flex flex-col gap-4">
                   <Link
                     href="/reading/new"
-                    className="font-label text-[10px] text-[var(--color-amber)] hover:text-[var(--color-paper)] transition-colors"
+                    className="font-label text-[10px] text-[var(--color-amber)] hover:text-[var(--color-paper)] transition-colors self-start"
                   >
                     {t("daily.cta")}
                   </Link>
+                  <div className="border-t border-[var(--color-line)] pt-4">
+                    <PushToggle />
+                  </div>
                 </div>
               </div>
             </div>
