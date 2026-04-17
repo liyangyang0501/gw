@@ -8,6 +8,7 @@ import { Wordmark } from "@/components/Wordmark";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { UserMenu } from "@/components/UserMenu";
 import { TarotCard } from "@/components/TarotCard";
+import { ShareSheet } from "@/components/ShareSheet";
 import { useAuth } from "@/components/AuthProvider";
 import { useLocale } from "@/components/LocaleProvider";
 import { createClient } from "@/lib/supabase/client";
@@ -28,6 +29,7 @@ export default function ReadingDetailPage() {
   const [reading, setReading] = useState<ReadingRow | null>(null);
   const [messages, setMessages] = useState<MessageRow[]>([]);
   const [notFound, setNotFound] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
 
   useEffect(() => {
     if (authLoading || !user || !id) return;
@@ -68,13 +70,22 @@ export default function ReadingDetailPage() {
       </header>
 
       <main className="flex-1 px-5 pb-20 mx-auto w-full max-w-[720px]">
-        <div className="pt-6">
+        <div className="pt-6 flex items-center justify-between">
           <Link
             href="/readings"
             className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors"
           >
             {t("readings.detail.back")}
           </Link>
+          {reading && (
+            <button
+              type="button"
+              onClick={() => setShareOpen(true)}
+              className="font-label text-[10px] text-[var(--color-amber)] hover:text-[var(--color-paper)] transition-colors"
+            >
+              {t("share.button")} ↗
+            </button>
+          )}
         </div>
 
         {notFound ? (
@@ -206,6 +217,14 @@ export default function ReadingDetailPage() {
           </motion.div>
         )}
       </main>
+
+      {id && (
+        <ShareSheet
+          readingId={id}
+          open={shareOpen}
+          onClose={() => setShareOpen(false)}
+        />
+      )}
     </>
   );
 }
