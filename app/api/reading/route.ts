@@ -10,7 +10,7 @@ const client = new OpenAI({
   baseURL: process.env.LITELLM_BASE_URL,
 });
 
-const MODEL = process.env.LITELLM_MODEL ?? "glm-5.1";
+const MODEL = process.env.LITELLM_MODEL ?? "minimax-m2.7";
 
 type Body = { question: string; spread: DrawnCard[]; locale?: Locale };
 

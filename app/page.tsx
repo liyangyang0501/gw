@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { Wordmark } from "@/components/Wordmark";
 import { TarotCard } from "@/components/TarotCard";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { UserMenu } from "@/components/UserMenu";
 import { useLocale } from "@/components/LocaleProvider";
 import { CARDS, cardName } from "@/lib/tarot";
 import type { TKey } from "@/lib/i18n";
@@ -28,15 +29,9 @@ export default function Home() {
     <>
       <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
         <Wordmark />
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <LocaleSwitcher />
-          <Link
-            href="/reading/new"
-            className="btn-ghost"
-            style={{ fontSize: "0.85rem", padding: "0.5rem 0.9rem" }}
-          >
-            {t("header.begin")}
-          </Link>
+          <UserMenu />
         </div>
       </header>
 

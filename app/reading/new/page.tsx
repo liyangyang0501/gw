@@ -6,16 +6,30 @@ import { motion, AnimatePresence } from "motion/react";
 import { Wordmark } from "@/components/Wordmark";
 import { TarotCard } from "@/components/TarotCard";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { UserMenu } from "@/components/UserMenu";
 import { useLocale } from "@/components/LocaleProvider";
 import { drawThree, type DrawnCard } from "@/lib/tarot";
 import type { Locale, TKey } from "@/lib/i18n";
 import { WAITING_MESSAGES } from "@/lib/i18n";
 import type { ChatMessage } from "@/lib/luna-prompt";
+import { useAuth } from "@/components/AuthProvider";
+import { createClient } from "@/lib/supabase/client";
+import {
+  createReading,
+  finalizeReading,
+  retellReading,
+  insertMessage,
+} from "@/lib/db/readings";
 
 type Phase = "compose" | "shuffling" | "revealing" | "reading";
 
 export default function NewReading() {
   const { t, locale } = useLocale();
+  const { user, loading: authLoading } = useAuth();
+  const supabase = useMemo(() => createClient(), []);
+  // The DB id of the current reading row. Set when `handleBegin` inserts
+  // a pending row; used by the finalize / retell / message writes below.
+  const readingIdRef = useRef<string | null>(null);
 
   const [phase, setPhase] = useState<Phase>("compose");
   const [question, setQuestion] = useState("");
@@ -35,11 +49,15 @@ export default function NewReading() {
   const [chatStreaming, setChatStreaming] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const canSubmit = question.trim().length > 5;
+  // Also gate on `user` so we don't start a reading before the anonymous
+  // session is ready — the DB insert would fail RLS without a user_id.
+  const canSubmit = question.trim().length > 5 && !!user && !authLoading;
 
-  function handleBegin() {
-    if (!canSubmit) return;
+  async function handleBegin() {
+    if (!canSubmit || !user) return;
     const drawn = drawThree();
+    const q = question.trim();
+
     setSpread(drawn);
     setReadingLocale(null); // new reading will use current locale when it fires
     setInterpText("");
@@ -47,7 +65,21 @@ export default function NewReading() {
     setMessages([]);
     setChatStreamText("");
     setChatStreaming(false);
+    readingIdRef.current = null;
+    hasOpeningRef.current = false;
     setPhase("shuffling");
+
+    // Persist the pending reading row in the background. Don't block the
+    // UI on this — if it fails, the reading still works; it just won't
+    // end up in history.
+    createReading(supabase, {
+      user_id: user.id,
+      question: q,
+      spread: drawn,
+      locale,
+    }).then((id) => {
+      readingIdRef.current = id;
+    });
   }
 
   function handleRetell() {
@@ -80,6 +112,13 @@ export default function NewReading() {
     setMessages((m) => [...m, { role: "user", content: text }]);
     setChatStreamText("");
     setChatStreaming(true);
+
+    // Persist the user message now — even if the assistant stream fails
+    // later, we still want to remember what the user said.
+    const rid = readingIdRef.current;
+    if (rid) {
+      insertMessage(supabase, rid, { role: "user", content: text });
+    }
 
     try {
       const res = await fetch("/api/chat", {
@@ -114,6 +153,11 @@ export default function NewReading() {
       setMessages((m) => [...m, { role: "assistant", content: acc }]);
       setChatStreamText("");
       setChatStreaming(false);
+
+      // Persist Luna's reply.
+      if (rid) {
+        insertMessage(supabase, rid, { role: "assistant", content: acc });
+      }
     } catch {
       const errMsg = t("reading.error.interrupted");
       setMessages((m) => [...m, { role: "assistant", content: errMsg }]);
@@ -151,8 +195,14 @@ export default function NewReading() {
   // Stream Luna's interpretation from the server.
   // Fires when phase becomes "reading" and readingLocale is set, or when
   // readingLocale changes (user requested a re-tell in a different language).
+  //
+  // `isRetell` is inferred from readingLocale changing after we already have
+  // interpretation text (or after textComplete previously went true). We
+  // track it via a ref so the effect doesn't need to re-read stale state.
+  const hasOpeningRef = useRef(false);
   useEffect(() => {
     if (phase !== "reading" || !spread || readingLocale === null) return;
+    const wasRetell = hasOpeningRef.current;
     const ac = new AbortController();
     (async () => {
       try {
@@ -177,6 +227,18 @@ export default function NewReading() {
           setInterpText(acc);
         }
         setTextComplete(true);
+        hasOpeningRef.current = true;
+
+        // Persist to Supabase. Retell overwrites + clears messages;
+        // first-time completion finalizes the pending row.
+        const rid = readingIdRef.current;
+        if (rid) {
+          if (wasRetell) {
+            retellReading(supabase, rid, acc, readingLocale);
+          } else {
+            finalizeReading(supabase, rid, acc);
+          }
+        }
       } catch (err) {
         if ((err as { name?: string })?.name === "AbortError") return;
         setInterpText(t("reading.error.interrupted"));
@@ -191,16 +253,9 @@ export default function NewReading() {
     <>
       <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
         <Wordmark />
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <LocaleSwitcher />
-          {phase === "compose" && (
-            <Link
-              href="/"
-              className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors"
-            >
-              {t("header.back")}
-            </Link>
-          )}
+          <UserMenu />
         </div>
       </header>
 

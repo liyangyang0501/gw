@@ -1,0 +1,154 @@
+// Client-side DB helpers for readings + messages. All operations go through
+// the Supabase browser client so RLS policies enforce that users can only
+// touch their own rows.
+
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { DrawnCard } from "@/lib/tarot";
+import type { Locale } from "@/lib/i18n";
+import type { ChatMessage } from "@/lib/luna-prompt";
+
+export type ReadingRow = {
+  id: string;
+  user_id: string;
+  question: string;
+  spread: DrawnCard[];
+  interpretation: string | null;
+  locale: Locale;
+  status: "pending" | "complete" | "failed";
+  created_at: string;
+  updated_at: string;
+};
+
+export type MessageRow = {
+  id: string;
+  reading_id: string;
+  role: "user" | "assistant";
+  content: string;
+  created_at: string;
+};
+
+/** Create a new reading row in the `pending` state. Returns the new row's id. */
+export async function createReading(
+  supabase: SupabaseClient,
+  input: {
+    user_id: string;
+    question: string;
+    spread: DrawnCard[];
+    locale: Locale;
+  },
+): Promise<string | null> {
+  const { data, error } = await supabase
+    .from("readings")
+    .insert({
+      user_id: input.user_id,
+      question: input.question,
+      spread: input.spread,
+      locale: input.locale,
+      status: "pending",
+    })
+    .select("id")
+    .single();
+
+  if (error) {
+    console.error("[db] createReading failed:", error);
+    return null;
+  }
+  return data.id as string;
+}
+
+/** Commit the opening interpretation and flip status to complete. */
+export async function finalizeReading(
+  supabase: SupabaseClient,
+  readingId: string,
+  interpretation: string,
+): Promise<void> {
+  const { error } = await supabase
+    .from("readings")
+    .update({ interpretation, status: "complete" })
+    .eq("id", readingId);
+  if (error) console.error("[db] finalizeReading failed:", error);
+}
+
+/** Retell: overwrite interpretation + locale + clear follow-up messages. */
+export async function retellReading(
+  supabase: SupabaseClient,
+  readingId: string,
+  newInterpretation: string,
+  newLocale: Locale,
+): Promise<void> {
+  // Wipe existing follow-ups — they were written against the old voice.
+  const { error: delErr } = await supabase
+    .from("messages")
+    .delete()
+    .eq("reading_id", readingId);
+  if (delErr) console.error("[db] retellReading delete messages failed:", delErr);
+
+  const { error } = await supabase
+    .from("readings")
+    .update({ interpretation: newInterpretation, locale: newLocale })
+    .eq("id", readingId);
+  if (error) console.error("[db] retellReading update failed:", error);
+}
+
+export async function insertMessage(
+  supabase: SupabaseClient,
+  readingId: string,
+  msg: ChatMessage,
+): Promise<void> {
+  const { error } = await supabase.from("messages").insert({
+    reading_id: readingId,
+    role: msg.role,
+    content: msg.content,
+  });
+  if (error) console.error("[db] insertMessage failed:", error);
+}
+
+export async function listReadings(
+  supabase: SupabaseClient,
+  userId: string,
+): Promise<ReadingRow[]> {
+  const { data, error } = await supabase
+    .from("readings")
+    .select("*")
+    .eq("user_id", userId)
+    .eq("status", "complete")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("[db] listReadings failed:", error);
+    return [];
+  }
+  return (data ?? []) as ReadingRow[];
+}
+
+export async function getReading(
+  supabase: SupabaseClient,
+  id: string,
+): Promise<ReadingRow | null> {
+  const { data, error } = await supabase
+    .from("readings")
+    .select("*")
+    .eq("id", id)
+    .single();
+  if (error) {
+    console.error("[db] getReading failed:", error);
+    return null;
+  }
+  return data as ReadingRow;
+}
+
+export async function listMessages(
+  supabase: SupabaseClient,
+  readingId: string,
+): Promise<MessageRow[]> {
+  const { data, error } = await supabase
+    .from("messages")
+    .select("*")
+    .eq("reading_id", readingId)
+    .order("created_at", { ascending: true });
+  if (error) {
+    console.error("[db] listMessages failed:", error);
+    return [];
+  }
+  return (data ?? []) as MessageRow[];
+}
