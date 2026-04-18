@@ -8,6 +8,14 @@ import type { ChatMessage } from "@/lib/characters/types";
 import type { DrawnCard } from "@/lib/tarot";
 import type { Locale } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
+import {
+  estimateTokens,
+  hasBudgetRemaining,
+  recordUsage,
+} from "@/lib/db/usage";
+
+const MAX_USER_MESSAGE_CHARS = 2000;
+const CHAT_MAX_OUTPUT_TOKENS = 300;
 
 export const runtime = "nodejs";
 
@@ -16,12 +24,7 @@ type Body = {
   character_id?: string;
   // Full conversation so far, oldest first. The last turn must be a
   // user message — that's what the character is about to reply to.
-  // On first load (generating the opening line) pass an empty array.
   history: ChatMessage[];
-  // When true, we're asking for the character's opening line on a
-  // fresh thread. history must be empty. Skips the "must end with user"
-  // check and passes a one-line system nudge.
-  opening?: boolean;
 };
 
 // Free-form companion chat — uses the character's `chat` mode prompt.
@@ -35,22 +38,19 @@ export async function POST(req: Request) {
     return new Response("invalid json", { status: 400 });
   }
 
-  if (!Array.isArray(body.history)) {
+  if (!Array.isArray(body.history) || body.history.length === 0) {
     return new Response("missing history", { status: 400 });
   }
 
   const locale: Locale = body.locale === "zh" ? "zh" : "en";
   const characterId = body.character_id ?? DEFAULT_CHARACTER_ID;
-  const opening = body.opening === true;
 
-  if (opening && body.history.length !== 0) {
-    return new Response("opening requires empty history", { status: 400 });
+  const last = body.history[body.history.length - 1];
+  if (!last || last.role !== "user") {
+    return new Response("history must end with a user turn", { status: 400 });
   }
-  if (!opening) {
-    const last = body.history[body.history.length - 1];
-    if (!last || last.role !== "user") {
-      return new Response("history must end with a user turn", { status: 400 });
-    }
+  if (last.content.length > MAX_USER_MESSAGE_CHARS) {
+    return new Response("message-too-long", { status: 400 });
   }
 
   // Auth + gate: must have a completed reading with this character.
@@ -80,26 +80,30 @@ export async function POST(req: Request) {
     return new Response("reading-required", { status: 403 });
   }
 
+  // Daily budget guard. If the user has already burned their token
+  // allowance today, reject before spending LLM cost on them. Global
+  // LiteLLM budget is the outer backstop.
+  if (!(await hasBudgetRemaining(user.id))) {
+    return new Response("daily-budget-exceeded", { status: 429 });
+  }
+
+  // Measure the gap since their last reading so the bridge message can
+  // tell Luna whether this is a fresh continuation or a check-in after
+  // some time. No more server-generated opening line — Luna just waits
+  // for the user to write something, then responds with context.
+  const readingAtMs = new Date(latestReading.created_at as string).getTime();
+  const minutesSinceReading = Math.max(0, (Date.now() - readingAtMs) / 60_000);
+
   const systemPrompt = systemPromptFor(characterId, "chat", locale);
   const bridgeMessage = buildBridgeMessage(
     latestReading as BridgeReadingRow,
     locale,
+    minutesSinceReading,
   );
 
-  // Opening-line nudge: give the model a tiny instruction rather than
-  // relying on a user message. Keeps the chat prompt contract clean.
-  const openingNudgeEn =
-    "This is the first time the person has opened chat with you after the reading above. Write a single short opening — one or two sentences, no more. You can lightly acknowledge what you just did together (a word, a half-sentence — not a recap). Leave space for them to say anything, or nothing. Don't re-interpret the cards. Don't ask a big question.";
-  const openingNudgeZh =
-    "这是 ta 占卜结束后第一次打开聊天。写一条短短的开场：一到两句就够。可以轻轻带一下你们刚刚一起做的那次占卜（一两个字、半句话就够——不是复述）。然后把空间留给 ta，ta 想说什么都可以，什么都不说也可以。不要重新解读牌。不要抛一个大问题。";
-
-  // Merge system pieces into a single system message — some LLM providers
-  // reject multiple consecutive system turns, and the opening branch would
-  // otherwise send zero user/assistant turns, which Minimax rejects as
-  // "chat content is empty".
-  const systemCombined = opening
-    ? [systemPrompt, bridgeMessage, locale === "zh" ? openingNudgeZh : openingNudgeEn].join("\n\n———\n\n")
-    : [systemPrompt, bridgeMessage].join("\n\n———\n\n");
+  // Merge system pieces into a single system message. Some LLM providers
+  // (Minimax specifically) reject multiple consecutive system turns.
+  const systemCombined = [systemPrompt, bridgeMessage].join("\n\n———\n\n");
 
   // Cap history sent to the LLM. The persistent thread grows forever;
   // without a memory-distillation system (deferred to app version) we
@@ -112,36 +116,51 @@ export async function POST(req: Request) {
       ? body.history.slice(-HISTORY_TURN_CAP)
       : body.history;
 
-  const llmMessages = opening
-    ? [
-        { role: "system" as const, content: systemCombined },
-        // Minimum-viable user turn so the model has something to reply to.
-        // The opening instructions live in systemCombined above.
-        {
-          role: "user" as const,
-          content: locale === "zh" ? "（我打开了聊天）" : "(I opened chat)",
-        },
-      ]
-    : [
-        { role: "system" as const, content: systemCombined },
-        ...trimmed.map((m) => ({ role: m.role, content: m.content })),
-      ];
+  const llmMessages = [
+    { role: "system" as const, content: systemCombined },
+    ...trimmed.map((m) => ({ role: m.role, content: m.content })),
+  ];
 
   const stream = await getLLMClient().chat.completions.create({
     model: LLM_MODEL,
     stream: true,
     temperature: 0.9,
+    max_tokens: CHAT_MAX_OUTPUT_TOKENS,
+    // Ask for usage in the final chunk. LiteLLM passes this through
+    // on backends that support it; if we don't get it we fall back to
+    // a char-length estimate below.
+    stream_options: { include_usage: true },
     messages: llmMessages,
   });
+
+  // Rough prompt size estimate — used if the provider drops usage info.
+  const promptCharEstimate = llmMessages.reduce(
+    (n, m) => n + (m.content?.length ?? 0),
+    0,
+  );
 
   const displayName = getCharacter(characterId).nameFor(locale);
   const encoder = new TextEncoder();
   const rs = new ReadableStream({
     async start(controller) {
+      let acc = "";
+      let usagePrompt = 0;
+      let usageCompletion = 0;
       try {
         for await (const chunk of stream) {
           const delta = chunk.choices?.[0]?.delta?.content ?? "";
-          if (delta) controller.enqueue(encoder.encode(delta));
+          if (delta) {
+            acc += delta;
+            controller.enqueue(encoder.encode(delta));
+          }
+          // Final usage chunk (OpenAI-compatible): choices is usually []
+          // and `usage` carries the real token counts.
+          const u = (chunk as { usage?: { prompt_tokens?: number; completion_tokens?: number } })
+            .usage;
+          if (u) {
+            usagePrompt = u.prompt_tokens ?? 0;
+            usageCompletion = u.completion_tokens ?? 0;
+          }
         }
       } catch (err) {
         const fallback =
@@ -152,6 +171,12 @@ export async function POST(req: Request) {
         console.error("chat/free stream error:", err);
       } finally {
         controller.close();
+        // Record usage regardless of stream success so a half-failed
+        // generation still counts toward the budget. Fall back to
+        // char-heuristic when the provider didn't give us numbers.
+        const promptTokens = usagePrompt || estimateTokens("x".repeat(promptCharEstimate));
+        const completionTokens = usageCompletion || estimateTokens(acc);
+        void recordUsage(user.id, promptTokens, completionTokens);
       }
     },
   });
@@ -178,7 +203,31 @@ type BridgeReadingRow = {
   created_at: string;
 };
 
-function buildBridgeMessage(r: BridgeReadingRow, locale: Locale): string {
+function describeGapZh(minutes: number): string {
+  if (minutes < 60) return `${Math.max(1, Math.round(minutes))} 分钟`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours} 小时`;
+  const days = Math.round(hours / 24);
+  return `${days} 天`;
+}
+
+function describeGapEn(minutes: number): string {
+  if (minutes < 60) {
+    const m = Math.max(1, Math.round(minutes));
+    return m === 1 ? "a minute" : `${m} minutes`;
+  }
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return hours === 1 ? "an hour" : `${hours} hours`;
+  const days = Math.round(hours / 24);
+  return days === 1 ? "a day" : `${days} days`;
+}
+
+function buildBridgeMessage(
+  r: BridgeReadingRow,
+  locale: Locale,
+  minutesSinceReading: number,
+): string {
+  const recent = minutesSinceReading < 10;
   const spreadLines = r.spread
     .map((d) => {
       if (locale === "zh") {
@@ -199,28 +248,41 @@ function buildBridgeMessage(r: BridgeReadingRow, locale: Locale): string {
   const interp = (r.interpretation ?? "").trim();
 
   if (locale === "zh") {
+    const header = recent
+      ? "【上一次占卜的上下文 — 你和 ta 刚刚一起做过这次解读】"
+      : `【ta 上一次和你做过的占卜（大概 ${describeGapZh(minutesSinceReading)} 前）】`;
+    const tail = recent
+      ? "现在是那次占卜之后的聊天。你记得这些牌、你说过的话、你给出的「今晚的一点建议」。如果 ta 问起牌，按上面的内容来，**不要自己编数量、编牌名、编解读**。聊天的时候不要把整段解读再重复一遍；像朋友一样自然地接下来。"
+      : "现在 ta 又来找你聊了。那次解读过去了一段时间——ta 可能还在想、可能忘了、可能有别的事想说。**不要主动把那次占卜重新推给 ta**；ta 提才聊，不提就按今天的对话来。如果 ta 问起牌，按上面的内容来，**不要自己编数量、编牌名、编解读**。";
     return [
-      "【上一次占卜的上下文 — 你和 ta 刚刚一起做过这次解读】",
+      header,
       `ta 当时问的是：「${r.question.trim()}」`,
-      `你抽到的三张牌：`,
+      `**这次一共抽了 3 张牌（不是 2 张，不是 4 张，就是 3 张：过去、当下、未来）。**`,
       spreadLines,
       ``,
       `你给 ta 的解读原文：`,
       interp,
       ``,
-      `现在是那次占卜之后的聊天。你记得这些牌、你说过的话、你给出的「今晚的一点建议」。聊天的时候不要把整段解读再重复一遍；像朋友一样自然地接下来。`,
+      tail,
     ].join("\n");
   }
 
+  const headerEn = recent
+    ? "[Context from the reading you just did together]"
+    : `[Their last reading with you — about ${describeGapEn(minutesSinceReading)} ago]`;
+  const tailEn = recent
+    ? `This chat is happening right after that reading. You remember the cards, what you said, and the "Tonight's nudge" you closed with. If they ask about the cards, stay accurate to the above — **never invent counts, names, or interpretations**. Don't recap the whole reading; pick up from here like a friend would.`
+    : `They've come back to chat after a gap. Don't push the old reading on them — if they bring it up, pick it up; if not, follow whatever they want to talk about tonight. If they ask about the cards, stay accurate to the above — **never invent counts, names, or interpretations**.`;
+
   return [
-    "[Context from the reading you just did together]",
+    headerEn,
     `They asked: "${r.question.trim()}"`,
-    `You drew three cards:`,
+    `**This reading used exactly 3 cards (not 2, not 4 — three: past, present, future).**`,
     spreadLines,
     ``,
     `What you told them:`,
     interp,
     ``,
-    `This chat is happening right after that reading. You remember the cards, what you said, and the "Tonight's nudge" you closed with. Don't recap the whole reading — just pick up from here like a friend would.`,
+    tailEn,
   ].join("\n");
 }
