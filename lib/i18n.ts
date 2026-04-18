@@ -165,9 +165,9 @@ const EN: Dict = {
   "landing.kicker": "an ai tarot reader · for the questions that keep you up",
   "landing.h1.line1": "Three cards.",
   "landing.h1.line2": "One question.",
-  "landing.h1.line3": "After dark.",
+  "landing.h1.line3": "Right now.",
   "landing.intro":
-    "Luna's been here for a while, listening. Tell her the thing you can't tell anyone else. She won't tell you what to do — she'll just show you what you've been circling.",
+    "Tarot isn't here to predict the future. It's here to help you see the answer you already know but won't admit.\n\n— Luna",
   "landing.cta": "Begin your reading",
   "landing.free": "first one's on the house",
   "landing.letter.label": "a note from luna",
@@ -361,9 +361,9 @@ const ZH: Dict = {
   "landing.kicker": "AI 塔罗师 · 接住你深夜的问题",
   "landing.h1.line1": "三张牌。",
   "landing.h1.line2": "一个问题。",
-  "landing.h1.line3": "天黑以后。",
+  "landing.h1.line3": "就现在。",
   "landing.intro":
-    "露娜在这儿很久了，一直在听。那些跟别人开不了口的话，可以讲给她。她不替你做决定，只帮你看清——你最近，到底在回避什么。",
+    "塔罗不是用来预测未来的。它只是让你看清那个你早就知道却不愿承认的答案。\n\n—— 露娜",
   "landing.cta": "开始占卜",
   "landing.free": "第一次不收钱",
   "landing.letter.label": "露娜写的几句",
