@@ -221,10 +221,10 @@ export default function Home() {
       <style>{`
         @keyframes card-float {
           0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-8px); }
+          50% { transform: translateY(-22px); }
         }
         .card-idle {
-          animation: card-float 6s ease-in-out infinite;
+          animation: card-float 4.5s ease-in-out infinite;
         }
       `}</style>
     </>
