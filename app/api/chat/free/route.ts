@@ -8,6 +8,14 @@ import type { ChatMessage } from "@/lib/characters/types";
 import type { DrawnCard } from "@/lib/tarot";
 import type { Locale } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
+import {
+  estimateTokens,
+  hasBudgetRemaining,
+  recordUsage,
+} from "@/lib/db/usage";
+
+const MAX_USER_MESSAGE_CHARS = 2000;
+const CHAT_MAX_OUTPUT_TOKENS = 300;
 
 export const runtime = "nodejs";
 
@@ -51,6 +59,9 @@ export async function POST(req: Request) {
     if (!last || last.role !== "user") {
       return new Response("history must end with a user turn", { status: 400 });
     }
+    if (last.content.length > MAX_USER_MESSAGE_CHARS) {
+      return new Response("message-too-long", { status: 400 });
+    }
   }
 
   // Auth + gate: must have a completed reading with this character.
@@ -80,6 +91,13 @@ export async function POST(req: Request) {
     return new Response("reading-required", { status: 403 });
   }
 
+  // Daily budget guard. If the user has already burned their token
+  // allowance today, reject before spending LLM cost on them. Global
+  // LiteLLM budget is the outer backstop.
+  if (!(await hasBudgetRemaining(user.id))) {
+    return new Response("daily-budget-exceeded", { status: 429 });
+  }
+
   const systemPrompt = systemPromptFor(characterId, "chat", locale);
   const bridgeMessage = buildBridgeMessage(
     latestReading as BridgeReadingRow,
@@ -88,10 +106,15 @@ export async function POST(req: Request) {
 
   // Opening-line nudge: give the model a tiny instruction rather than
   // relying on a user message. Keeps the chat prompt contract clean.
+  //
+  // Hard rules: this fires the moment the user clicks "stay with Luna"
+  // — they've literally just finished the reading. We want a greeting,
+  // not a follow-up interrogation. If they want to talk about the
+  // reading, they'll bring it up.
   const openingNudgeEn =
-    "This is the first time the person has opened chat with you after the reading above. Write a single short opening — one or two sentences, no more. You can lightly acknowledge what you just did together (a word, a half-sentence — not a recap). Leave space for them to say anything, or nothing. Don't re-interpret the cards. Don't ask a big question.";
+    "The person just clicked through from the reading they did with you seconds ago. Write one short greeting — one short sentence, absolutely no more. DO NOT ask how they felt about the reading. DO NOT mention the cards or the spread. DO NOT ask any question at all. Just acknowledge you're here and leave space. Good examples: \"there you are.\" / \"hey.\" / \"i'm here. take your time.\" / \"no rush.\" Bad examples: \"how was the reading?\" / \"what did you think of that last card?\" / \"anything you want to go back to?\"";
   const openingNudgeZh =
-    "这是 ta 占卜结束后第一次打开聊天。写一条短短的开场：一到两句就够。可以轻轻带一下你们刚刚一起做的那次占卜（一两个字、半句话就够——不是复述）。然后把空间留给 ta，ta 想说什么都可以，什么都不说也可以。不要重新解读牌。不要抛一个大问题。";
+    "ta 刚刚从和你做过的占卜那边直接点过来，中间没过几秒。写一条短短的招呼——一句话，绝不超过。**绝对不要**问 ta 对占卜的感受。**绝对不要**提牌、提三张、提具体某张。**绝对不要**抛任何问题。就承认你在、给 ta 空间。好的例子：「你还在。」「嗯。」「我在，慢慢来。」「不急。」坏的例子：「牌的事后来怎么样？」「最后那张你怎么看？」「想回去聊哪一张？」";
 
   // Merge system pieces into a single system message — some LLM providers
   // reject multiple consecutive system turns, and the opening branch would
@@ -131,17 +154,42 @@ export async function POST(req: Request) {
     model: LLM_MODEL,
     stream: true,
     temperature: 0.9,
+    max_tokens: CHAT_MAX_OUTPUT_TOKENS,
+    // Ask for usage in the final chunk. LiteLLM passes this through
+    // on backends that support it; if we don't get it we fall back to
+    // a char-length estimate below.
+    stream_options: { include_usage: true },
     messages: llmMessages,
   });
+
+  // Rough prompt size estimate — used if the provider drops usage info.
+  const promptCharEstimate = llmMessages.reduce(
+    (n, m) => n + (m.content?.length ?? 0),
+    0,
+  );
 
   const displayName = getCharacter(characterId).nameFor(locale);
   const encoder = new TextEncoder();
   const rs = new ReadableStream({
     async start(controller) {
+      let acc = "";
+      let usagePrompt = 0;
+      let usageCompletion = 0;
       try {
         for await (const chunk of stream) {
           const delta = chunk.choices?.[0]?.delta?.content ?? "";
-          if (delta) controller.enqueue(encoder.encode(delta));
+          if (delta) {
+            acc += delta;
+            controller.enqueue(encoder.encode(delta));
+          }
+          // Final usage chunk (OpenAI-compatible): choices is usually []
+          // and `usage` carries the real token counts.
+          const u = (chunk as { usage?: { prompt_tokens?: number; completion_tokens?: number } })
+            .usage;
+          if (u) {
+            usagePrompt = u.prompt_tokens ?? 0;
+            usageCompletion = u.completion_tokens ?? 0;
+          }
         }
       } catch (err) {
         const fallback =
@@ -152,6 +200,12 @@ export async function POST(req: Request) {
         console.error("chat/free stream error:", err);
       } finally {
         controller.close();
+        // Record usage regardless of stream success so a half-failed
+        // generation still counts toward the budget. Fall back to
+        // char-heuristic when the provider didn't give us numbers.
+        const promptTokens = usagePrompt || estimateTokens("x".repeat(promptCharEstimate));
+        const completionTokens = usageCompletion || estimateTokens(acc);
+        void recordUsage(user.id, promptTokens, completionTokens);
       }
     },
   });
@@ -202,25 +256,25 @@ function buildBridgeMessage(r: BridgeReadingRow, locale: Locale): string {
     return [
       "【上一次占卜的上下文 — 你和 ta 刚刚一起做过这次解读】",
       `ta 当时问的是：「${r.question.trim()}」`,
-      `你抽到的三张牌：`,
+      `**这次一共抽了 3 张牌（不是 2 张，不是 4 张，就是 3 张：过去、当下、未来）。**`,
       spreadLines,
       ``,
       `你给 ta 的解读原文：`,
       interp,
       ``,
-      `现在是那次占卜之后的聊天。你记得这些牌、你说过的话、你给出的「今晚的一点建议」。聊天的时候不要把整段解读再重复一遍；像朋友一样自然地接下来。`,
+      `现在是那次占卜之后的聊天。你记得这些牌、你说过的话、你给出的「今晚的一点建议」。如果 ta 问起牌，按上面的内容来，**不要自己编数量、编牌名、编解读**。聊天的时候不要把整段解读再重复一遍；像朋友一样自然地接下来。`,
     ].join("\n");
   }
 
   return [
     "[Context from the reading you just did together]",
     `They asked: "${r.question.trim()}"`,
-    `You drew three cards:`,
+    `**This reading used exactly 3 cards (not 2, not 4 — three: past, present, future).**`,
     spreadLines,
     ``,
     `What you told them:`,
     interp,
     ``,
-    `This chat is happening right after that reading. You remember the cards, what you said, and the "Tonight's nudge" you closed with. Don't recap the whole reading — just pick up from here like a friend would.`,
+    `This chat is happening right after that reading. You remember the cards, what you said, and the "Tonight's nudge" you closed with. If they ask about the cards, stay accurate to the above — **never invent counts, names, or interpretations**. Don't recap the whole reading; pick up from here like a friend would.`,
   ].join("\n");
 }

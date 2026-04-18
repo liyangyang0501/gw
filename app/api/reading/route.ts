@@ -3,8 +3,17 @@ import { systemPromptFor, getCharacter, DEFAULT_CHARACTER_ID } from "@/lib/chara
 import { buildReadingUserPrompt } from "@/lib/characters/types";
 import type { DrawnCard } from "@/lib/tarot";
 import type { Locale } from "@/lib/i18n";
+import { createClient } from "@/lib/supabase/server";
+import {
+  estimateTokens,
+  hasBudgetRemaining,
+  recordUsage,
+} from "@/lib/db/usage";
 
 export const runtime = "nodejs";
+
+const MAX_QUESTION_CHARS = 1000;
+const READING_MAX_OUTPUT_TOKENS = 800;
 
 type Body = {
   question: string;
@@ -28,22 +37,46 @@ export async function POST(req: Request) {
   ) {
     return new Response("missing question or spread", { status: 400 });
   }
+  if (body.question.length > MAX_QUESTION_CHARS) {
+    return new Response("question-too-long", { status: 400 });
+  }
 
   const locale: Locale = body.locale === "zh" ? "zh" : "en";
   const characterId = body.character_id ?? DEFAULT_CHARACTER_ID;
+
+  // Auth + daily-budget gate. Readings are the most token-heavy surface
+  // (Luna writes 180-260 words), so they count against the same per-user
+  // daily ceiling that chat uses.
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return new Response("unauthorized", { status: 401 });
+  if (!(await hasBudgetRemaining(user.id))) {
+    return new Response("daily-budget-exceeded", { status: 429 });
+  }
+
+  const messages = [
+    { role: "system" as const, content: systemPromptFor(characterId, "reading", locale) },
+    {
+      role: "user" as const,
+      content: buildReadingUserPrompt(body.question, body.spread, locale),
+    },
+  ];
 
   const stream = await getLLMClient().chat.completions.create({
     model: LLM_MODEL,
     stream: true,
     temperature: 0.85,
-    messages: [
-      { role: "system", content: systemPromptFor(characterId, "reading", locale) },
-      {
-        role: "user",
-        content: buildReadingUserPrompt(body.question, body.spread, locale),
-      },
-    ],
+    max_tokens: READING_MAX_OUTPUT_TOKENS,
+    stream_options: { include_usage: true },
+    messages,
   });
+
+  const promptCharEstimate = messages.reduce(
+    (n, m) => n + (m.content?.length ?? 0),
+    0,
+  );
 
   // Error copy mentions the reader by name so when Kai ships the fallback
   // reads "Kai fell silent" not "Luna fell silent".
@@ -53,10 +86,22 @@ export async function POST(req: Request) {
   const encoder = new TextEncoder();
   const rs = new ReadableStream({
     async start(controller) {
+      let acc = "";
+      let usagePrompt = 0;
+      let usageCompletion = 0;
       try {
         for await (const chunk of stream) {
           const delta = chunk.choices?.[0]?.delta?.content ?? "";
-          if (delta) controller.enqueue(encoder.encode(delta));
+          if (delta) {
+            acc += delta;
+            controller.enqueue(encoder.encode(delta));
+          }
+          const u = (chunk as { usage?: { prompt_tokens?: number; completion_tokens?: number } })
+            .usage;
+          if (u) {
+            usagePrompt = u.prompt_tokens ?? 0;
+            usageCompletion = u.completion_tokens ?? 0;
+          }
         }
       } catch (err) {
         const fallback =
@@ -67,6 +112,9 @@ export async function POST(req: Request) {
         console.error("reading stream error:", err);
       } finally {
         controller.close();
+        const promptTokens = usagePrompt || estimateTokens("x".repeat(promptCharEstimate));
+        const completionTokens = usageCompletion || estimateTokens(acc);
+        void recordUsage(user.id, promptTokens, completionTokens);
       }
     },
   });
