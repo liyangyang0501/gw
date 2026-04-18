@@ -46,10 +46,10 @@ export default function Home() {
 
       <main className="w-full flex-1">
         {/* HERO */}
-        <section className="relative px-5 pt-10 pb-24 sm:pt-16 sm:pb-32 mx-auto max-w-[680px] md:max-w-none md:pl-[7vw] md:pr-0 md:grid md:grid-cols-[1.1fr_1fr] md:gap-16 md:items-center md:min-h-[85vh]">
+        <section className="relative px-5 pt-8 pb-12 sm:pt-12 sm:pb-16 mx-auto max-w-[680px] md:max-w-none md:pl-[7vw] md:pr-0 md:grid md:grid-cols-[1.1fr_1fr] md:gap-16 md:items-center md:min-h-[85vh]">
           <div
             aria-hidden
-            className="flex justify-center md:order-2 mb-10 md:mb-0 md:justify-start md:pr-[5vw]"
+            className="flex justify-center md:order-2 mb-6 md:mb-0 md:justify-start md:pr-[5vw]"
           >
             <div
               className="relative"
@@ -88,13 +88,13 @@ export default function Home() {
             </h1>
 
             <p
-              className="mt-8 max-w-[30ch] text-[var(--color-paper-dim)]"
-              style={{ fontSize: "1.1rem", lineHeight: 1.65 }}
+              className="mt-6 max-w-[55ch] text-[var(--color-paper-dim)] whitespace-pre-line"
+              style={{ fontSize: "1.1rem", lineHeight: 1.75 }}
             >
               {t("landing.intro")}
             </p>
 
-            <div className="mt-10 flex items-center gap-5 flex-wrap">
+            <div className="mt-8 flex items-center gap-5 flex-wrap">
               <Link href="/reading/new" className="btn-ink">
                 {t("landing.cta")}
               </Link>
@@ -105,45 +105,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* MEET LUNA — like a letter */}
-        <section className="px-5 py-20 mx-auto max-w-[680px] relative">
-          <div
-            className="absolute left-5 top-0 w-[1px] h-16"
-            style={{ background: "var(--color-line)" }}
-            aria-hidden
-          />
-          <p className="font-label text-[10px] text-[var(--color-paper-faint)] mb-6">
-            {t("landing.letter.label")}
-          </p>
-          <div
-            className="font-body text-[var(--color-paper-dim)] max-w-[55ch]"
-            style={{ fontSize: "1.15rem", lineHeight: 1.75 }}
-          >
-            <p className="mb-5">
-              <span
-                className="font-display italic float-left pr-3 pt-1"
-                style={{
-                  fontSize: "3.4rem",
-                  lineHeight: 0.85,
-                  color: "var(--color-amber)",
-                }}
-              >
-                {t("landing.letter.p1.lead")}
-              </span>
-              {t("landing.letter.p1.rest")}
-            </p>
-            <p className="mb-5">{t("landing.letter.p2")}</p>
-            <p
-              className="font-display italic"
-              style={{ color: "var(--color-paper)" }}
-            >
-              {t("landing.letter.sig")}
-            </p>
-          </div>
-        </section>
-
         {/* TONIGHT'S CARD — visual teaser; the real daily lives at /daily. */}
-        <section className="px-5 py-20 mx-auto max-w-[680px]">
+        <section className="px-5 py-14 mx-auto max-w-[680px]">
           <div className="flex items-center gap-4 mb-8">
             <div
               className="h-[1px] w-10"
@@ -184,7 +147,7 @@ export default function Home() {
         </section>
 
         {/* Final CTA */}
-        <section className="px-5 pt-10 pb-24 mx-auto max-w-[680px] text-center">
+        <section className="px-5 pt-8 pb-20 mx-auto max-w-[680px] text-center">
           <p
             className="font-display italic text-[var(--color-paper)] mb-6"
             style={{ fontSize: "clamp(1.5rem, 5vw, 2.2rem)", lineHeight: 1.2 }}
