@@ -744,8 +744,14 @@ function ReadingView({
                       {t("share.button")} ↗
                     </button>
                     <Link
+                      href="/chat"
+                      className="font-label text-[10px] text-[var(--color-amber)] hover:text-[var(--color-paper)] transition-colors ml-auto"
+                    >
+                      {t("reading.followup.chat")}
+                    </Link>
+                    <Link
                       href="/"
-                      className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors ml-auto"
+                      className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors"
                     >
                       {t("reading.followup.end")}
                     </Link>

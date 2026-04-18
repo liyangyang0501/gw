@@ -1,0 +1,364 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { Wordmark } from "@/components/Wordmark";
+import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { UserMenu } from "@/components/UserMenu";
+import { useAuth } from "@/components/AuthProvider";
+import { useLocale } from "@/components/LocaleProvider";
+import { createClient } from "@/lib/supabase/client";
+import {
+  listChatMessages,
+  insertChatMessage,
+  hasCompletedReading,
+  type ChatMessageRow,
+} from "@/lib/db/chat";
+import { DEFAULT_CHARACTER_ID } from "@/lib/characters";
+import { track } from "@/lib/analytics";
+
+// Free-form chat with Luna. Gated: the user must have completed at least
+// one reading with the character first. On first visit after the gate is
+// passed, we generate a short opening line from the LLM and persist it
+// as the first assistant message.
+
+const CHARACTER_ID = DEFAULT_CHARACTER_ID;
+
+type UiState =
+  | { kind: "loading" }
+  | { kind: "gate" } // no reading yet
+  | { kind: "ready"; history: ChatMessageRow[] };
+
+export default function ChatPage() {
+  const { t, locale } = useLocale();
+  const { user, loading: authLoading } = useAuth();
+  const supabase = useMemo(() => createClient(), []);
+
+  const [ui, setUi] = useState<UiState>({ kind: "loading" });
+  const [input, setInput] = useState("");
+  const [streamingText, setStreamingText] = useState("");
+  const [streaming, setStreaming] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
+  // Guards the opening-line generation against strict-mode double-mount.
+  const openingKicked = useRef(false);
+
+  // Initial load: gate check + history.
+  useEffect(() => {
+    if (authLoading || !user) return;
+    let cancelled = false;
+    (async () => {
+      const hasReading = await hasCompletedReading(
+        supabase,
+        user.id,
+        CHARACTER_ID,
+      );
+      if (cancelled) return;
+      if (!hasReading) {
+        setUi({ kind: "gate" });
+        track("chat_gated", { locale });
+        return;
+      }
+      const rows = await listChatMessages(supabase, user.id, CHARACTER_ID);
+      if (cancelled) return;
+      setUi({ kind: "ready", history: rows });
+      track("chat_opened", { locale, had_history: rows.length > 0 });
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [authLoading, user, supabase, locale]);
+
+  // First-visit opening line: when ready with empty history, ask the LLM.
+  useEffect(() => {
+    if (ui.kind !== "ready" || ui.history.length !== 0) return;
+    if (openingKicked.current || !user) return;
+    openingKicked.current = true;
+    void streamFromServer({ opening: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ui.kind]);
+
+  // Auto-scroll to the bottom on new content.
+  useEffect(() => {
+    const el = threadRef.current;
+    if (!el) return;
+    el.scrollTop = el.scrollHeight;
+  }, [ui, streamingText]);
+
+  async function streamFromServer(opts: {
+    opening?: boolean;
+    nextHistory?: ChatMessageRow[];
+  }) {
+    if (!user) return;
+    const opening = opts.opening === true;
+    const historyForLlm =
+      opening || !opts.nextHistory
+        ? []
+        : opts.nextHistory.map((m) => ({ role: m.role, content: m.content }));
+
+    setStreaming(true);
+    setStreamingText("");
+    setError(null);
+    const startedAt = Date.now();
+
+    let response: Response;
+    try {
+      response = await fetch("/api/chat/free", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          locale,
+          character_id: CHARACTER_ID,
+          history: historyForLlm,
+          opening,
+        }),
+      });
+    } catch {
+      setStreaming(false);
+      setError(t("chat.error.generic"));
+      return;
+    }
+
+    if (!response.ok || !response.body) {
+      setStreaming(false);
+      setError(t("chat.error.generic"));
+      return;
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let acc = "";
+    try {
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        const chunk = decoder.decode(value, { stream: true });
+        acc += chunk;
+        setStreamingText(acc);
+      }
+    } catch {
+      setError(t("chat.error.generic"));
+    }
+
+    const text = acc.trim();
+    setStreaming(false);
+    setStreamingText("");
+
+    if (!text) return;
+
+    // Persist the assistant turn.
+    await insertChatMessage(supabase, {
+      user_id: user.id,
+      character_id: CHARACTER_ID,
+      role: "assistant",
+      content: text,
+    });
+
+    // Reload history so ids and timestamps come from the DB.
+    const rows = await listChatMessages(supabase, user.id, CHARACTER_ID);
+    setUi({ kind: "ready", history: rows });
+
+    const duration = Date.now() - startedAt;
+    if (opening) {
+      track("chat_opening_generated", { locale, stream_duration_ms: duration });
+    } else {
+      const userTurns = rows.filter((r) => r.role === "user").length;
+      track("chat_reply_completed", {
+        locale,
+        reply_length: text.length,
+        turn_index: userTurns,
+        stream_duration_ms: duration,
+      });
+    }
+  }
+
+  async function onSend() {
+    if (!user || ui.kind !== "ready") return;
+    const content = input.trim();
+    if (!content || streaming) return;
+
+    setInput("");
+    // Optimistic: push the user turn and persist it.
+    await insertChatMessage(supabase, {
+      user_id: user.id,
+      character_id: CHARACTER_ID,
+      role: "user",
+      content,
+    });
+    const rows = await listChatMessages(supabase, user.id, CHARACTER_ID);
+    setUi({ kind: "ready", history: rows });
+
+    const userTurns = rows.filter((r) => r.role === "user").length;
+    track("chat_message_sent", {
+      locale,
+      message_length: content.length,
+      turn_index: userTurns,
+    });
+
+    await streamFromServer({ nextHistory: rows });
+  }
+
+  return (
+    <>
+      <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
+        <Wordmark />
+        <div className="flex items-center gap-3">
+          <LocaleSwitcher />
+          <UserMenu />
+        </div>
+      </header>
+
+      <main className="flex-1 px-5 pb-8 mx-auto w-full max-w-[720px] flex flex-col min-h-0">
+        <div className="pt-4 pb-5">
+          <p className="font-label text-[10px] text-[var(--color-paper-faint)] tracking-[0.15em] uppercase">
+            {t("chat.title")}
+          </p>
+        </div>
+
+        {ui.kind === "loading" && <LoadingSkeleton />}
+        {ui.kind === "gate" && <GateScreen />}
+        {ui.kind === "ready" && (
+          <>
+            <div
+              ref={threadRef}
+              className="flex-1 overflow-y-auto space-y-5 pr-1"
+            >
+              {ui.history.map((m) => (
+                <Bubble key={m.id} role={m.role} content={m.content} />
+              ))}
+              {streaming && streamingText && (
+                <Bubble role="assistant" content={streamingText} streaming />
+              )}
+              {streaming && !streamingText && ui.history.length === 0 && (
+                <p className="font-label text-[10px] text-[var(--color-paper-faint)] italic">
+                  {t("chat.opening.loading")}
+                </p>
+              )}
+              {error && (
+                <p className="text-[var(--color-paper-dim)] text-[0.9rem] italic">
+                  {error}
+                </p>
+              )}
+            </div>
+
+            <div className="pt-4 mt-auto border-t border-[var(--color-line)]">
+              <textarea
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    void onSend();
+                  }
+                }}
+                placeholder={t("chat.input.placeholder")}
+                className="journal-input"
+                rows={2}
+                disabled={streaming}
+              />
+              <div className="mt-3 flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => void onSend()}
+                  disabled={!input.trim() || streaming}
+                  className="btn-ghost disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  {t("chat.send")}
+                </button>
+                <Link
+                  href="/"
+                  className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors ml-auto"
+                >
+                  {t("chat.back")}
+                </Link>
+              </div>
+            </div>
+          </>
+        )}
+      </main>
+    </>
+  );
+}
+
+function Bubble({
+  role,
+  content,
+  streaming,
+}: {
+  role: "user" | "assistant";
+  content: string;
+  streaming?: boolean;
+}) {
+  const { t } = useLocale();
+  const isUser = role === "user";
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25 }}
+      className={isUser ? "flex justify-end" : "flex justify-start"}
+    >
+      <div
+        className={
+          isUser
+            ? "max-w-[85%] px-4 py-3 rounded-[4px] bg-[var(--color-amber)]/15 border border-[var(--color-amber-deep)]/40"
+            : "max-w-[85%]"
+        }
+      >
+        {!isUser && (
+          <p className="font-label text-[9px] text-[var(--color-paper-faint)] mb-1 tracking-[0.1em] uppercase">
+            {t("reading.luna")}
+          </p>
+        )}
+        <p
+          className="text-[var(--color-paper)] whitespace-pre-wrap"
+          style={{ fontSize: "1rem", lineHeight: 1.6 }}
+        >
+          {content}
+          {streaming && (
+            <span className="inline-block w-[0.5ch] animate-pulse">▍</span>
+          )}
+        </p>
+      </div>
+    </motion.div>
+  );
+}
+
+function GateScreen() {
+  const { t } = useLocale();
+  return (
+    <div className="pt-6 max-w-[40ch]">
+      <h1
+        className="font-display italic text-[var(--color-paper)] leading-[1.15] mb-5"
+        style={{ fontSize: "clamp(1.6rem, 5.5vw, 2.2rem)" }}
+      >
+        {t("chat.gate.title")}
+      </h1>
+      <p
+        className="text-[var(--color-paper-dim)] mb-8"
+        style={{ fontSize: "1.05rem", lineHeight: 1.65 }}
+      >
+        {t("chat.gate.desc")}
+      </p>
+      <Link href="/reading/new" className="btn-ink">
+        {t("chat.gate.cta")}
+      </Link>
+    </div>
+  );
+}
+
+function LoadingSkeleton() {
+  return (
+    <div className="pt-4 space-y-4" aria-hidden>
+      <div
+        className="h-4 w-2/3 animate-pulse"
+        style={{ background: "var(--color-line)" }}
+      />
+      <div
+        className="h-4 w-1/2 animate-pulse"
+        style={{ background: "var(--color-line)" }}
+      />
+    </div>
+  );
+}
