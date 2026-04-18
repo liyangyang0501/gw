@@ -1,11 +1,17 @@
 import { getLLMClient, LLM_MODEL } from "@/lib/llm";
-import { systemPromptFor, buildReadingPrompt } from "@/lib/luna-prompt";
+import { systemPromptFor, getCharacter, DEFAULT_CHARACTER_ID } from "@/lib/characters";
+import { buildReadingUserPrompt } from "@/lib/characters/types";
 import type { DrawnCard } from "@/lib/tarot";
 import type { Locale } from "@/lib/i18n";
 
 export const runtime = "nodejs";
 
-type Body = { question: string; spread: DrawnCard[]; locale?: Locale };
+type Body = {
+  question: string;
+  spread: DrawnCard[];
+  locale?: Locale;
+  character_id?: string;
+};
 
 export async function POST(req: Request) {
   let body: Body;
@@ -24,19 +30,25 @@ export async function POST(req: Request) {
   }
 
   const locale: Locale = body.locale === "zh" ? "zh" : "en";
+  const characterId = body.character_id ?? DEFAULT_CHARACTER_ID;
 
   const stream = await getLLMClient().chat.completions.create({
     model: LLM_MODEL,
     stream: true,
     temperature: 0.85,
     messages: [
-      { role: "system", content: systemPromptFor(locale) },
+      { role: "system", content: systemPromptFor(characterId, "reading", locale) },
       {
         role: "user",
-        content: buildReadingPrompt(body.question, body.spread, locale),
+        content: buildReadingUserPrompt(body.question, body.spread, locale),
       },
     ],
   });
+
+  // Error copy mentions the reader by name so when Kai ships the fallback
+  // reads "Kai fell silent" not "Luna fell silent".
+  const character = getCharacter(characterId);
+  const displayName = character.nameFor(locale);
 
   const encoder = new TextEncoder();
   const rs = new ReadableStream({
@@ -49,10 +61,10 @@ export async function POST(req: Request) {
       } catch (err) {
         const fallback =
           locale === "zh"
-            ? "\n\n（露娜那边安静了一下——我们之间的线暂时断了。过一会儿再试试。）"
-            : "\n\n(Luna fell silent for a moment — the line between us went quiet. Try again in a minute.)";
+            ? `\n\n（${displayName}那边安静了一下——我们之间的线暂时断了。过一会儿再试试。）`
+            : `\n\n(${displayName} fell silent for a moment — the line between us went quiet. Try again in a minute.)`;
         controller.enqueue(encoder.encode(fallback));
-        console.error("luna stream error:", err);
+        console.error("reading stream error:", err);
       } finally {
         controller.close();
       }

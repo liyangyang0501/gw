@@ -4,10 +4,11 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { todayUtcDate } from "@/lib/db/daily";
 import { CARDS, type TarotCard } from "@/lib/tarot";
 import {
-  DAILY_SYSTEM_PROMPT_EN,
-  DAILY_SYSTEM_PROMPT_ZH,
-  buildDailyUserPrompt,
-} from "@/lib/daily-prompt";
+  systemPromptFor,
+  DEFAULT_CHARACTER_ID,
+} from "@/lib/characters";
+import { buildDailyUserPrompt } from "@/lib/characters/types";
+import type { Locale } from "@/lib/i18n";
 
 // ─────────────────────────────────────────────────────────────
 // GET /api/cron/daily
@@ -125,20 +126,36 @@ export async function GET(request: NextRequest) {
 async function generateInterpretation(
   card: TarotCard,
   reversed: boolean,
-  locale: "en" | "zh",
+  locale: Locale,
 ): Promise<string> {
+  const cardName = locale === "zh" ? card.nameZh : card.name;
+  const keywords =
+    locale === "zh"
+      ? reversed
+        ? card.reversedKeywordsZh
+        : card.keywordsZh
+      : reversed
+        ? card.reversedKeywords
+        : card.keywords;
+
   const res = await getLLMClient().chat.completions.create({
     model: LLM_MODEL,
     temperature: 0.85,
     messages: [
       {
         role: "system",
-        content:
-          locale === "zh" ? DAILY_SYSTEM_PROMPT_ZH : DAILY_SYSTEM_PROMPT_EN,
+        content: systemPromptFor(DEFAULT_CHARACTER_ID, "daily", locale),
       },
       {
         role: "user",
-        content: buildDailyUserPrompt(card, reversed, locale),
+        content: buildDailyUserPrompt(
+          card.id,
+          cardName,
+          card.numeral,
+          reversed,
+          keywords,
+          locale,
+        ),
       },
     ],
   });

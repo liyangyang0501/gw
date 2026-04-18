@@ -53,8 +53,22 @@ type Dict = {
   "reading.followup.placeholder": string;
   "reading.followup.send": string;
   "reading.followup.end": string;
+  "reading.followup.chat": string;
   "reading.retell.notice": string;
   "reading.retell.cta": string;
+  // Chat surface (free-form companion)
+  "chat.title": string;
+  "chat.gate.title": string;
+  "chat.gate.desc": string;
+  "chat.gate.cta": string;
+  "chat.input.placeholder": string;
+  "chat.send": string;
+  "chat.opening.loading": string;
+  "chat.signin.required": string;
+  "chat.error.generic": string;
+  "chat.back": string;
+  "chat.clear": string;
+  "chat.clear.confirm": string;
   // Positions
   "pos.past": string;
   "pos.present": string;
@@ -197,6 +211,7 @@ const EN: Dict = {
     "Something you want to go back to?",
   "reading.followup.send": "Send",
   "reading.followup.end": "end the reading ↓",
+  "reading.followup.chat": "stay with Luna →",
   "reading.retell.notice": "this reading is in chinese.",
   "reading.retell.cta": "have luna tell it in english →",
 
@@ -322,6 +337,21 @@ const EN: Dict = {
   "share.native.text":
     "Luna pulled three cards for me tonight. Here's what she said.",
 
+  "chat.title": "with Luna",
+  "chat.gate.title": "Luna hasn't read for you yet.",
+  "chat.gate.desc":
+    "Chat opens up once you've done a reading together. Pull three cards first — that's how you two meet.",
+  "chat.gate.cta": "Begin a reading →",
+  "chat.input.placeholder": "say anything.",
+  "chat.send": "send",
+  "chat.opening.loading": "Luna is starting a sentence…",
+  "chat.signin.required": "sign in to chat with Luna",
+  "chat.error.generic": "something went quiet on our end. try again in a minute.",
+  "chat.back": "← back",
+  "chat.clear": "clear",
+  "chat.clear.confirm":
+    "Clear this whole conversation? Luna will start fresh next time.",
+
   "meta.title": "Noctua — Three cards. One question. After dark.",
   "meta.description":
     "A quiet place to ask what you can't ask anyone else. Meet Luna, your AI tarot reader.",
@@ -377,6 +407,7 @@ const ZH: Dict = {
     "她说的哪句，你还想再聊聊？",
   "reading.followup.send": "发送",
   "reading.followup.end": "就到这儿 ↓",
+  "reading.followup.chat": "和露娜继续聊 →",
   "reading.retell.notice": "这次是用英文写的。",
   "reading.retell.cta": "让露娜用中文重讲一遍 →",
 
@@ -494,6 +525,20 @@ const ZH: Dict = {
   "share.error": "生成失败，再试一次。",
   "share.native.title": "露娜的一次占卜",
   "share.native.text": "今晚露娜给我抽了三张牌。她是这样说的。",
+
+  "chat.title": "和露娜聊聊",
+  "chat.gate.title": "露娜还没给你读过牌。",
+  "chat.gate.desc":
+    "聊天是占卜之后才打开的。先抽三张——你们是这样认识的。",
+  "chat.gate.cta": "开始一次占卜 →",
+  "chat.input.placeholder": "想说什么都可以。",
+  "chat.send": "发送",
+  "chat.opening.loading": "露娜在想第一句话……",
+  "chat.signin.required": "登录之后才能和露娜聊",
+  "chat.error.generic": "线路那边安静了一下。过一会儿再试试。",
+  "chat.back": "← 返回",
+  "chat.clear": "清空",
+  "chat.clear.confirm": "清空整段对话？下次打开露娜会是第一句。",
 
   "meta.title": "Noctua · 三张牌。一个问题。天黑以后。",
   "meta.description":

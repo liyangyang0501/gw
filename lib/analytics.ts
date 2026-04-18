@@ -72,6 +72,22 @@ export type EventMap = {
   install_accepted: { platform: "ios" | "android" | "other" };
   install_dismissed: { platform: "ios" | "android" | "other" };
 
+  // Free-form chat (/chat surface)
+  chat_opened: { locale: Locale; had_history: boolean };
+  chat_gated: { locale: Locale }; // saw "do a reading first" screen
+  chat_opening_generated: { locale: Locale; stream_duration_ms: number };
+  chat_message_sent: {
+    locale: Locale;
+    message_length: number;
+    turn_index: number;
+  };
+  chat_reply_completed: {
+    locale: Locale;
+    reply_length: number;
+    turn_index: number;
+    stream_duration_ms: number;
+  };
+
   // Web Push
   push_enable_clicked: { surface: "daily_page" };
   push_permission_granted: {};

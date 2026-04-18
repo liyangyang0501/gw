@@ -1,9 +1,10 @@
 import { getLLMClient, LLM_MODEL } from "@/lib/llm";
 import {
-  chatSystemPromptFor,
-  buildReadingPrompt,
-  type ChatMessage,
-} from "@/lib/luna-prompt";
+  systemPromptFor,
+  getCharacter,
+  DEFAULT_CHARACTER_ID,
+} from "@/lib/characters";
+import { buildReadingUserPrompt, type ChatMessage } from "@/lib/characters/types";
 import type { DrawnCard } from "@/lib/tarot";
 import type { Locale } from "@/lib/i18n";
 
@@ -13,17 +14,16 @@ type Body = {
   question: string;
   spread: DrawnCard[];
   locale?: Locale;
+  character_id?: string;
   // Full conversation after the opening reading: alternating user/assistant
   // turns, starting with the assistant's opening reading as the first item.
-  // Example: [
-  //   { role: "assistant", content: <opening reading> },
-  //   { role: "user", content: <first follow-up> },
-  //   { role: "assistant", content: <first reply> },   // optional, if any
-  //   { role: "user", content: <next follow-up> },     // the new turn
-  // ]
   history: ChatMessage[];
 };
 
+// This route handles the "continuing-the-reading" follow-up flow —
+// the user already got an opening reading and is asking more. It uses
+// the character's `followup` mode prompt. Free-form companion chat
+// (no spread context) lives in a separate route landing in Sprint 2.
 export async function POST(req: Request) {
   let body: Body;
   try {
@@ -42,25 +42,32 @@ export async function POST(req: Request) {
     return new Response("missing question, spread, or history", { status: 400 });
   }
 
-  // The last turn in history must be a "user" message — that's what Luna is
-  // about to answer. If somehow it isn't, reject rather than produce weirdness.
+  // The last turn in history must be a "user" message — that's what the
+  // reader is about to answer. If somehow it isn't, reject rather than
+  // produce weirdness.
   const last = body.history[body.history.length - 1];
   if (last.role !== "user") {
     return new Response("history must end with a user turn", { status: 400 });
   }
 
   const locale: Locale = body.locale === "zh" ? "zh" : "en";
+  const characterId = body.character_id ?? DEFAULT_CHARACTER_ID;
 
   const stream = await getLLMClient().chat.completions.create({
     model: LLM_MODEL,
     stream: true,
     temperature: 0.85,
     messages: [
-      { role: "system", content: chatSystemPromptFor(locale) },
-      { role: "user", content: buildReadingPrompt(body.question, body.spread, locale) },
+      { role: "system", content: systemPromptFor(characterId, "followup", locale) },
+      {
+        role: "user",
+        content: buildReadingUserPrompt(body.question, body.spread, locale),
+      },
       ...body.history.map((m) => ({ role: m.role, content: m.content })),
     ],
   });
+
+  const displayName = getCharacter(characterId).nameFor(locale);
 
   const encoder = new TextEncoder();
   const rs = new ReadableStream({
@@ -73,10 +80,10 @@ export async function POST(req: Request) {
       } catch (err) {
         const fallback =
           locale === "zh"
-            ? "\n\n（露娜那边安静了一下——过一会儿再试试。）"
-            : "\n\n(Luna went quiet for a moment — try again in a minute.)";
+            ? `\n\n（${displayName}那边安静了一下——过一会儿再试试。）`
+            : `\n\n(${displayName} went quiet for a moment — try again in a minute.)`;
         controller.enqueue(encoder.encode(fallback));
-        console.error("luna chat stream error:", err);
+        console.error("followup stream error:", err);
       } finally {
         controller.close();
       }

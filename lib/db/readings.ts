@@ -5,7 +5,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { DrawnCard } from "@/lib/tarot";
 import type { Locale } from "@/lib/i18n";
-import type { ChatMessage } from "@/lib/luna-prompt";
+import type { ChatMessage } from "@/lib/characters/types";
 
 export type ReadingRow = {
   id: string;
@@ -14,6 +14,9 @@ export type ReadingRow = {
   spread: DrawnCard[];
   interpretation: string | null;
   locale: Locale;
+  /** Which reader did this reading. Migration 004 backfilled "luna" for
+   *  all historical rows and made the column NOT NULL with DEFAULT 'luna'. */
+  character_id: string;
   status: "pending" | "complete" | "failed";
   created_at: string;
   updated_at: string;
@@ -35,6 +38,9 @@ export async function createReading(
     question: string;
     spread: DrawnCard[];
     locale: Locale;
+    /** Reader doing the reading. Defaults to 'luna' via DB column default
+     *  so existing call sites don't need to pass it yet. */
+    character_id?: string;
   },
 ): Promise<string | null> {
   const { data, error } = await supabase
@@ -44,6 +50,7 @@ export async function createReading(
       question: input.question,
       spread: input.spread,
       locale: input.locale,
+      character_id: input.character_id ?? "luna",
       status: "pending",
     })
     .select("id")
