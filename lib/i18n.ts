@@ -28,6 +28,8 @@ type Dict = {
   "landing.final.q": string;
   "landing.final.cta": string;
   "landing.footer": string;
+  "footer.privacy": string;
+  "footer.terms": string;
   // Compose
   "compose.kicker": string;
   "compose.h1.line1": string;
@@ -165,6 +167,8 @@ const EN: Dict = {
   "landing.final.q": "What have you been circling?",
   "landing.final.cta": "Ask Luna",
   "landing.footer": "noctua · a quiet room · tarot as mirror, not fortune",
+  "footer.privacy": "privacy",
+  "footer.terms": "terms",
 
   "compose.kicker": "a new reading",
   "compose.h1.line1": "What's on your mind",
@@ -343,6 +347,8 @@ const ZH: Dict = {
   "landing.final.q": "最近心里绕不开的，是什么？",
   "landing.final.cta": "问问露娜",
   "landing.footer": "noctua · 一间安静的房间 · 塔罗是镜子，不是预言",
+  "footer.privacy": "隐私",
+  "footer.terms": "使用条款",
 
   "compose.kicker": "开始一次新的",
   "compose.h1.line1": "今晚",

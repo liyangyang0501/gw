@@ -198,9 +198,24 @@ export default function Home() {
       </main>
 
       <footer className="px-5 py-10 border-t border-[var(--color-line)] text-center">
-        <p className="font-label text-[9px] text-[var(--color-paper-faint)]">
+        <p className="font-label text-[9px] text-[var(--color-paper-faint)] mb-3">
           {t("landing.footer")}
         </p>
+        <nav className="font-label text-[9px] flex items-center justify-center gap-3 text-[var(--color-paper-faint)]">
+          <Link
+            href="/privacy"
+            className="hover:text-[var(--color-paper)] transition-colors"
+          >
+            {t("footer.privacy")}
+          </Link>
+          <span className="opacity-40">·</span>
+          <Link
+            href="/terms"
+            className="hover:text-[var(--color-paper)] transition-colors"
+          >
+            {t("footer.terms")}
+          </Link>
+        </nav>
       </footer>
 
       <style>{`
