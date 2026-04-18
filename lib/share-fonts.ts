@@ -21,11 +21,16 @@ import { join } from "node:path";
 // public/ resolves correctly on both dev and Vercel.
 const FONTS_DIR = join(process.cwd(), "public", "fonts", "share");
 
+// Satori (and next/og through it) types `weight` as a literal union —
+// 100 | 200 | … | 900, not `number` — so we mirror that here to avoid
+// widening and a TS error when Vercel runs the strict production build.
+type FontWeight = 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900;
+
 type FontSpec = {
   name: string;
   file: string;
   style: "normal" | "italic";
-  weight: number;
+  weight: FontWeight;
 };
 
 const FONTS = {
@@ -65,7 +70,7 @@ export type LoadedFont = {
   name: string;
   data: Buffer;
   style: "normal" | "italic";
-  weight: number;
+  weight: FontWeight;
 };
 
 /** Load the fonts needed for a share card in the given locale. */
