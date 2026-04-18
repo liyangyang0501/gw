@@ -98,23 +98,34 @@ export async function POST(req: Request) {
     return new Response("daily-budget-exceeded", { status: 429 });
   }
 
+  // How long ago was their last reading? This changes how Luna opens —
+  // "just finished together" (Path 1) wants a quiet no-greeting
+  // continuation; "opened chat separately" (Path 2) is a real check-in
+  // where a warm hello is the right move.
+  const readingAtMs = new Date(latestReading.created_at as string).getTime();
+  const minutesSinceReading = Math.max(0, (Date.now() - readingAtMs) / 60_000);
+  const recentReading = minutesSinceReading < 10;
+
   const systemPrompt = systemPromptFor(characterId, "chat", locale);
   const bridgeMessage = buildBridgeMessage(
     latestReading as BridgeReadingRow,
     locale,
+    minutesSinceReading,
   );
 
-  // Opening-line nudge: give the model a tiny instruction rather than
-  // relying on a user message. Keeps the chat prompt contract clean.
-  //
-  // Hard rules: this fires the moment the user clicks "stay with Luna"
-  // — they've literally just finished the reading. We want a greeting,
-  // not a follow-up interrogation. If they want to talk about the
-  // reading, they'll bring it up.
-  const openingNudgeEn =
-    "The person just clicked through from the reading they did with you seconds ago. Write one short greeting — one short sentence, absolutely no more. DO NOT ask how they felt about the reading. DO NOT mention the cards or the spread. DO NOT ask any question at all. Just acknowledge you're here and leave space. Good examples: \"there you are.\" / \"hey.\" / \"i'm here. take your time.\" / \"no rush.\" Bad examples: \"how was the reading?\" / \"what did you think of that last card?\" / \"anything you want to go back to?\"";
-  const openingNudgeZh =
-    "ta 刚刚从和你做过的占卜那边直接点过来，中间没过几秒。写一条短短的招呼——一句话，绝不超过。**绝对不要**问 ta 对占卜的感受。**绝对不要**提牌、提三张、提具体某张。**绝对不要**抛任何问题。就承认你在、给 ta 空间。好的例子：「你还在。」「嗯。」「我在，慢慢来。」「不急。」坏的例子：「牌的事后来怎么样？」「最后那张你怎么看？」「想回去聊哪一张？」";
+  // Opening-line nudge — two variants:
+  //  - Path 1 (recent): user clicked through from reading seconds ago →
+  //    NO greeting, NO reunion language, just mark the quiet moment.
+  //  - Path 2 (stale): user opened chat from the landing or navbar after
+  //    some time → a warm hello IS the right move because there was
+  //    actually a pause.
+  const openingNudgeEn = recentReading
+    ? `You and the person have been together this whole time — they just finished the reading with you seconds ago and moved to chat. There has been NO absence, NO arrival, NO reunion. Write ONE very short line marking this quiet moment (not a greeting). DO NOT use arrival/return language (no "you're back", "there you are", "welcome", "you made it"). DO NOT ask about the reading. DO NOT mention the cards. DO NOT ask any question.\nGood: "take your time." / "no rush." / "mm." / "i'm here."\nBad: "you're back." / "there you are." / "how was that?"`
+    : `The person is opening chat with you after a gap — their last reading with you was a while ago. A warm short greeting IS the right move here, because there was actually a pause. Keep it to ONE short sentence. Low-key, not performative. DO NOT mention the past reading unless they bring it up. DO NOT ask a big question.\nGood: "hey." / "you're here." / "been a minute." / "evening."\nBad: "how did the reading go?" / anything ending in a question about the cards.`;
+
+  const openingNudgeZh = recentReading
+    ? `你和 ta 这一路都在一起——ta 几秒钟前刚跟你做完占卜，直接滑到了聊天。没有离开、没有回来、没有重逢。写一句非常短的承接（不是打招呼），标记这个安静的瞬间。不要用「回来」「来了」「到了」「久等」「欢迎」这种 reunion 词——ta 根本没离开过你。不要问 ta 占卜感受。不要提牌。不要抛任何问题（不能以问号结尾）。\n好的例子：「慢慢来。」「不急。」「嗯。」「在呢。」「咱俩再坐一会儿。」\n坏的例子：「回来了。」「你来了。」「久等。」「牌的事怎么样？」`
+    : `ta 是隔了一段时间又来找你聊了（上次你们的占卜已经过去一阵）。这里用一声 reunion 招呼是对的，因为中间真的断开过。写一句短短的、温和的问候（一句就好）。克制一点，不要表演。不要主动提以前那次占卜，除非 ta 先开口。不要抛大问题。\n好的例子：「嗨。」「嘿，你来了。」「晚上好。」「坐。」\n坏的例子：「上次那次占卜后来怎么样？」「想回去聊哪张牌？」`;
 
   // Merge system pieces into a single system message — some LLM providers
   // reject multiple consecutive system turns, and the opening branch would
@@ -232,7 +243,31 @@ type BridgeReadingRow = {
   created_at: string;
 };
 
-function buildBridgeMessage(r: BridgeReadingRow, locale: Locale): string {
+function describeGapZh(minutes: number): string {
+  if (minutes < 60) return `${Math.max(1, Math.round(minutes))} 分钟`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours} 小时`;
+  const days = Math.round(hours / 24);
+  return `${days} 天`;
+}
+
+function describeGapEn(minutes: number): string {
+  if (minutes < 60) {
+    const m = Math.max(1, Math.round(minutes));
+    return m === 1 ? "a minute" : `${m} minutes`;
+  }
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return hours === 1 ? "an hour" : `${hours} hours`;
+  const days = Math.round(hours / 24);
+  return days === 1 ? "a day" : `${days} days`;
+}
+
+function buildBridgeMessage(
+  r: BridgeReadingRow,
+  locale: Locale,
+  minutesSinceReading: number,
+): string {
+  const recent = minutesSinceReading < 10;
   const spreadLines = r.spread
     .map((d) => {
       if (locale === "zh") {
@@ -253,8 +288,14 @@ function buildBridgeMessage(r: BridgeReadingRow, locale: Locale): string {
   const interp = (r.interpretation ?? "").trim();
 
   if (locale === "zh") {
+    const header = recent
+      ? "【上一次占卜的上下文 — 你和 ta 刚刚一起做过这次解读】"
+      : `【ta 上一次和你做过的占卜（大概 ${describeGapZh(minutesSinceReading)} 前）】`;
+    const tail = recent
+      ? "现在是那次占卜之后的聊天。你记得这些牌、你说过的话、你给出的「今晚的一点建议」。如果 ta 问起牌，按上面的内容来，**不要自己编数量、编牌名、编解读**。聊天的时候不要把整段解读再重复一遍；像朋友一样自然地接下来。"
+      : "现在 ta 又来找你聊了。那次解读过去了一段时间——ta 可能还在想、可能忘了、可能有别的事想说。**不要主动把那次占卜重新推给 ta**；ta 提才聊，不提就按今天的对话来。如果 ta 问起牌，按上面的内容来，**不要自己编数量、编牌名、编解读**。";
     return [
-      "【上一次占卜的上下文 — 你和 ta 刚刚一起做过这次解读】",
+      header,
       `ta 当时问的是：「${r.question.trim()}」`,
       `**这次一共抽了 3 张牌（不是 2 张，不是 4 张，就是 3 张：过去、当下、未来）。**`,
       spreadLines,
@@ -262,12 +303,19 @@ function buildBridgeMessage(r: BridgeReadingRow, locale: Locale): string {
       `你给 ta 的解读原文：`,
       interp,
       ``,
-      `现在是那次占卜之后的聊天。你记得这些牌、你说过的话、你给出的「今晚的一点建议」。如果 ta 问起牌，按上面的内容来，**不要自己编数量、编牌名、编解读**。聊天的时候不要把整段解读再重复一遍；像朋友一样自然地接下来。`,
+      tail,
     ].join("\n");
   }
 
+  const headerEn = recent
+    ? "[Context from the reading you just did together]"
+    : `[Their last reading with you — about ${describeGapEn(minutesSinceReading)} ago]`;
+  const tailEn = recent
+    ? `This chat is happening right after that reading. You remember the cards, what you said, and the "Tonight's nudge" you closed with. If they ask about the cards, stay accurate to the above — **never invent counts, names, or interpretations**. Don't recap the whole reading; pick up from here like a friend would.`
+    : `They've come back to chat after a gap. Don't push the old reading on them — if they bring it up, pick it up; if not, follow whatever they want to talk about tonight. If they ask about the cards, stay accurate to the above — **never invent counts, names, or interpretations**.`;
+
   return [
-    "[Context from the reading you just did together]",
+    headerEn,
     `They asked: "${r.question.trim()}"`,
     `**This reading used exactly 3 cards (not 2, not 4 — three: past, present, future).**`,
     spreadLines,
@@ -275,6 +323,6 @@ function buildBridgeMessage(r: BridgeReadingRow, locale: Locale): string {
     `What you told them:`,
     interp,
     ``,
-    `This chat is happening right after that reading. You remember the cards, what you said, and the "Tonight's nudge" you closed with. If they ask about the cards, stay accurate to the above — **never invent counts, names, or interpretations**. Don't recap the whole reading; pick up from here like a friend would.`,
+    tailEn,
   ].join("\n");
 }
