@@ -11,7 +11,7 @@ import { useLocale } from "@/components/LocaleProvider";
 import { drawThree, type DrawnCard } from "@/lib/tarot";
 import type { Locale, TKey } from "@/lib/i18n";
 import { WAITING_MESSAGES } from "@/lib/i18n";
-import type { ChatMessage } from "@/lib/luna-prompt";
+import type { ChatMessage } from "@/lib/characters/types";
 import { useAuth } from "@/components/AuthProvider";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { ShareSheet } from "@/components/ShareSheet";
