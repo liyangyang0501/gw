@@ -242,11 +242,7 @@ export default function ChatPage() {
               {streaming && streamingText && (
                 <Bubble role="assistant" content={streamingText} streaming />
               )}
-              {streaming && !streamingText && ui.history.length === 0 && (
-                <p className="font-label text-[10px] text-[var(--color-paper-faint)] italic">
-                  {t("chat.opening.loading")}
-                </p>
-              )}
+              {streaming && !streamingText && <TypingDots />}
               {error && (
                 <p className="text-[var(--color-paper-dim)] text-[0.9rem] italic">
                   {error}
@@ -367,6 +363,29 @@ function GateScreen() {
         {t("chat.gate.cta")}
       </Link>
     </div>
+  );
+}
+
+// Three soft pulsing dots while Luna is thinking. Deliberately wordless —
+// the cycling-flavor-text version is reserved for the reading page.
+function TypingDots() {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.2 }}
+      className="flex justify-start"
+    >
+      <div className="inline-flex items-center gap-[5px] py-2">
+        {[0, 1, 2].map((i) => (
+          <span
+            key={i}
+            className="w-[5px] h-[5px] rounded-full bg-[var(--color-paper-faint)] animate-pulse"
+            style={{ animationDelay: `${i * 180}ms` }}
+          />
+        ))}
+      </div>
+    </motion.div>
   );
 }
 
