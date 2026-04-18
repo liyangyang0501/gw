@@ -1,5 +1,5 @@
-import OpenAI from "openai";
 import { NextResponse, type NextRequest } from "next/server";
+import { getLLMClient, LLM_MODEL } from "@/lib/llm";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { todayUtcDate } from "@/lib/db/daily";
 import { CARDS, type TarotCard } from "@/lib/tarot";
@@ -28,13 +28,6 @@ export const runtime = "nodejs";
 // Generating two completions can easily push past Next's default 10s
 // execution limit on Vercel. Lift it explicitly.
 export const maxDuration = 120;
-
-const MODEL = process.env.LITELLM_MODEL ?? "minimax-m2.7";
-
-const client = new OpenAI({
-  apiKey: process.env.LITELLM_API_KEY,
-  baseURL: process.env.LITELLM_BASE_URL,
-});
 
 export async function GET(request: NextRequest) {
   const secret = process.env.CRON_SECRET;
@@ -134,8 +127,8 @@ async function generateInterpretation(
   reversed: boolean,
   locale: "en" | "zh",
 ): Promise<string> {
-  const res = await client.chat.completions.create({
-    model: MODEL,
+  const res = await getLLMClient().chat.completions.create({
+    model: LLM_MODEL,
     temperature: 0.85,
     messages: [
       {
