@@ -24,12 +24,7 @@ type Body = {
   character_id?: string;
   // Full conversation so far, oldest first. The last turn must be a
   // user message — that's what the character is about to reply to.
-  // On first load (generating the opening line) pass an empty array.
   history: ChatMessage[];
-  // When true, we're asking for the character's opening line on a
-  // fresh thread. history must be empty. Skips the "must end with user"
-  // check and passes a one-line system nudge.
-  opening?: boolean;
 };
 
 // Free-form companion chat — uses the character's `chat` mode prompt.
@@ -43,25 +38,19 @@ export async function POST(req: Request) {
     return new Response("invalid json", { status: 400 });
   }
 
-  if (!Array.isArray(body.history)) {
+  if (!Array.isArray(body.history) || body.history.length === 0) {
     return new Response("missing history", { status: 400 });
   }
 
   const locale: Locale = body.locale === "zh" ? "zh" : "en";
   const characterId = body.character_id ?? DEFAULT_CHARACTER_ID;
-  const opening = body.opening === true;
 
-  if (opening && body.history.length !== 0) {
-    return new Response("opening requires empty history", { status: 400 });
+  const last = body.history[body.history.length - 1];
+  if (!last || last.role !== "user") {
+    return new Response("history must end with a user turn", { status: 400 });
   }
-  if (!opening) {
-    const last = body.history[body.history.length - 1];
-    if (!last || last.role !== "user") {
-      return new Response("history must end with a user turn", { status: 400 });
-    }
-    if (last.content.length > MAX_USER_MESSAGE_CHARS) {
-      return new Response("message-too-long", { status: 400 });
-    }
+  if (last.content.length > MAX_USER_MESSAGE_CHARS) {
+    return new Response("message-too-long", { status: 400 });
   }
 
   // Auth + gate: must have a completed reading with this character.
@@ -98,13 +87,12 @@ export async function POST(req: Request) {
     return new Response("daily-budget-exceeded", { status: 429 });
   }
 
-  // How long ago was their last reading? This changes how Luna opens —
-  // "just finished together" (Path 1) wants a quiet no-greeting
-  // continuation; "opened chat separately" (Path 2) is a real check-in
-  // where a warm hello is the right move.
+  // Measure the gap since their last reading so the bridge message can
+  // tell Luna whether this is a fresh continuation or a check-in after
+  // some time. No more server-generated opening line — Luna just waits
+  // for the user to write something, then responds with context.
   const readingAtMs = new Date(latestReading.created_at as string).getTime();
   const minutesSinceReading = Math.max(0, (Date.now() - readingAtMs) / 60_000);
-  const recentReading = minutesSinceReading < 10;
 
   const systemPrompt = systemPromptFor(characterId, "chat", locale);
   const bridgeMessage = buildBridgeMessage(
@@ -113,27 +101,9 @@ export async function POST(req: Request) {
     minutesSinceReading,
   );
 
-  // Opening-line nudge — two variants:
-  //  - Path 1 (recent): user clicked through from reading seconds ago →
-  //    NO greeting, NO reunion language, just mark the quiet moment.
-  //  - Path 2 (stale): user opened chat from the landing or navbar after
-  //    some time → a warm hello IS the right move because there was
-  //    actually a pause.
-  const openingNudgeEn = recentReading
-    ? `You and the person have been together this whole time — they just finished the reading with you seconds ago and moved to chat. There has been NO absence, NO arrival, NO reunion. Write ONE very short line marking this quiet moment (not a greeting). DO NOT use arrival/return language (no "you're back", "there you are", "welcome", "you made it"). DO NOT ask about the reading. DO NOT mention the cards. DO NOT ask any question.\nGood: "take your time." / "no rush." / "mm." / "i'm here."\nBad: "you're back." / "there you are." / "how was that?"`
-    : `The person is opening chat with you after a gap — their last reading with you was a while ago. A warm short greeting IS the right move here, because there was actually a pause. Keep it to ONE short sentence. Low-key, not performative. DO NOT mention the past reading unless they bring it up. DO NOT ask a big question.\nGood: "hey." / "you're here." / "been a minute." / "evening."\nBad: "how did the reading go?" / anything ending in a question about the cards.`;
-
-  const openingNudgeZh = recentReading
-    ? `你和 ta 这一路都在一起——ta 几秒钟前刚跟你做完占卜，直接滑到了聊天。没有离开、没有回来、没有重逢。写一句非常短的承接（不是打招呼），标记这个安静的瞬间。不要用「回来」「来了」「到了」「久等」「欢迎」这种 reunion 词——ta 根本没离开过你。不要问 ta 占卜感受。不要提牌。不要抛任何问题（不能以问号结尾）。\n好的例子：「慢慢来。」「不急。」「嗯。」「在呢。」「咱俩再坐一会儿。」\n坏的例子：「回来了。」「你来了。」「久等。」「牌的事怎么样？」`
-    : `ta 是隔了一段时间又来找你聊了（上次你们的占卜已经过去一阵）。这里用一声 reunion 招呼是对的，因为中间真的断开过。写一句短短的、温和的问候（一句就好）。克制一点，不要表演。不要主动提以前那次占卜，除非 ta 先开口。不要抛大问题。\n好的例子：「嗨。」「嘿，你来了。」「晚上好。」「坐。」\n坏的例子：「上次那次占卜后来怎么样？」「想回去聊哪张牌？」`;
-
-  // Merge system pieces into a single system message — some LLM providers
-  // reject multiple consecutive system turns, and the opening branch would
-  // otherwise send zero user/assistant turns, which Minimax rejects as
-  // "chat content is empty".
-  const systemCombined = opening
-    ? [systemPrompt, bridgeMessage, locale === "zh" ? openingNudgeZh : openingNudgeEn].join("\n\n———\n\n")
-    : [systemPrompt, bridgeMessage].join("\n\n———\n\n");
+  // Merge system pieces into a single system message. Some LLM providers
+  // (Minimax specifically) reject multiple consecutive system turns.
+  const systemCombined = [systemPrompt, bridgeMessage].join("\n\n———\n\n");
 
   // Cap history sent to the LLM. The persistent thread grows forever;
   // without a memory-distillation system (deferred to app version) we
@@ -146,20 +116,10 @@ export async function POST(req: Request) {
       ? body.history.slice(-HISTORY_TURN_CAP)
       : body.history;
 
-  const llmMessages = opening
-    ? [
-        { role: "system" as const, content: systemCombined },
-        // Minimum-viable user turn so the model has something to reply to.
-        // The opening instructions live in systemCombined above.
-        {
-          role: "user" as const,
-          content: locale === "zh" ? "（我打开了聊天）" : "(I opened chat)",
-        },
-      ]
-    : [
-        { role: "system" as const, content: systemCombined },
-        ...trimmed.map((m) => ({ role: m.role, content: m.content })),
-      ];
+  const llmMessages = [
+    { role: "system" as const, content: systemCombined },
+    ...trimmed.map((m) => ({ role: m.role, content: m.content })),
+  ];
 
   const stream = await getLLMClient().chat.completions.create({
     model: LLM_MODEL,

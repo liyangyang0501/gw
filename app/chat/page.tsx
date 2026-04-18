@@ -20,9 +20,10 @@ import { DEFAULT_CHARACTER_ID } from "@/lib/characters";
 import { track } from "@/lib/analytics";
 
 // Free-form chat with Luna. Gated: the user must have completed at least
-// one reading with the character first. On first visit after the gate is
-// passed, we generate a short opening line from the LLM and persist it
-// as the first assistant message.
+// one reading with the character first. Empty threads stay empty — Luna
+// waits for the user to write something. The server-side bridge context
+// (latest reading + spread + interpretation) is injected on every reply
+// so she remembers the reading without needing to kick things off.
 
 const CHARACTER_ID = DEFAULT_CHARACTER_ID;
 
@@ -42,8 +43,6 @@ export default function ChatPage() {
   const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const threadRef = useRef<HTMLDivElement>(null);
-  // Guards the opening-line generation against strict-mode double-mount.
-  const openingKicked = useRef(false);
 
   // Initial load: gate check + history.
   useEffect(() => {
@@ -71,15 +70,6 @@ export default function ChatPage() {
     };
   }, [authLoading, user, supabase, locale]);
 
-  // First-visit opening line: when ready with empty history, ask the LLM.
-  useEffect(() => {
-    if (ui.kind !== "ready" || ui.history.length !== 0) return;
-    if (openingKicked.current || !user) return;
-    openingKicked.current = true;
-    void streamFromServer({ opening: true });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ui.kind]);
-
   // Auto-scroll to the bottom on new content. Scroll the window (not an
   // inner container) because the outer layout isn't height-locked; an
   // inner overflow would need a bounded parent. Sticky composer below
@@ -92,16 +82,12 @@ export default function ChatPage() {
     });
   }, [ui, streamingText, streaming]);
 
-  async function streamFromServer(opts: {
-    opening?: boolean;
-    nextHistory?: ChatMessageRow[];
-  }) {
+  async function streamFromServer(nextHistory: ChatMessageRow[]) {
     if (!user) return;
-    const opening = opts.opening === true;
-    const historyForLlm =
-      opening || !opts.nextHistory
-        ? []
-        : opts.nextHistory.map((m) => ({ role: m.role, content: m.content }));
+    const historyForLlm = nextHistory.map((m) => ({
+      role: m.role,
+      content: m.content,
+    }));
 
     setStreaming(true);
     setStreamingText("");
@@ -117,7 +103,6 @@ export default function ChatPage() {
           locale,
           character_id: CHARACTER_ID,
           history: historyForLlm,
-          opening,
         }),
       });
     } catch {
@@ -166,27 +151,19 @@ export default function ChatPage() {
     setUi({ kind: "ready", history: rows });
 
     const duration = Date.now() - startedAt;
-    if (opening) {
-      track("chat_opening_generated", { locale, stream_duration_ms: duration });
-    } else {
-      const userTurns = rows.filter((r) => r.role === "user").length;
-      track("chat_reply_completed", {
-        locale,
-        reply_length: text.length,
-        turn_index: userTurns,
-        stream_duration_ms: duration,
-      });
-    }
+    const userTurns = rows.filter((r) => r.role === "user").length;
+    track("chat_reply_completed", {
+      locale,
+      reply_length: text.length,
+      turn_index: userTurns,
+      stream_duration_ms: duration,
+    });
   }
 
   async function onClear() {
     if (!user || ui.kind !== "ready" || streaming) return;
     if (!window.confirm(t("chat.clear.confirm"))) return;
     await clearChatHistory(supabase, user.id, CHARACTER_ID);
-    // Reset to empty ready-state; the "first-visit opening line" effect
-    // will kick in again since openingKicked.current gates on component
-    // lifetime but we just reset the thread — re-arm it.
-    openingKicked.current = false;
     setUi({ kind: "ready", history: [] });
   }
 
@@ -213,7 +190,7 @@ export default function ChatPage() {
       turn_index: userTurns,
     });
 
-    await streamFromServer({ nextHistory: rows });
+    await streamFromServer(rows);
   }
 
   return (
