@@ -80,12 +80,17 @@ export default function ChatPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ui.kind]);
 
-  // Auto-scroll to the bottom on new content.
+  // Auto-scroll to the bottom on new content. Scroll the window (not an
+  // inner container) because the outer layout isn't height-locked; an
+  // inner overflow would need a bounded parent. Sticky composer below
+  // keeps the input in view.
   useEffect(() => {
-    const el = threadRef.current;
-    if (!el) return;
-    el.scrollTop = el.scrollHeight;
-  }, [ui, streamingText]);
+    if (typeof window === "undefined") return;
+    window.scrollTo({
+      top: document.documentElement.scrollHeight,
+      behavior: "smooth",
+    });
+  }, [ui, streamingText, streaming]);
 
   async function streamFromServer(opts: {
     opening?: boolean;
@@ -221,7 +226,7 @@ export default function ChatPage() {
         </div>
       </header>
 
-      <main className="flex-1 px-5 pb-8 mx-auto w-full max-w-[720px] flex flex-col min-h-0">
+      <main className="flex-1 px-5 mx-auto w-full max-w-[720px] flex flex-col">
         <div className="pt-4 pb-5">
           <p className="font-label text-[10px] text-[var(--color-paper-faint)] tracking-[0.15em] uppercase">
             {t("chat.title")}
@@ -232,10 +237,9 @@ export default function ChatPage() {
         {ui.kind === "gate" && <GateScreen />}
         {ui.kind === "ready" && (
           <>
-            <div
-              ref={threadRef}
-              className="flex-1 overflow-y-auto space-y-5 pr-1"
-            >
+            {/* Bottom padding leaves room for the sticky composer so the
+                last message isn't hidden under it. */}
+            <div ref={threadRef} className="space-y-5 pb-40">
               {ui.history.map((m) => (
                 <Bubble key={m.id} role={m.role} content={m.content} />
               ))}
@@ -250,7 +254,9 @@ export default function ChatPage() {
               )}
             </div>
 
-            <div className="pt-4 mt-auto border-t border-[var(--color-line)]">
+            {/* Sticky composer — stays at bottom of viewport as thread grows.
+                Blurred bg so long messages don't peek through. */}
+            <div className="sticky bottom-0 -mx-5 px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] border-t border-[var(--color-line)] bg-[var(--color-bg)]/85 backdrop-blur-sm">
               <textarea
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -317,27 +323,29 @@ function Bubble({
       transition={{ duration: 0.25 }}
       className={isUser ? "flex justify-end" : "flex justify-start"}
     >
-      <div
-        className={
-          isUser
-            ? "max-w-[85%] px-4 py-3 rounded-[4px] bg-[var(--color-amber)]/15 border border-[var(--color-amber-deep)]/40"
-            : "max-w-[85%]"
-        }
-      >
+      <div className="max-w-[85%]">
         {!isUser && (
-          <p className="font-label text-[9px] text-[var(--color-paper-faint)] mb-1 tracking-[0.1em] uppercase">
+          <p className="font-label text-[9px] text-[var(--color-amber)] mb-1 tracking-[0.1em] uppercase">
             {t("reading.luna")}
           </p>
         )}
-        <p
-          className="text-[var(--color-paper)] whitespace-pre-wrap"
-          style={{ fontSize: "1rem", lineHeight: 1.6 }}
+        <div
+          className={
+            isUser
+              ? "px-4 py-3 rounded-[4px] bg-[var(--color-amber)]/15 border border-[var(--color-amber-deep)]/40"
+              : "px-4 py-3 rounded-[4px] bg-[var(--color-paper)]/[0.04] border border-[var(--color-line)]"
+          }
         >
-          {content}
-          {streaming && (
-            <span className="inline-block w-[0.5ch] animate-pulse">▍</span>
-          )}
-        </p>
+          <p
+            className="text-[var(--color-paper)] whitespace-pre-wrap"
+            style={{ fontSize: "1rem", lineHeight: 1.6 }}
+          >
+            {content}
+            {streaming && (
+              <span className="inline-block w-[0.5ch] animate-pulse">▍</span>
+            )}
+          </p>
+        </div>
       </div>
     </motion.div>
   );
