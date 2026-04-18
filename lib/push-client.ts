@@ -57,12 +57,21 @@ async function getRegistration(): Promise<ServiceWorkerRegistration | null> {
   return reg;
 }
 
-/** base64url → Uint8Array, format Chrome expects for applicationServerKey. */
-function urlBase64ToUint8Array(base64: string): Uint8Array {
+/**
+ * base64url → Uint8Array backed by a real ArrayBuffer, which is what
+ * PushManager.subscribe()'s applicationServerKey expects.
+ *
+ * The explicit `Uint8Array<ArrayBuffer>` annotation matters: TypeScript
+ * 5.7+ started distinguishing `Uint8Array<ArrayBuffer>` from the more
+ * general `Uint8Array<ArrayBufferLike>` (which also covers
+ * SharedArrayBuffer). PushManager's type signature requires the former
+ * and rejects the wider union.
+ */
+function urlBase64ToUint8Array(base64: string): Uint8Array<ArrayBuffer> {
   const padding = "=".repeat((4 - (base64.length % 4)) % 4);
   const normal = (base64 + padding).replace(/-/g, "+").replace(/_/g, "/");
   const raw = atob(normal);
-  const arr = new Uint8Array(raw.length);
+  const arr = new Uint8Array(new ArrayBuffer(raw.length));
   for (let i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
   return arr;
 }
