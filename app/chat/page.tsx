@@ -13,6 +13,7 @@ import {
   listChatMessages,
   insertChatMessage,
   hasCompletedReading,
+  clearChatHistory,
   type ChatMessageRow,
 } from "@/lib/db/chat";
 import { DEFAULT_CHARACTER_ID } from "@/lib/characters";
@@ -173,6 +174,17 @@ export default function ChatPage() {
     }
   }
 
+  async function onClear() {
+    if (!user || ui.kind !== "ready" || streaming) return;
+    if (!window.confirm(t("chat.clear.confirm"))) return;
+    await clearChatHistory(supabase, user.id, CHARACTER_ID);
+    // Reset to empty ready-state; the "first-visit opening line" effect
+    // will kick in again since openingKicked.current gates on component
+    // lifetime but we just reset the thread — re-arm it.
+    openingKicked.current = false;
+    setUi({ kind: "ready", history: [] });
+  }
+
   async function onSend() {
     if (!user || ui.kind !== "ready") return;
     const content = input.trim();
@@ -266,6 +278,16 @@ export default function ChatPage() {
                 >
                   {t("chat.send")}
                 </button>
+                {ui.history.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => void onClear()}
+                    disabled={streaming}
+                    className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors disabled:opacity-40"
+                  >
+                    {t("chat.clear")}
+                  </button>
+                )}
                 <Link
                   href="/"
                   className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors ml-auto"

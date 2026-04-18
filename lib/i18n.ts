@@ -67,6 +67,8 @@ type Dict = {
   "chat.signin.required": string;
   "chat.error.generic": string;
   "chat.back": string;
+  "chat.clear": string;
+  "chat.clear.confirm": string;
   // Positions
   "pos.past": string;
   "pos.present": string;
@@ -346,6 +348,9 @@ const EN: Dict = {
   "chat.signin.required": "sign in to chat with Luna",
   "chat.error.generic": "something went quiet on our end. try again in a minute.",
   "chat.back": "← back",
+  "chat.clear": "clear",
+  "chat.clear.confirm":
+    "Clear this whole conversation? Luna will start fresh next time.",
 
   "meta.title": "Noctua — Three cards. One question. After dark.",
   "meta.description":
@@ -532,6 +537,8 @@ const ZH: Dict = {
   "chat.signin.required": "登录之后才能和露娜聊",
   "chat.error.generic": "线路那边安静了一下。过一会儿再试试。",
   "chat.back": "← 返回",
+  "chat.clear": "清空",
+  "chat.clear.confirm": "清空整段对话？下次打开露娜会是第一句。",
 
   "meta.title": "Noctua · 三张牌。一个问题。天黑以后。",
   "meta.description":

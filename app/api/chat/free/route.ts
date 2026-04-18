@@ -101,6 +101,17 @@ export async function POST(req: Request) {
     ? [systemPrompt, bridgeMessage, locale === "zh" ? openingNudgeZh : openingNudgeEn].join("\n\n———\n\n")
     : [systemPrompt, bridgeMessage].join("\n\n———\n\n");
 
+  // Cap history sent to the LLM. The persistent thread grows forever;
+  // without a memory-distillation system (deferred to app version) we
+  // bound context at the last HISTORY_TURN_CAP turns. Luna still "sees"
+  // the most recent reading via the bridge system message above, which
+  // is the main thing we want her to remember long-term.
+  const HISTORY_TURN_CAP = 40;
+  const trimmed =
+    body.history.length > HISTORY_TURN_CAP
+      ? body.history.slice(-HISTORY_TURN_CAP)
+      : body.history;
+
   const llmMessages = opening
     ? [
         { role: "system" as const, content: systemCombined },
@@ -113,7 +124,7 @@ export async function POST(req: Request) {
       ]
     : [
         { role: "system" as const, content: systemCombined },
-        ...body.history.map((m) => ({ role: m.role, content: m.content })),
+        ...trimmed.map((m) => ({ role: m.role, content: m.content })),
       ];
 
   const stream = await getLLMClient().chat.completions.create({

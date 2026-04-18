@@ -191,7 +191,7 @@ export default function Home() {
           >
             {t("landing.final.q")}
           </p>
-          <Link href="/reading/new" className="btn-ink">
+          <Link href="/chat" className="btn-ink">
             {t("landing.final.cta")}
           </Link>
         </section>
