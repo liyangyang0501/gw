@@ -11,7 +11,6 @@ import { useLocale } from "@/components/LocaleProvider";
 import { drawThree, type DrawnCard } from "@/lib/tarot";
 import type { Locale, TKey } from "@/lib/i18n";
 import { WAITING_MESSAGES } from "@/lib/i18n";
-import type { ChatMessage } from "@/lib/characters/types";
 import { useAuth } from "@/components/AuthProvider";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { ShareSheet } from "@/components/ShareSheet";
@@ -20,7 +19,6 @@ import {
   createReading,
   finalizeReading,
   retellReading,
-  insertMessage,
 } from "@/lib/db/readings";
 import { track, spreadProps } from "@/lib/analytics";
 
@@ -44,12 +42,6 @@ export default function NewReading() {
   // Diverges from `locale` when the user switches language after the reading is done,
   // which is how we know whether to offer a re-tell.
   const [readingLocale, setReadingLocale] = useState<Locale | null>(null);
-  // Follow-up conversation after the opening reading. Alternates user/assistant.
-  // Partial assistant text during streaming lives in `chatStreamText` so we
-  // only commit to `messages` once the stream is done.
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [chatStreamText, setChatStreamText] = useState("");
-  const [chatStreaming, setChatStreaming] = useState(false);
   // Once the first reading completes, fire the install prompt.
   // `triggered` stays true for the rest of this page lifetime; the
   // InstallPrompt itself decides whether to render (eligibility, dismissal,
@@ -74,9 +66,6 @@ export default function NewReading() {
     setReadingLocale(null); // new reading will use current locale when it fires
     setInterpText("");
     setTextComplete(false);
-    setMessages([]);
-    setChatStreamText("");
-    setChatStreaming(false);
     readingIdRef.current = null;
     hasOpeningRef.current = false;
     setShareOpen(false);
@@ -105,99 +94,7 @@ export default function NewReading() {
     }
     setInterpText("");
     setTextComplete(false);
-    setMessages([]);
-    setChatStreamText("");
-    setChatStreaming(false);
     setReadingLocale(locale); // triggers the fetch effect
-  }
-
-  async function handleSendFollowup(userText: string) {
-    const text = userText.trim();
-    if (!text || chatStreaming || !spread || !interpText) return;
-
-    // Build the history we'll send to the API: opening reading as the
-    // assistant's first turn, then all completed follow-ups, then the
-    // brand-new user turn we're about to send.
-    const historyForApi: ChatMessage[] = [
-      { role: "assistant", content: interpText },
-      ...messages,
-      { role: "user", content: text },
-    ];
-
-    // Optimistic UI: add user turn to the transcript immediately.
-    setMessages((m) => [...m, { role: "user", content: text }]);
-    setChatStreamText("");
-    setChatStreaming(true);
-
-    // Turn index for analytics: counts "user turns in this chat so far",
-    // i.e. 1 for the first follow-up, 2 for the second, etc.
-    const turnIndex = messages.filter((m) => m.role === "user").length + 1;
-    const effectiveLocale = readingLocale ?? locale;
-    track("followup_sent", {
-      locale: effectiveLocale,
-      message_length: text.length,
-      turn_index: turnIndex,
-    });
-
-    // Persist the user message now — even if the assistant stream fails
-    // later, we still want to remember what the user said.
-    const rid = readingIdRef.current;
-    if (rid) {
-      insertMessage(supabase, rid, { role: "user", content: text });
-    }
-
-    const streamStarted = Date.now();
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          question,
-          spread,
-          locale: effectiveLocale,
-          history: historyForApi,
-        }),
-      });
-
-      if (!res.ok || !res.body) {
-        const errMsg = t("reading.error.network");
-        setMessages((m) => [...m, { role: "assistant", content: errMsg }]);
-        setChatStreamText("");
-        setChatStreaming(false);
-        return;
-      }
-
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let acc = "";
-      for (;;) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        acc += decoder.decode(value, { stream: true });
-        setChatStreamText(acc);
-      }
-      // Commit the completed stream as a message and clear the partial buffer.
-      setMessages((m) => [...m, { role: "assistant", content: acc }]);
-      setChatStreamText("");
-      setChatStreaming(false);
-
-      track("followup_completed", {
-        locale: effectiveLocale,
-        reply_length: acc.length,
-        turn_index: turnIndex,
-        stream_duration_ms: Date.now() - streamStarted,
-      });
-
-      // Persist Luna's reply.
-      if (rid) {
-        insertMessage(supabase, rid, { role: "assistant", content: acc });
-      }
-    } catch {
-      const errMsg = t("reading.error.interrupted");
-      setMessages((m) => [...m, { role: "assistant", content: errMsg }]);
-      setChatStreamText("");
-      setChatStreaming(false);
-    }
   }
 
   // Phase transitions
@@ -343,10 +240,6 @@ export default function NewReading() {
               locale={locale}
               readingLocale={readingLocale}
               onRetell={handleRetell}
-              messages={messages}
-              chatStreamText={chatStreamText}
-              chatStreaming={chatStreaming}
-              onSendFollowup={handleSendFollowup}
               onShare={() => setShareOpen(true)}
             />
           )}
@@ -520,10 +413,6 @@ function ReadingView({
   locale,
   readingLocale,
   onRetell,
-  messages,
-  chatStreamText,
-  chatStreaming,
-  onSendFollowup,
   onShare,
 }: {
   phase: Phase;
@@ -536,10 +425,6 @@ function ReadingView({
   locale: Locale;
   readingLocale: Locale | null;
   onRetell: () => void;
-  messages: ChatMessage[];
-  chatStreamText: string;
-  chatStreaming: boolean;
-  onSendFollowup: (text: string) => void;
   onShare: () => void;
 }) {
   const { t } = useLocale();
@@ -547,15 +432,6 @@ function ReadingView({
     complete && readingLocale !== null && readingLocale !== locale;
   // Waiting = in reading phase but the stream hasn't returned a single token yet
   const waiting = phase === "reading" && !interpText;
-  const [followupInput, setFollowupInput] = useState("");
-  const followupRef = useRef<HTMLTextAreaElement>(null);
-
-  function submitFollowup() {
-    const text = followupInput.trim();
-    if (!text || chatStreaming) return;
-    onSendFollowup(text);
-    setFollowupInput("");
-  }
 
   // Split the streamed text: first character → drop cap, rest → body
   const { leadChar, rest } = useMemo(() => {
@@ -678,151 +554,29 @@ function ReadingView({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}
-              className="mt-12"
+              className="mt-12 border-t border-[var(--color-line)] pt-8"
             >
-              {/* Transcript of back-and-forth after the opening reading */}
-              {(messages.length > 0 || chatStreaming) && (
-                <div className="space-y-8 mb-10">
-                  {messages.map((m, i) => (
-                    <ChatBubble
-                      key={i}
-                      role={m.role}
-                      text={m.content}
-                      locale={locale}
-                    />
-                  ))}
-                  {chatStreaming && (
-                    <ChatBubble
-                      role="assistant"
-                      text={chatStreamText}
-                      locale={locale}
-                      streaming
-                      waitingMessages={WAITING_MESSAGES[locale]}
-                    />
-                  )}
-                </div>
-              )}
-
-              {/* Input for next follow-up — hidden while Luna is replying */}
-              {!chatStreaming && (
-                <div className="border-t border-[var(--color-line)] pt-8">
-                  <p className="font-label text-[10px] text-[var(--color-paper-faint)] mb-3">
-                    {t("reading.followup.label")}
-                  </p>
-                  <textarea
-                    ref={followupRef}
-                    value={followupInput}
-                    onChange={(e) => setFollowupInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      // Cmd/Ctrl + Enter submits
-                      if (
-                        (e.metaKey || e.ctrlKey) &&
-                        e.key === "Enter"
-                      ) {
-                        e.preventDefault();
-                        submitFollowup();
-                      }
-                    }}
-                    placeholder={t("reading.followup.placeholder")}
-                    className="journal-input"
-                    rows={3}
-                  />
-                  <div className="mt-5 flex items-center gap-4 flex-wrap">
-                    <button
-                      type="button"
-                      onClick={submitFollowup}
-                      disabled={!followupInput.trim()}
-                      className="btn-ghost disabled:opacity-40 disabled:cursor-not-allowed"
-                    >
-                      {t("reading.followup.send")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={onShare}
-                      className="font-label text-[10px] text-[var(--color-amber)] hover:text-[var(--color-paper)] transition-colors"
-                    >
-                      {t("share.button")} ↗
-                    </button>
-                    <Link
-                      href="/chat"
-                      className="font-label text-[10px] text-[var(--color-amber)] hover:text-[var(--color-paper)] transition-colors ml-auto"
-                    >
-                      {t("reading.followup.chat")}
-                    </Link>
-                    <Link
-                      href="/"
-                      className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors"
-                    >
-                      {t("reading.followup.end")}
-                    </Link>
-                  </div>
-                </div>
-              )}
+              <div className="flex items-center gap-4 flex-wrap">
+                <Link href="/chat" className="btn-ink">
+                  {t("reading.followup.chat")}
+                </Link>
+                <button
+                  type="button"
+                  onClick={onShare}
+                  className="font-label text-[10px] text-[var(--color-amber)] hover:text-[var(--color-paper)] transition-colors"
+                >
+                  {t("share.button")} ↗
+                </button>
+                <Link
+                  href="/"
+                  className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors ml-auto"
+                >
+                  {t("reading.followup.end")}
+                </Link>
+              </div>
             </motion.div>
           )}
         </motion.div>
-      )}
-    </motion.div>
-  );
-}
-
-// One exchange in the follow-up conversation. User messages read like a
-// quick journal margin-note; Luna's replies continue in her letter voice but
-// without the drop-cap (that's reserved for the opening reading).
-function ChatBubble({
-  role,
-  text,
-  locale,
-  streaming = false,
-  waitingMessages,
-}: {
-  role: "user" | "assistant";
-  text: string;
-  locale: Locale;
-  streaming?: boolean;
-  waitingMessages?: string[];
-}) {
-  const { t } = useLocale();
-  const isUser = role === "user";
-  const isWaiting = streaming && !text;
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-    >
-      <p
-        className="font-label text-[10px] text-[var(--color-paper-faint)] mb-2"
-        style={isUser ? undefined : { color: "var(--color-amber)" }}
-      >
-        {isUser ? t("reading.asked") : t("reading.luna")}
-      </p>
-
-      {isUser ? (
-        <p
-          className="font-display italic text-[var(--color-paper-dim)] whitespace-pre-line"
-          style={{ fontSize: "1.05rem", lineHeight: 1.55 }}
-        >
-          &ldquo;{text}&rdquo;
-        </p>
-      ) : isWaiting && waitingMessages ? (
-        <WaitingIndicator messages={waitingMessages} />
-      ) : (
-        <div
-          className="font-body text-[var(--color-paper)] whitespace-pre-line"
-          style={{
-            fontSize: locale === "zh" ? "1.02rem" : "1.06rem",
-            lineHeight: locale === "zh" ? 1.85 : 1.7,
-            fontFamily: locale === "zh" ? "var(--font-hand)" : "var(--font-body)",
-            fontStyle: locale === "zh" ? "normal" : "italic",
-          }}
-        >
-          {text}
-          {streaming && (
-            <span className="inline-block w-[0.45em] h-[1.1em] ml-[0.1em] align-[-0.2em] bg-[var(--color-amber)] animate-pulse" />
-          )}
-        </div>
       )}
     </motion.div>
   );

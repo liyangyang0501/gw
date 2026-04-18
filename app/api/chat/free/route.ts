@@ -5,6 +5,7 @@ import {
   DEFAULT_CHARACTER_ID,
 } from "@/lib/characters";
 import type { ChatMessage } from "@/lib/characters/types";
+import type { DrawnCard } from "@/lib/tarot";
 import type { Locale } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
 
@@ -53,45 +54,65 @@ export async function POST(req: Request) {
   }
 
   // Auth + gate: must have a completed reading with this character.
+  // Also doubles as the bridge source: the most recent completed reading
+  // gets threaded into Luna's context so she doesn't feel amnesic about
+  // the spread the user just did with her.
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return new Response("unauthorized", { status: 401 });
 
-  const { count, error: gateErr } = await supabase
+  const { data: latestReading, error: gateErr } = await supabase
     .from("readings")
-    .select("id", { count: "exact", head: true })
+    .select("question, spread, interpretation, locale, created_at")
     .eq("user_id", user.id)
     .eq("character_id", characterId)
-    .eq("status", "complete");
+    .eq("status", "complete")
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
   if (gateErr) {
     console.error("[chat/free] gate check failed:", gateErr);
     return new Response("gate check failed", { status: 500 });
   }
-  if ((count ?? 0) === 0) {
+  if (!latestReading) {
     return new Response("reading-required", { status: 403 });
   }
 
   const systemPrompt = systemPromptFor(characterId, "chat", locale);
+  const bridgeMessage = buildBridgeMessage(
+    latestReading as BridgeReadingRow,
+    locale,
+  );
 
   // Opening-line nudge: give the model a tiny instruction rather than
   // relying on a user message. Keeps the chat prompt contract clean.
   const openingNudgeEn =
-    "This is the first time the person has opened chat with you after their reading. Write a single short opening message — one or two sentences, no more — that gently acknowledges you two already shared a reading and leaves space for them to say anything (or nothing). Do not bring the cards back up unless they do. Do not ask a big question.";
+    "This is the first time the person has opened chat with you after the reading above. Write a single short opening — one or two sentences, no more. You can lightly acknowledge what you just did together (a word, a half-sentence — not a recap). Leave space for them to say anything, or nothing. Don't re-interpret the cards. Don't ask a big question.";
   const openingNudgeZh =
-    "这是 ta 占卜结束后第一次打开聊天。写一条短短的开场：一到两句就够。轻轻地承接你们刚刚一起读过牌这件事，然后把空间留给 ta——ta 想说什么都可以，什么都不说也可以。不要主动把牌拉回来。不要抛出一个大问题。";
+    "这是 ta 占卜结束后第一次打开聊天。写一条短短的开场：一到两句就够。可以轻轻带一下你们刚刚一起做的那次占卜（一两个字、半句话就够——不是复述）。然后把空间留给 ta，ta 想说什么都可以，什么都不说也可以。不要重新解读牌。不要抛一个大问题。";
+
+  // Merge system pieces into a single system message — some LLM providers
+  // reject multiple consecutive system turns, and the opening branch would
+  // otherwise send zero user/assistant turns, which Minimax rejects as
+  // "chat content is empty".
+  const systemCombined = opening
+    ? [systemPrompt, bridgeMessage, locale === "zh" ? openingNudgeZh : openingNudgeEn].join("\n\n———\n\n")
+    : [systemPrompt, bridgeMessage].join("\n\n———\n\n");
 
   const llmMessages = opening
     ? [
-        { role: "system" as const, content: systemPrompt },
+        { role: "system" as const, content: systemCombined },
+        // Minimum-viable user turn so the model has something to reply to.
+        // The opening instructions live in systemCombined above.
         {
-          role: "system" as const,
-          content: locale === "zh" ? openingNudgeZh : openingNudgeEn,
+          role: "user" as const,
+          content: locale === "zh" ? "（我打开了聊天）" : "(I opened chat)",
         },
       ]
     : [
-        { role: "system" as const, content: systemPrompt },
+        { role: "system" as const, content: systemCombined },
         ...body.history.map((m) => ({ role: m.role, content: m.content })),
       ];
 
@@ -131,4 +152,64 @@ export async function POST(req: Request) {
       "X-Accel-Buffering": "no",
     },
   });
+}
+
+// Bridge context: the most recent reading's spread + interpretation, as
+// a system message so the character has memory of what they just did
+// together. We include the interpretation verbatim — short enough to
+// afford — so references like "that middle card" land.
+
+type BridgeReadingRow = {
+  question: string;
+  spread: DrawnCard[];
+  interpretation: string | null;
+  locale: Locale;
+  created_at: string;
+};
+
+function buildBridgeMessage(r: BridgeReadingRow, locale: Locale): string {
+  const spreadLines = r.spread
+    .map((d) => {
+      if (locale === "zh") {
+        const state = d.reversed ? "逆位" : "正位";
+        const pos =
+          d.position === "past"
+            ? "过去"
+            : d.position === "present"
+              ? "当下"
+              : "未来";
+        return `- ${pos}：${d.card.nameZh}，${state}`;
+      }
+      const state = d.reversed ? "reversed" : "upright";
+      return `- ${d.position.toUpperCase()}: ${d.card.name}, ${state}`;
+    })
+    .join("\n");
+
+  const interp = (r.interpretation ?? "").trim();
+
+  if (locale === "zh") {
+    return [
+      "【上一次占卜的上下文 — 你和 ta 刚刚一起做过这次解读】",
+      `ta 当时问的是：「${r.question.trim()}」`,
+      `你抽到的三张牌：`,
+      spreadLines,
+      ``,
+      `你给 ta 的解读原文：`,
+      interp,
+      ``,
+      `现在是那次占卜之后的聊天。你记得这些牌、你说过的话、你给出的「今晚的一点建议」。聊天的时候不要把整段解读再重复一遍；像朋友一样自然地接下来。`,
+    ].join("\n");
+  }
+
+  return [
+    "[Context from the reading you just did together]",
+    `They asked: "${r.question.trim()}"`,
+    `You drew three cards:`,
+    spreadLines,
+    ``,
+    `What you told them:`,
+    interp,
+    ``,
+    `This chat is happening right after that reading. You remember the cards, what you said, and the "Tonight's nudge" you closed with. Don't recap the whole reading — just pick up from here like a friend would.`,
+  ].join("\n");
 }
