@@ -1,4 +1,4 @@
-import OpenAI from "openai";
+import { getLLMClient, LLM_MODEL } from "@/lib/llm";
 import {
   chatSystemPromptFor,
   buildReadingPrompt,
@@ -8,13 +8,6 @@ import type { DrawnCard } from "@/lib/tarot";
 import type { Locale } from "@/lib/i18n";
 
 export const runtime = "nodejs";
-
-const client = new OpenAI({
-  apiKey: process.env.LITELLM_API_KEY,
-  baseURL: process.env.LITELLM_BASE_URL,
-});
-
-const MODEL = process.env.LITELLM_MODEL ?? "minimax-m2.7";
 
 type Body = {
   question: string;
@@ -58,8 +51,8 @@ export async function POST(req: Request) {
 
   const locale: Locale = body.locale === "zh" ? "zh" : "en";
 
-  const stream = await client.chat.completions.create({
-    model: MODEL,
+  const stream = await getLLMClient().chat.completions.create({
+    model: LLM_MODEL,
     stream: true,
     temperature: 0.85,
     messages: [
