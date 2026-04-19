@@ -183,7 +183,7 @@ irregular frame, uneven edges
 
 **原型**：大地母神 / 丰饶之源。
 
-**v2.9 update (2026-04-19)**：v2.8 雕像版过审但"王后身份"缺失——出来是希腊女神雕像 / Demeter 雕像，没有冠、没有权杖、在采麦。v2.9 套用 Emperor v2.9 思路：**雕像框架保留（防 moderation）**，但加回 **冠 + 权杖 + state 袍 + 挺直姿态**（王后身份标记），并把 amber accent 挪到**脚边 pedestal base**（避免再画成头顶 halo）。
+**v2.9 update (2026-04-19)**：v2.8 雕像版过审但"王后身份"缺失——出来是希腊女神雕像 / Demeter 雕像，没有冠、没有权杖、在采麦。v2.9 套用 Emperor v2.9 思路：**雕像框架保留（防 moderation）**，但加回 **冠 + 权杖 + state 袍 + 挺直姿态**（王后身份标记），并把 amber accent 挪到**胸前 medallion**（对标 Emperor v2.9，王权家族视觉呼应；也避免再画成头顶 halo）。
 
 **保留**：雕像、`living woman/flesh tone` 负向、faceless carved stone 脸
 **加回**：冠（thin circular band with upright points）、scepter、orb、ceremonial robes of state、upright 姿态
@@ -201,23 +201,19 @@ NOT in motion). On her head, carved into the stone, a prominent
 simple crown — a thin circular band with small upright points
 clearly visible as part of the sculpture. She wears long flowing
 ceremonial robes of state carved with sculptural folds, falling
-to her ankles. Her right hand is carved holding a small round orb
-or fruit resting in her palm; her left hand holds a slim carved
-scepter vertical beside her. Her face is carved in the stylized
+to her ankles. Her right hand is carved holding a small round orb resting in her palm; her left hand holds a slim carved scepter vertical beside her. At her chest, a small carved medallion hangs on a chain. Her face is carved in the stylized
 manner of antique sculpture — serene, queenly, clearly stone. The
 garden around the pedestal: a few tall grasses, a single stalk of
 wheat growing beside the pedestal, simple intentional plantings —
-NOT lush, NOT overgrown, NOT wild. A single amber pomegranate-like
-fruit rests on the pedestal base beside her feet, catching warm
-light — the only warm accent. Background: faint ink-wash distant
+NOT lush, NOT overgrown, NOT wild. A single amber gleam catches the medallion at her chest — the only
+warm accent. Background: faint ink-wash distant
 garden wall fading to cream paper. Composition centered, statue
 upright on pedestal, strong vertical axis.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (for the fruit at the
-pedestal base only), faint warm brown, cream paper tone. No digital
+Limited palette of deep ink black, warm amber (for the chest medallion only), faint warm brown, cream paper tone. No digital
 gloss, no gradient backgrounds, no particle effects. 19th-century
 book plate engraving feel. At least 40% negative space. NO text,
 NO borders.
