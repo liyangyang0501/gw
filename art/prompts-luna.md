@@ -232,44 +232,52 @@ paper frame, aged paper border, irregular frame, uneven edges
 
 **原型**：王者——沉稳的权威。
 
-**v2.7 update (2026-04-19)**：v2.5 坐 throne 触发 moderation 同一模式。v2.7 改**站立** + feet planted apart + staff 拄地 + 远方山脊。不再有 throne，权威感靠 standing posture + mountain ridges 传达。
+**v2.8 update (2026-04-19)**：v2.7 过审了但出来像先知 / Moses。4 个根因：①大长胡子（prophet 视觉）②长 walking staff（朝圣视觉）③amber accent 被 MJ 画成头顶光环（radiant halo）④circlet 太低调 → 看不见头饰 → 没有 king 身份信号。v2.8 针对性修：**SHORT trimmed beard** + **prominent heavy iron crown 有明确 4 个尖** + **短 ceremonial scepter held across hip** + **amber 移到 crown 顶部**（物理上不会变成光环）+ 强负向 `prophet / sage / Moses / halo behind head / walking staff`。
 
-**保留**：胡子、staff、stone circlet、ceremonial drapery、远方 mountain ridges
-**剥离**：stone throne、坐姿、"portrait"词
+**保留**：胡子、crown（具体化为 heavy iron with upright points）、mountain ridges、短权杖、广肩身材
+**剥离**：长胡子、长 walking staff、任何 prophet/sage/saint 暗示
 
 ```
 A symbolic allegorical book-plate illustration for a tarot card,
 rendered in the stylized manner of a 19th-century book engraving.
-An allegorical bearded male figure — representing order and stable
-strength, not depicting any specific person — stands firmly, feet
-planted apart on rocky ground. One hand grips a tall vertical
-wooden staff planted beside him; the other rests at his side. He
-wears heavy ceremonial drapery with sculptural folds. On his head,
-a plain stone circlet — simple, heavy, unadorned. His face is
-visible in three-quarter view, composed and calm, drawn in the
-simplified stylized manner of an old printed engraving. Behind
-him, faint ink-wash distant mountain ridges stretch along the
-horizon. A single amber gleam catches the staff's iron cap — the
-only warm accent. Background fades to cream paper. Composition
-centered, figure upright and solid, vertical axis strong.
+An allegorical bearded male figure — representing stable order and
+worldly authority, not depicting any specific person — stands
+firmly, feet planted wide apart on rocky ground. He is broad-
+shouldered and solidly built, clearly a ruler not a wandering
+sage. His beard is SHORT and neatly trimmed — not a long flowing
+prophet's beard. On his head sits a prominent heavy iron crown,
+a ring of dark metal with four simple upright points clearly
+visible on top. He wears a solid ceremonial tunic gathered at a
+wide leather belt; a short cloak falls from his shoulders. One
+hand grips the pommel of a short ceremonial scepter held across
+his hip at waist height; the other rests firmly at his belt. His
+face is visible in three-quarter view, composed and kingly, drawn
+in the simplified stylized manner of an old printed engraving.
+Behind him, faint ink-wash distant mountain ridges stretch along
+the horizon — his domain. A single amber gleam catches the crown's
+metal at the top — the only warm accent. Background fades to
+cream paper. Composition centered, figure upright and solid,
+silhouette unmistakably that of a ruler.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (for the staff cap
+Limited palette of deep ink black, warm amber (for the crown's top
 only), faint warm brown, cream paper tone. No digital gloss, no
 gradient backgrounds, no particle effects. 19th-century book plate
 engraving feel. At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, crown, elaborate throne, golden
-regalia, seated on throne, formal portrait, historical emperor,
-named historical figure, public figure, realistic facial detail,
-full armor, military banner, deckle edge, torn paper border, rough
-paper edges, vintage paper frame, aged paper border, irregular frame,
-uneven edges
+anime, 3D render, photorealistic, glowing halo, halo behind head,
+aura, light ring, radiant circle, occult symbols, runes, galaxy,
+starry sky, lens flare, long flowing beard, long grey prophet beard,
+prophet, sage, wandering hermit, biblical figure, Moses, monk, saint,
+ascetic, walking staff, tall pilgrim staff, elaborate jeweled crown,
+seated on throne, formal portrait, historical emperor, named
+historical figure, public figure, realistic facial detail, deckle
+edge, torn paper border, rough paper edges, vintage paper frame,
+aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```

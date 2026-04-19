@@ -585,3 +585,15 @@ noctua/
 ---
 
 *Style bible 版本：v1 · 2026-04-19 · Luna deck.*
+
+### 1.4.3 "Amber 点" 触发光环的陷阱
+
+**2026-04-19**：Emperor v2.7 把 amber accent 写在 staff's iron cap 上。MJ 生成时有时会把"在人物附近的单一暖光"画成**头顶光环**（halo）——像东正教圣像/先知画的那种。直接触发"religious saint"视觉 + 我们黑名单里的 `glowing halo`。
+
+**规避**：
+- amber accent 尽量放在**远离头部**的位置（地面、手中物件底部、远方水面、远方 dawn line）
+- 如果必须在人物身上，放在**胸部以下**（胸口、腰带、手中物件）
+- 永远不要 "near the head" / "above the figure" 这种描述
+- 负向保留 `glowing halo, halo behind head, aura, light ring, radiant circle`
+
+下次看到 MJ 出图有头顶圈圈，先检查 amber accent 位置是不是太靠上。
