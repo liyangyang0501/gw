@@ -25,6 +25,11 @@ type Props = {
    *  Kai ships. If no painted art exists for this card under the pack,
    *  falls back to the code-drawn CardFace automatically. */
   artPack?: string;
+  /** Override the static LUNA_ART registry lookup. Only set from pages
+   *  that have verified the PNG exists themselves (e.g. /art-preview
+   *  which scans the filesystem at request time). Production surfaces
+   *  leave this undefined and rely on hasCardArt(). */
+  forceArt?: boolean;
 };
 
 export function TarotCard({
@@ -34,6 +39,7 @@ export function TarotCard({
   delay = 0,
   showPositionLabel = false,
   artPack = "luna",
+  forceArt,
 }: Props) {
   const { w, h, nameSize, numeralSize, glyphSize } = SIZES[size];
   const showFace = flipped && drawn;
@@ -42,7 +48,9 @@ export function TarotCard({
   // Use painted art if available for this (pack, card). Otherwise fall
   // back to the code-drawn face. Roman numeral + card name are always
   // overlaid by code regardless — one painting serves both locales.
-  const hasArt = drawn ? hasCardArt(artPack, drawn.card.id) : false;
+  const hasArt = drawn
+    ? (forceArt ?? hasCardArt(artPack, drawn.card.id))
+    : false;
 
   return (
     <div className="flex flex-col items-center gap-3" style={{ perspective: 1200 }}>
