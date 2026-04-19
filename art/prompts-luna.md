@@ -183,28 +183,26 @@ irregular frame, uneven edges
 
 **原型**：王后——从容的权柄、女性的富饶、掌管自己的领地。
 
-**v2.1 update (2026-04-19)**：v2 出来仍然像农妇，因为 Hermit sref 的"沉静孤坐"气质把一切主体都拉成 contemplative。v2.1 用了三个对策：①命令式大写语言打 sref 引力 ②加负向"no demure posture, no seated sideways" ③`--sw` 降到 **300**。王权类牌（本卡 / Emperor / Hierophant / Justice）都应该用 `--sw 300`。
+**v2.2 update (2026-04-19)**：v2.1 触发了 MJ 的 realistic-portrait moderation（"imperial portrait"、"reigned for years"、全大写 THRONE 组合被识别为要画真实历史女皇）。v2.2 换成**寓言 / 神话**表述（`allegorical Empress archetype`、`symbolic sovereign`），架子还在，但 MJ 不会误会要画真人肖像。`--sw` 保持 **300**（王权类牌通用，低 sw 让原型穿透 Hermit sref 的引力）。
 
-**保留**：古典袍（Roman imperial portrait 参考）、石王座（高背、monumental）、权杖、王后姿态（正面、挺直）、私家花园
-**剥离**：12 星冠、孕肚、维纳斯、豪华 throne、以及**任何 Hermit 家族的 solitary demure 姿态**
+**保留**：古典袍（sculptural folds）、石王座、staff（比 scepter 政治色低）、正面 upright 姿态
+**剥离**：写实王帝肖像感、历史人物暗示、全大写的 shouty 语法
 
 ```
-A stately sovereign queen seated on a HIGH-BACKED CARVED STONE THRONE
-— monumental, unmistakably regal — at the center of her private
-cultivated garden. She faces the viewer directly with a straight
-spine, chin slightly lifted, unmistakably in command of this space.
-She is NOT demure, NOT seated sideways, NOT contemplative. She wears
-heavy ceremonial robes of state with classical Greek drapery — think
-Roman imperial portrait, not pastoral dress. A slim laurel crown of
-leaves sits in her dark hair. Her right hand grips a long smooth
-wooden scepter held UPRIGHT beside the throne. Her left hand rests
-composed on the throne's carved arm. She is a woman who has reigned
-for years. The garden around her: cultivated and ordered — a few
-intentional plantings, a single tall stalk of grain nearby, HERS.
-A single amber fruit sits on a low stone beside the throne — the
-only warm accent. Background: soft ink-wash distant foliage, fading
-to cream paper. Composition centered, throne dominates the lower
-half, figure upright and commanding.
+A quiet illustration for a tarot card: a queenly figure seated on a
+high stone throne in a cultivated garden — the allegorical Empress
+archetype, a symbolic sovereign. Her posture is upright, chin level,
+hands composed. She is serene but clearly in command of this space.
+She wears flowing classical robes gathered at the waist in simple
+sculptural folds. A slim laurel wreath of leaves rests in her dark
+hair. Her right hand rests on a smooth wooden staff held upright
+beside the throne. Her left hand rests on the throne's carved
+armrest. The throne is plain stone, unadorned. The garden around
+her: cultivated and orderly — a few tall grasses, a single stalk
+of grain, intentional plantings. A single amber fruit on a low
+stone beside the throne catches warm light — the only warm accent.
+Background: soft ink-wash distant foliage fading to cream paper.
+Composition centered, throne anchors the lower half, figure upright.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -217,12 +215,12 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, crown of stars, pregnant figure,
-Venus shield, peasant clothing, farm girl, simple modern dress,
-wooden bench, small stool, demure posture, seated sideways,
-contemplative downward gaze, pastoral setting, rustic cottage,
-folk costume, deckle edge, torn paper border, rough paper edges,
-vintage paper frame, aged paper border, irregular frame, uneven edges
+galaxy, starry sky, lens flare, crown of stars, Venus shield, peasant
+clothing, farm girl, simple modern dress, wooden bench, small stool,
+demure posture, seated sideways, pastoral setting, rustic cottage,
+folk costume, realistic portrait, historical figure, deckle edge,
+torn paper border, rough paper edges, vintage paper frame, aged
+paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
@@ -347,7 +345,7 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, angel, wings, apple, serpent, Adam
-and Eve, nude figures, romance clichés, hearts, Eden, deckle edge,
+and Eve, unclothed subjects, romance clichés, hearts, Eden, deckle edge,
 torn paper border, rough paper edges, vintage paper frame, aged paper
 border, irregular frame, uneven edges
 
@@ -601,7 +599,7 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, skeleton face, visible skull, horse,
-fallen king, bleeding body, gothic horror, black flag with bones,
+fallen king, gothic horror, black flag with bones,
 deckle edge, torn paper border, rough paper edges, vintage paper
 frame, aged paper border, irregular frame, uneven edges
 
@@ -684,7 +682,7 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, pentagram, inverted star, nude
-figures, gothic horror, fire, flames, red eyes, demonic gore, deckle
+figures, gothic horror, fire, flames, red eyes, deckle
 edge, torn paper border, rough paper edges, vintage paper frame,
 aged paper border, irregular frame, uneven edges
 
@@ -766,7 +764,7 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-dense galaxy, full starry night sky, lens flare, nude figure, bird
+dense galaxy, full starry night sky, lens flare, unclothed subject, bird
 on tree, deckle edge, torn paper border, rough paper edges, vintage
 paper frame, aged paper border, irregular frame, uneven edges
 
@@ -813,7 +811,7 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, sun with face, anthropomorphic sun,
-four sunflower wall, horse, nude figure, red flag, crown of flowers,
+four sunflower wall, horse, unclothed subject, red flag, crown of flowers,
 deckle edge, torn paper border, rough paper edges, vintage paper
 frame, aged paper border, irregular frame, uneven edges
 
@@ -897,7 +895,7 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, nude dancer, full lion, full bull,
+galaxy, starry sky, lens flare, unclothed dancer, full lion, full bull,
 full eagle, full human face in corners, flying ribbons, ornate
 decoration, deckle edge, torn paper border, rough paper edges,
 vintage paper frame, aged paper border, irregular frame, uneven
