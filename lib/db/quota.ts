@@ -1,0 +1,89 @@
+// Per-user daily action quotas. Separate from lib/db/usage.ts — that one
+// tracks LLM tokens as a cost backstop (invisible to users). This module
+// tracks the user-facing counts people see in the UI: "3 readings today",
+// "30 chat turns today". Normal usage hits these walls first; the token
+// budget only triggers for abusive patterns (very long messages, etc).
+//
+// Counts come straight from the source tables (readings, chat_messages)
+// so they can't drift from reality. No extra counter table to maintain.
+
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+/** User-facing daily ceilings. Tweak here only — UI reads these too. */
+export const READING_DAILY_LIMIT = 3;
+export const CHAT_DAILY_LIMIT = 30;
+
+function startOfTodayUtcIso(): string {
+  const d = new Date();
+  return new Date(
+    Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()),
+  ).toISOString();
+}
+
+/** How many readings the user has started today (any status) for this
+ *  character. We count creation, not completion, so that a failed LLM
+ *  call still uses up an attempt — otherwise users could spam the
+ *  reading button on network errors and burn cost. */
+export async function getTodayReadings(
+  supabase: SupabaseClient,
+  userId: string,
+  characterId: string,
+): Promise<number> {
+  const { count, error } = await supabase
+    .from("readings")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .eq("character_id", characterId)
+    .gte("created_at", startOfTodayUtcIso());
+  if (error) {
+    console.error(
+      `[quota] getTodayReadings failed: code=${error.code} message=${error.message}`,
+    );
+    // Fail closed: treat a hiccup as "at the limit" so we don't accidentally
+    // hand out free extra attempts. Matches the philosophy of the token
+    // backstop but opposite direction (fail-open there is safer, fail-closed
+    // here is safer).
+    return READING_DAILY_LIMIT;
+  }
+  return count ?? 0;
+}
+
+/** User turns today in the free-chat thread for this character. We count
+ *  only role='user' rows because that's the action gate (sending a message)
+ *  — an assistant reply doesn't "cost" the user a turn. */
+export async function getTodayChatUserTurns(
+  supabase: SupabaseClient,
+  userId: string,
+  characterId: string,
+): Promise<number> {
+  const { count, error } = await supabase
+    .from("chat_messages")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .eq("character_id", characterId)
+    .eq("role", "user")
+    .gte("created_at", startOfTodayUtcIso());
+  if (error) {
+    console.error(
+      `[quota] getTodayChatUserTurns failed: code=${error.code} message=${error.message}`,
+    );
+    return CHAT_DAILY_LIMIT;
+  }
+  return count ?? 0;
+}
+
+export async function hasReadingQuota(
+  supabase: SupabaseClient,
+  userId: string,
+  characterId: string,
+): Promise<boolean> {
+  return (await getTodayReadings(supabase, userId, characterId)) < READING_DAILY_LIMIT;
+}
+
+export async function hasChatQuota(
+  supabase: SupabaseClient,
+  userId: string,
+  characterId: string,
+): Promise<boolean> {
+  return (await getTodayChatUserTurns(supabase, userId, characterId)) < CHAT_DAILY_LIMIT;
+}

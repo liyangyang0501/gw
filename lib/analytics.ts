@@ -88,6 +88,11 @@ export type EventMap = {
     stream_duration_ms: number;
   };
 
+  // Daily quota walls + Pro waitlist signup
+  quota_reached: { surface: "reading" | "chat" };
+  waitlist_pro_opened: { surface: "reading" | "chat" };
+  waitlist_pro_submitted: { surface: "reading" | "chat" };
+
   // Web Push
   push_enable_clicked: { surface: "daily_page" };
   push_permission_granted: {};

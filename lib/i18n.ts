@@ -69,6 +69,24 @@ type Dict = {
   "chat.back": string;
   "chat.clear": string;
   "chat.clear.confirm": string;
+  // Quota counters (shown above input boxes)
+  "quota.reading.remaining": string; // "今晚 · 剩 {n}/3"
+  "quota.reading.last": string;      // "最后一次。认真想。"
+  "quota.chat.remaining": string;    // "今晚 · {n}/30"
+  // Quota exhausted modal
+  "quota.exhausted.reading.title": string;
+  "quota.exhausted.chat.title": string;
+  "quota.exhausted.body": string;
+  "quota.exhausted.later": string;
+  "quota.exhausted.unlock": string;
+  // Pro waitlist modal
+  "waitlist.title": string;
+  "waitlist.desc": string;
+  "waitlist.email.placeholder": string;
+  "waitlist.submit": string;
+  "waitlist.submitting": string;
+  "waitlist.submitted": string;
+  "waitlist.error": string;
   // Positions
   "pos.past": string;
   "pos.present": string;
@@ -352,6 +370,23 @@ const EN: Dict = {
   "chat.clear.confirm":
     "Clear this whole conversation? Luna will start fresh next time.",
 
+  "quota.reading.remaining": "tonight · {n}/3 left",
+  "quota.reading.last": "last one tonight. ask what you actually want.",
+  "quota.chat.remaining": "tonight · {n}/30",
+  "quota.exhausted.reading.title": "That's three for tonight.",
+  "quota.exhausted.chat.title": "We've talked enough for tonight.",
+  "quota.exhausted.body": "Come back tomorrow — or unlock unlimited.",
+  "quota.exhausted.later": "tomorrow",
+  "quota.exhausted.unlock": "unlock →",
+  "waitlist.title": "Noctua Pro is coming.",
+  "waitlist.desc":
+    "Leave your email and I'll let you know when it ships — 50% off your first month.",
+  "waitlist.email.placeholder": "you@example.com",
+  "waitlist.submit": "join the waitlist",
+  "waitlist.submitting": "sending…",
+  "waitlist.submitted": "You're in. I'll write when it's ready.",
+  "waitlist.error": "Something went wrong. Try again.",
+
   "meta.title": "Noctua — Three cards. One question. After dark.",
   "meta.description":
     "A quiet place to ask what you can't ask anyone else. Meet Luna, your AI tarot reader.",
@@ -539,6 +574,22 @@ const ZH: Dict = {
   "chat.back": "← 返回",
   "chat.clear": "清空",
   "chat.clear.confirm": "清空整段对话？下次打开露娜会是第一句。",
+
+  "quota.reading.remaining": "今晚 · 剩 {n}/3",
+  "quota.reading.last": "最后一次。认真想想你要问什么。",
+  "quota.chat.remaining": "今晚 · {n}/30",
+  "quota.exhausted.reading.title": "今晚的三次读完了。",
+  "quota.exhausted.chat.title": "今晚聊到这儿了。",
+  "quota.exhausted.body": "明天再来——或者先解锁无限次数。",
+  "quota.exhausted.later": "明天再来",
+  "quota.exhausted.unlock": "先解锁 →",
+  "waitlist.title": "Noctua Pro 快上线了。",
+  "waitlist.desc": "留个邮箱，上线通知你，第一个月 50% off。",
+  "waitlist.email.placeholder": "your@email.com",
+  "waitlist.submit": "加入等候名单",
+  "waitlist.submitting": "提交中……",
+  "waitlist.submitted": "好了。上线我会写信告诉你。",
+  "waitlist.error": "出了点问题。再试一次。",
 
   "meta.title": "Noctua · 三张牌。一个问题。天黑以后。",
   "meta.description":
