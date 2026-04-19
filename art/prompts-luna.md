@@ -181,31 +181,29 @@ irregular frame, uneven edges
 
 ## III · The Empress 皇后
 
-**原型**：大地母神 / 丰饶之源——从容的权柄、女性的富饶、掌管自己的领地。
+**原型**：大地母神 / 丰饶之源。
 
-**v2.6 update (2026-04-19)**：v2.5（露脸 + laurel crown + stone seat + staff）再次触发 moderation。根因：MJ 对"女性 + 可见脸 + 权威标记"组合比对男性严得多。v2.6 换思路——**走 Demeter / 大地母神**而不是 Queen on Throne。去 laurel crown / staff / stone seat / "dignified"，换成 flowers-woven-in-hair / wheat / lush garden / abundance。核心 Empress 意义（丰饶 + 自然 + 女性气场）保留，写实女皇肖像的嫌疑消除。
+**v2.7 update (2026-04-19)**：v2.6 Demeter 框架仍触发 moderation。新假设（v2.5 封号 + v2.6 封号都命中同一个 pattern）：MJ 把"**坐 + 露脸 + 古典场景**"识别为"历史王者肖像"模式。v2.7 换成**站立 + 弯腰触麦**（动态姿态破坐像模式），positive prompt 里**完全不出现 "portrait" 词**。
 
-**保留**：丰饶的花园、麦穗、ripening fruit、古典袍、**头上编的花+麦穗**（代替 laurel crown）、露脸
-**剥离**：laurel crown、staff、stone seat/throne、"dignified/upright/regal/queen" 所有 royalty 词
+**保留**：露脸、classical robe、丰饶花园、头上花+麦穗、amber fruit
+**剥离**：坐姿、"portrait"词、所有 royal 框架
 
 ```
-A symbolic allegorical book-plate illustration for a tarot card, not
-a portrait — a stylized mythological figure rendered in the manner
-of a 19th-century book engraving. An allegorical feminine figure
-sits peacefully at the heart of a lush flowering garden — she
-represents the symbolic concept of abundance and nature, not a
-specific person. Her face is visible, serene and gentle, features
-stylized in the manner of an old engraving, never a realistic
-portrait. Small flowers and wheat stalks are woven softly into her
-long dark hair. She wears a flowing classical robe with sculptural
-folds, gathered at the waist. Her hands rest comfortably — one on
-her knee, the other lightly touching a tall stalk of wheat growing
-beside her. The garden is lush and abundant: tall grasses,
-flowering vines, a few ripening fruits on low stems. A single ripe
-amber pomegranate-like fruit on a low stone catches warm light —
-the only warm accent. Background: soft ink-wash lush foliage
-fading to cream paper. Composition centered, figure seated
-peacefully at the heart of her garden.
+A symbolic allegorical book-plate illustration for a tarot card,
+rendered in the stylized manner of a 19th-century book engraving.
+An allegorical feminine figure — a symbolic representation of
+abundance and nature, not depicting any specific person — stands
+in a lush flowering garden. She bends gently to touch a tall
+stalk of wheat growing beside her. Small flowers and wheat stalks
+are woven softly into her long hair. She wears a flowing classical
+robe with sculptural folds. Her face, visible in three-quarter
+view, is calm and kind, drawn in the simplified stylized manner
+of an old printed engraving. The garden is lush and abundant:
+tall grasses, flowering vines, a few ripening fruits on low stems.
+A single ripe amber pomegranate-like fruit on a low stone catches
+warm light — the only warm accent. Background: soft ink-wash lush
+foliage fading to cream paper. Composition centered, figure
+standing gently at the heart of her garden.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -218,13 +216,12 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, crown of stars, golden crown, laurel
-crown, elaborate throne, scepter, royal regalia, royal posture,
-peasant clothing, farm girl, simple modern dress, realistic portrait,
-portrait of a person, specific facial features, historical queen,
-famous royal, public figure, named historical figure, deckle edge,
-torn paper border, rough paper edges, vintage paper frame, aged paper
-border, irregular frame, uneven edges
+galaxy, starry sky, lens flare, crown, elaborate throne, scepter,
+royal regalia, seated on throne, formal portrait, historical queen,
+named historical figure, public figure, realistic facial detail,
+peasant clothing, farm girl, deckle edge, torn paper border, rough
+paper edges, vintage paper frame, aged paper border, irregular frame,
+uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
@@ -232,29 +229,28 @@ border, irregular frame, uneven edges
 
 ## IV · The Emperor 皇帝
 
-**原型**：王者——沉稳的权威、秩序的守护、领土的拥有者。
+**原型**：王者——沉稳的权威。
 
-**v2.5 update (2026-04-19)**：v2.3 遮脸撞脸 Hierophant / Empress。v2.5 回到露脸 + 身份头饰（**plain stone circlet 或 simple iron crown**，不是金冠）+ 胡子，让皇帝视觉独立。
+**v2.7 update (2026-04-19)**：v2.5 坐 throne 触发 moderation 同一模式。v2.7 改**站立** + feet planted apart + staff 拄地 + 远方山脊。不再有 throne，权威感靠 standing posture + mountain ridges 传达。
 
-**保留**：高石座、staff、ceremonial drapery、upright、遥远山脊、**露脸 + 胡子 + 头戴 stone circlet**
-**剥离**：权力词（office / governs / reigned）+ 写实肖像描述
+**保留**：胡子、staff、stone circlet、ceremonial drapery、远方 mountain ridges
+**剥离**：stone throne、坐姿、"portrait"词
 
 ```
-A symbolic allegorical book-plate illustration for a tarot card, not
-a portrait — a stylized archetypal figure rendered in the manner of
-a 19th-century book engraving. A bearded man sits upright on a
-high-backed stone throne carved from a single block of rough
-granite. His face is visible — composed and serious, features
-stylized in the manner of an old engraving, never a realistic
-portrait. On his head, a plain stone circlet — simple, heavy,
-unadorned, serving as a clear marker of role (not a golden crown).
-He wears heavy ceremonial drapery over the shoulders and knees.
-Both hands rest on a long wooden staff held vertical between the
-knees, the staff's iron cap catching a single amber gleam — the
-only warm accent. Behind and below the throne, faint ink-wash
-distant mountain ridges. Background fades to cream paper.
-Composition centered, vertical symmetry, throne dominates the
-lower half, figure upright.
+A symbolic allegorical book-plate illustration for a tarot card,
+rendered in the stylized manner of a 19th-century book engraving.
+An allegorical bearded male figure — representing order and stable
+strength, not depicting any specific person — stands firmly, feet
+planted apart on rocky ground. One hand grips a tall vertical
+wooden staff planted beside him; the other rests at his side. He
+wears heavy ceremonial drapery with sculptural folds. On his head,
+a plain stone circlet — simple, heavy, unadorned. His face is
+visible in three-quarter view, composed and calm, drawn in the
+simplified stylized manner of an old printed engraving. Behind
+him, faint ink-wash distant mountain ridges stretch along the
+horizon. A single amber gleam catches the staff's iron cap — the
+only warm accent. Background fades to cream paper. Composition
+centered, figure upright and solid, vertical axis strong.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -267,16 +263,15 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, crown, royal regalia, red cape, armor,
-military banner, peasant, simple stool, commoner clothing, realistic
-portrait, portrait of a person, specific facial features, historical
-figure, famous person, political leader, deckle edge, torn paper
-border, rough paper edges, vintage paper frame, aged paper border,
-irregular frame, uneven edges
+galaxy, starry sky, lens flare, crown, elaborate throne, golden
+regalia, seated on throne, formal portrait, historical emperor,
+named historical figure, public figure, realistic facial detail,
+full armor, military banner, deckle edge, torn paper border, rough
+paper edges, vintage paper frame, aged paper border, irregular frame,
+uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
-
 ---
 
 ## V · The Hierophant 教皇
