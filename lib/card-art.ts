@@ -15,6 +15,8 @@ const LUNA_ART: ReadonlySet<string> = new Set([
   "moon",           // XVIII — 2026-04-19 (v2 with cream background)
   "magician",       // I — 2026-04-19
   "high_priestess", // II — 2026-04-19
+  "hierophant",     // V — 2026-04-19 (v2.5 face-visible + head marker)
+  "lovers",         // VI — 2026-04-19 (v2.3 explicit m+f)
 ]);
 
 /** Readonly view for /art-preview to iterate over. */
