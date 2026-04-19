@@ -1,0 +1,35 @@
+// Registry of which cards have a painted art pack available per character.
+// Served from public/cards/<character>/<card-id>.png. As the Luna deck is
+// illustrated card-by-card (see art/style-bible.md), add the card-id here
+// when its PNG lands — that's the switch that flips TarotCard from the
+// code-drawn CardFace to the painted image.
+//
+// Kept as a static set so client code doesn't need a fetch to know what's
+// available (and doesn't need a build step to re-read the public dir).
+
+type CharacterId = "luna" | "kai";
+
+const LUNA_ART: ReadonlySet<string> = new Set([
+  "hermit", // IX — anchor card, 2026-04-19
+]);
+
+const KAI_ART: ReadonlySet<string> = new Set([
+  // empty until Kai rollout
+]);
+
+const PACKS: Record<CharacterId, ReadonlySet<string>> = {
+  luna: LUNA_ART,
+  kai: KAI_ART,
+};
+
+/** Does this card have a painted face for this character? */
+export function hasCardArt(characterId: string, cardId: string): boolean {
+  const pack = PACKS[characterId as CharacterId];
+  return pack ? pack.has(cardId) : false;
+}
+
+/** URL path for the painted face. Caller should only use this after
+ *  hasCardArt() returns true — otherwise 404s will show. */
+export function cardArtUrl(characterId: string, cardId: string): string {
+  return `/cards/${characterId}/${cardId}.png`;
+}
