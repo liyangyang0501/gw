@@ -181,30 +181,31 @@ irregular frame, uneven edges
 
 ## III · The Empress 皇后
 
-**原型**：王后——从容的权柄、女性的富饶、掌管自己的领地。
+**原型**：大地母神 / 丰饶之源——从容的权柄、女性的富饶、掌管自己的领地。
 
-**v2.5 update (2026-04-19)**：v2.3 遮脸导致和 Emperor / HP 撞脸。v2.5 回到**露脸 + 身份头饰**——用"stylized not realistic"的框定防 moderation，用"slim laurel crown"做皇后的身份 marker。
+**v2.6 update (2026-04-19)**：v2.5（露脸 + laurel crown + stone seat + staff）再次触发 moderation。根因：MJ 对"女性 + 可见脸 + 权威标记"组合比对男性严得多。v2.6 换思路——**走 Demeter / 大地母神**而不是 Queen on Throne。去 laurel crown / staff / stone seat / "dignified"，换成 flowers-woven-in-hair / wheat / lush garden / abundance。核心 Empress 意义（丰饶 + 自然 + 女性气场）保留，写实女皇肖像的嫌疑消除。
 
-**保留**：高石座、staff、花园、谷穗、upright、**露脸 + 头戴 laurel crown**
-**剥离**：所有权力词（queen / sovereign / imperial）+ 写实肖像感（specific hair color / facial features）
+**保留**：丰饶的花园、麦穗、ripening fruit、古典袍、**头上编的花+麦穗**（代替 laurel crown）、露脸
+**剥离**：laurel crown、staff、stone seat/throne、"dignified/upright/regal/queen" 所有 royalty 词
 
 ```
 A symbolic allegorical book-plate illustration for a tarot card, not
-a portrait — a stylized archetypal figure rendered in the manner of
-a 19th-century book engraving. A woman sits upright on a carved
-stone seat at the center of a cultivated garden. Her face is
-visible — calm, composed, features stylized in the manner of an old
-engraving, never a realistic portrait. On her head, a slim laurel
-crown of leaves. She wears a flowing classical robe with sculptural
-drapery, gathered at the waist. Her right hand rests on a slim
-wooden staff held upright beside the seat. Her left hand rests
-composed on the carved stone armrest. The garden around her is
-cultivated and orderly: tall grasses, a single stalk of grain
-growing beside the seat, a few intentional plantings. A single
-amber fruit on a low stone catches warm light — the only warm
-accent. Background: soft ink-wash distant foliage fading to cream
-paper. Composition centered, seat anchors the lower half, figure
-upright and dignified.
+a portrait — a stylized mythological figure rendered in the manner
+of a 19th-century book engraving. An allegorical feminine figure
+sits peacefully at the heart of a lush flowering garden — she
+represents the symbolic concept of abundance and nature, not a
+specific person. Her face is visible, serene and gentle, features
+stylized in the manner of an old engraving, never a realistic
+portrait. Small flowers and wheat stalks are woven softly into her
+long dark hair. She wears a flowing classical robe with sculptural
+folds, gathered at the waist. Her hands rest comfortably — one on
+her knee, the other lightly touching a tall stalk of wheat growing
+beside her. The garden is lush and abundant: tall grasses,
+flowering vines, a few ripening fruits on low stems. A single ripe
+amber pomegranate-like fruit on a low stone catches warm light —
+the only warm accent. Background: soft ink-wash lush foliage
+fading to cream paper. Composition centered, figure seated
+peacefully at the heart of her garden.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -217,20 +218,16 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, crown of stars, peasant clothing,
-simple modern dress, wooden bench, small stool, demure posture,
-seated sideways, pastoral setting, rustic cottage, folk costume,
-realistic portrait, portrait of a person, specific facial features,
-historical figure, famous person, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, aged paper border, irregular
-frame, uneven edges
+galaxy, starry sky, lens flare, crown of stars, golden crown, laurel
+crown, elaborate throne, scepter, royal regalia, royal posture,
+peasant clothing, farm girl, simple modern dress, realistic portrait,
+portrait of a person, specific facial features, historical queen,
+famous royal, public figure, named historical figure, deckle edge,
+torn paper border, rough paper edges, vintage paper frame, aged paper
+border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
-
-**经验教训（给后面类似情况）**：  
-MJ 的 moderator 对"**女性 + 可辨认脸 + 权力意象**"组合特别敏感。如果一张牌需要这组合（皇后 / 皇帝 / 教皇 / 正义），**不要试图硬画清晰的脸**——遮脸、用 veil、用 shadow，用**构图元素**传递权威感，不用**肖像细节**。Luna 的"Hermit 家族"遮脸处理**就是天然的防封号机制**。
-
 ---
 
 ## IV · The Emperor 皇帝
