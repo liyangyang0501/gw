@@ -183,46 +183,57 @@ irregular frame, uneven edges
 
 **原型**：大地母神 / 丰饶之源。
 
-**v2.8 update (2026-04-19)**：v2.7 站立版 Emperor 过审但 Empress 仍触发。确认 MJ moderation 对**女性 + 可见脸 + 古典设置**组合比男性严得多（trained on deepfake abuse data，女性 bias 重）。v2.8 换框架：**Empress 是一尊古典石雕**（Demeter/Ceres 风格雕像），不是活人，moderation 不触发，但原型意义不变——Demeter 雕像本来就是 Empress 在 19 世纪 engraving 里的传统表现。
+**v2.9 update (2026-04-19)**：v2.8 雕像版过审但"王后身份"缺失——出来是希腊女神雕像 / Demeter 雕像，没有冠、没有权杖、在采麦。v2.9 套用 Emperor v2.9 思路：**雕像框架保留（防 moderation）**，但加回 **冠 + 权杖 + state 袍 + 挺直姿态**（王后身份标记），并把 amber accent 挪到**脚边 pedestal base**（避免再画成头顶 halo）。
 
-**保留**：Demeter/Ceres 雕像形态、弯腰触麦、头上花+麦穗、古典袍、丰饶花园、amber 果
-**剥离**：活人 feminine figure、真人 face、flesh tone
+**保留**：雕像、`living woman/flesh tone` 负向、faceless carved stone 脸
+**加回**：冠（thin circular band with upright points）、scepter、orb、ceremonial robes of state、upright 姿态
+**剥离**：bending over / 采麦动作、lush 花园、amber 在头附近
 
 ```
 A symbolic allegorical book-plate illustration for a tarot card,
 rendered in the stylized manner of a 19th-century book engraving.
-A classical stone statue of an allegorical feminine figure — a
-symbolic representation of abundance and nature, carved in the
-style of an antique Greek or Roman sculpture — stands at the
-center of a lush flowering garden. The statue depicts her bending
-gently to touch a tall stalk of wheat growing beside her pedestal.
-Small flowers and wheat stalks are carved into her flowing hair.
-She wears a flowing classical robe with sculptural folds, typical
-of Hellenistic sculpture. The statue's face is softly carved in
-the stylized manner of ancient sculpture — serene, calm, kind,
-clearly stone. The garden is lush and abundant around the statue:
-tall grasses, flowering vines, a few ripening fruits on low stems.
-A single ripe amber pomegranate-like fruit on a low stone beside
-the statue's pedestal catches warm light — the only warm accent.
-Background: soft ink-wash lush foliage fading to cream paper.
-Composition centered, statue standing at the heart of the garden.
+A classical stone statue of an allegorical queenly figure — a
+symbolic representation of sovereign abundance, carved in the
+style of antique Greek or Roman sculpture — stands upright on a
+low stone pedestal in a walled garden. The statue depicts her
+standing tall and composed, upright and still (NOT bending over,
+NOT in motion). On her head, carved into the stone, a prominent
+simple crown — a thin circular band with small upright points
+clearly visible as part of the sculpture. She wears long flowing
+ceremonial robes of state carved with sculptural folds, falling
+to her ankles. Her right hand is carved holding a small round orb
+or fruit resting in her palm; her left hand holds a slim carved
+scepter vertical beside her. Her face is carved in the stylized
+manner of antique sculpture — serene, queenly, clearly stone. The
+garden around the pedestal: a few tall grasses, a single stalk of
+wheat growing beside the pedestal, simple intentional plantings —
+NOT lush, NOT overgrown, NOT wild. A single amber pomegranate-like
+fruit rests on the pedestal base beside her feet, catching warm
+light — the only warm accent. Background: faint ink-wash distant
+garden wall fading to cream paper. Composition centered, statue
+upright on pedestal, strong vertical axis.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (for the fruit only),
-faint warm brown, cream paper tone. No digital gloss, no gradient
-backgrounds, no particle effects. 19th-century book plate engraving
-feel. At least 40% negative space. NO text, NO borders.
+Limited palette of deep ink black, warm amber (for the fruit at the
+pedestal base only), faint warm brown, cream paper tone. No digital
+gloss, no gradient backgrounds, no particle effects. 19th-century
+book plate engraving feel. At least 40% negative space. NO text,
+NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, living woman, real woman, flesh tone,
-realistic skin, crown, elaborate throne, scepter, royal regalia,
-formal portrait, historical queen, named historical figure, public
-figure, deckle edge, torn paper border, rough paper edges, vintage
-paper frame, aged paper border, irregular frame, uneven edges
+anime, 3D render, photorealistic, glowing halo, halo behind head,
+aura, light ring, radiant circle, occult symbols, runes, galaxy,
+starry sky, lens flare, living woman, real woman, flesh tone,
+realistic skin, bending woman, crouching figure, generic Greek
+goddess statue, Demeter without crown, peasant woman, wild garden,
+overgrown foliage, walking barefoot in field, elaborate jeweled
+crown, golden crown, formal portrait, historical queen, named
+historical figure, public figure, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, aged paper border, irregular
+frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
