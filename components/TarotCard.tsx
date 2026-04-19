@@ -292,9 +292,8 @@ function PaintedFace({
 }) {
   const { card } = drawn;
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-between py-4 px-3">
-      {/* Full-bleed painting behind everything. `object-cover` keeps the
-          illustration's composition intact across sm/md/lg sizes. */}
+    <div className="absolute inset-0">
+      {/* Full-bleed painting — composition extends edge to edge. */}
       <img
         src={cardArtUrl(artPack, card.id)}
         alt=""
@@ -303,7 +302,7 @@ function PaintedFace({
         draggable={false}
       />
 
-      {/* Decorative double border — same as CardFace for visual unity */}
+      {/* Decorative double border, drawn on top of the painting. */}
       <div
         className="absolute inset-[5px] pointer-events-none"
         style={{ border: "0.5px solid oklch(42% 0.08 55 / 0.5)" }}
@@ -313,20 +312,20 @@ function PaintedFace({
         style={{ border: "0.5px solid oklch(42% 0.08 55 / 0.3)" }}
       />
 
-      {/* Top: numeral */}
+      {/* Numeral — pinned just inside the inner border at the very top,
+          centered. Sits on the painting's "sky" area which is usually
+          the clearest part by composition design (§1.2: focal content
+          lives in the middle, not at edges). */}
       <div
-        className={`font-label ${numeralSize} pt-1 relative`}
+        className={`absolute top-[12px] left-0 right-0 text-center font-label ${numeralSize} pointer-events-none`}
         style={{ color: "oklch(38% 0.09 55)" }}
       >
         {card.numeral}
       </div>
 
-      {/* Spacer — painting occupies the middle; no glyph overlay */}
-      <div />
-
-      {/* Bottom: card name */}
+      {/* Card name — symmetrically pinned near the bottom edge. */}
       <div
-        className={`font-display ${nameSize} text-center leading-tight px-1 relative`}
+        className={`absolute bottom-[12px] left-0 right-0 text-center font-display ${nameSize} leading-tight px-1 pointer-events-none`}
         style={{ color: "oklch(22% 0.04 35)" }}
       >
         {displayName || card.name}
