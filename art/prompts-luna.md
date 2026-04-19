@@ -183,59 +183,63 @@ irregular frame, uneven edges
 
 **原型**：大地母神 / 丰饶之源。
 
-**v2.10 update (2026-04-19)**：v2.9 amber 在胸前 medallion，user 想要**放王冠上**强化 identity。风险是变 halo。v2.10 的规避策略：①amber 写成 **inlay embedded in the stone of the crown**（嵌入石头的一部分，不是 gleam）②位置在 **center-front of the crown**（前方，不是顶部/后方）③三重 "stone" 强调确保 MJ 画成雕像（`stone skin, stone robes, stone hair`）④显式负向 `floating orb above head, orange disc above crown`。石台也更明显（"tall pedestal, statue elevated"）。
+**v2.11 update (2026-04-19)**：v2.10 还是被 MJ 读成"站在石台上的雕像手里拿个球"。原因是 statue framing + orb 两个明确信号把"活的寓言人物"完全压掉。user 反馈 "这还是雕塑啊，手里还是拿个莫名其妙的东西...参考皇帝那张"。v2.11 彻底抛弃 statue 路线，完全 **mirror 皇帝 v2.9**：活寓言女性站像 + 铁冠 + 手按 scepter 在腰间（不持任何其它东西）+ 空 ink-wash 背景 + 露脸。amber 按之前指示放王冠前部 inlay（不放胸前，因为皇帝胸前 medallion 是皇帝的 identity marker；皇后的是冠）。halo trap 用三重防御：`inlay` 不是 `gleam`、`center-front` 位置、显式 `halo / disc above crown` 负向。
 
-**保留**：雕像、冠 + 权杖 + orb + state 袍、upright 姿态、石台
-**调整**：amber 从胸前 medallion 移到王冠前部 inlay
+**保留**：王冠（amber 前部 inlay）、scepter 手按腰间、长 mantle of state、站姿、露脸、空背景
+**剥离**：statue / 石台 / orb / 花园 / 麦穗 / 所有"活生生丰饶女神"暗示
 
 ```
 A symbolic allegorical book-plate illustration for a tarot card,
 rendered in the stylized manner of a 19th-century book engraving.
-A classical stone statue of an allegorical queenly figure — a
-symbolic representation of sovereign abundance, carved entirely
-from weathered grey stone in the style of antique Greek or Roman
-sculpture — stands upright on a tall stone pedestal in a walled
-garden. The statue is clearly a piece of monumental sculpture (not
-a living woman): stone skin, stone robes, stone hair. She stands
-tall and composed, upright and still (NOT bending, NOT in motion).
-On her head, carved into the stone, a prominent simple crown — a
-thin circular band with small upright points clearly visible as
-part of the sculpture. AT THE CENTER-FRONT OF THE CROWN, a single
-small amber-colored inlay is set into the stone (as if a warm
-amber stone embedded into the carved crown band) — this is the
-only warm color in the entire image. She wears long flowing
-ceremonial robes of state carved with sculptural folds, falling
-to her ankles. Her right hand is carved holding a small round orb
-resting in her palm; her left hand holds a slim carved scepter
-vertical beside her. Her face is carved in the stylized manner of
-antique sculpture — serene, queenly, clearly stone. The garden
-around the pedestal: a few tall grasses, a single stalk of wheat
-growing beside the pedestal, simple intentional plantings — NOT
-lush, NOT overgrown. Background: faint ink-wash distant garden
-wall fading to cream paper. Composition centered, statue elevated
-on pedestal, strong vertical axis.
+An allegorical female figure — TALL and STATUESQUE, of noble
+classical proportions, lean and upright — stands erect, representing
+sovereign stewardship and the settled order of the realm, not
+depicting any specific person. Her stature is tall and noble, NOT
+short, NOT plump, NOT bending. On her head sits a prominent simple
+iron crown, a thin circular band with small upright points clearly
+visible. AT THE CENTER-FRONT OF THE CROWN, a single small
+amber-colored inlay is set into the metal (as if a warm amber
+stone embedded into the crown band) — this is the only warm color
+in the entire image, small and low on the head, NOT glowing, NOT
+floating, NOT behind or above the head. She wears a long flowing
+ceremonial mantle of state that falls to her ankles, over a
+straight classical gown — in the manner of ancient ceremonial
+robes of state, NOT medieval fantasy dress, NOT a peasant gown,
+NOT a goddess's drapery. One hand rests calmly on the pommel of a
+slim ceremonial scepter held across her hip at waist height; the
+other rests calmly at her side. She holds NOTHING else in her
+hands — no orb, no fruit, no staff. Her face is visible in
+three-quarter view, composed and queenly, drawn in the simplified
+stylized manner of an old printed engraving — not a realistic
+portrait. Her hair is gathered simply. Background: plain dark
+ink-wash empty space fading to cream paper at the edges — NO
+garden, NO pedestal, NO wall, NO plants, NO outdoor scenery, NO
+sculpture base. Composition centered, tall vertical figure, strong
+upright axis.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (for the crown inlay
-only), faint warm brown, weathered grey stone tones, cream paper
-tone. No digital gloss, no gradient backgrounds, no particle effects.
-19th-century book plate engraving feel. At least 40% negative space.
-NO text, NO borders.
+only), faint warm brown, cream paper tone. No digital gloss, no
+gradient backgrounds, no particle effects. 19th-century book plate
+engraving feel. At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, halo behind head,
 aura, light ring, radiant circle, floating orb above head, orange
-disc above crown, occult symbols, runes, galaxy, starry sky, lens
-flare, living woman, real woman, flesh tone, realistic skin, bending
-woman, crouching figure, generic Greek goddess statue, Demeter
-without crown, peasant woman, wild garden, overgrown foliage, walking
-barefoot in field, elaborate jeweled crown, golden crown, formal
-portrait, historical queen, named historical figure, public figure,
-deckle edge, torn paper border, rough paper edges, vintage paper
-frame, aged paper border, irregular frame, uneven edges
+disc above crown, glowing crown, occult symbols, runes, galaxy,
+starry sky, lens flare, stone statue, sculpture, statue on pedestal,
+carved stone figure, stone skin, weathered sculpture, orb in hand,
+round ball in hand, globe in hand, fruit in hand, apple, pomegranate,
+wheat sheaf, garden, walled garden, foliage, plants around figure,
+peasant woman, pregnant figure, mother goddess, Demeter, Venus,
+generic Greek goddess, elaborate jeweled crown, golden crown,
+gem-encrusted crown, formal portrait, historical queen, named
+historical figure, public figure, realistic facial detail, deckle
+edge, torn paper border, rough paper edges, vintage paper frame,
+aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
