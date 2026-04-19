@@ -183,26 +183,27 @@ irregular frame, uneven edges
 
 **原型**：王后——从容的权柄、女性的富饶、掌管自己的领地。
 
-**v2.2 update (2026-04-19)**：v2.1 触发了 MJ 的 realistic-portrait moderation（"imperial portrait"、"reigned for years"、全大写 THRONE 组合被识别为要画真实历史女皇）。v2.2 换成**寓言 / 神话**表述（`allegorical Empress archetype`、`symbolic sovereign`），架子还在，但 MJ 不会误会要画真人肖像。`--sw` 保持 **300**（王权类牌通用，低 sw 让原型穿透 Hermit sref 的引力）。
+**v2.3 update (2026-04-19)**：v2.2 仍然触发 moderation 封号。根因不是字词，是"画一个可识别的女性肖像 + 权力标记"这个组合模式——只要还在要求"画一张 queenly figure 的脸"，moderator 就识别成 realistic political portrait。v2.3 根本性换思路：**不画脸**，用 Hermit 家族一样的遮脸处理。原型靠**构图元素**（高石座 + 直立 + 持杖 + 花园 + 谷穗）浮出来，而不是靠"可识别的王后"。
 
-**保留**：古典袍（sculptural folds）、石王座、staff（比 scepter 政治色低）、正面 upright 姿态
-**剥离**：写实王帝肖像感、历史人物暗示、全大写的 shouty 语法
+**保留**：高石座、staff、花园、谷穗、upright 姿态、遮脸（Luna 家族特征）
+**剥离**：queen / sovereign / royal / queenly / imperial / 所有权力词 + 所有人脸细节（dark hair / chin / facial features）
 
 ```
-A quiet illustration for a tarot card: a queenly figure seated on a
-high stone throne in a cultivated garden — the allegorical Empress
-archetype, a symbolic sovereign. Her posture is upright, chin level,
-hands composed. She is serene but clearly in command of this space.
-She wears flowing classical robes gathered at the waist in simple
-sculptural folds. A slim laurel wreath of leaves rests in her dark
-hair. Her right hand rests on a smooth wooden staff held upright
-beside the throne. Her left hand rests on the throne's carved
-armrest. The throne is plain stone, unadorned. The garden around
-her: cultivated and orderly — a few tall grasses, a single stalk
-of grain, intentional plantings. A single amber fruit on a low
-stone beside the throne catches warm light — the only warm accent.
-Background: soft ink-wash distant foliage fading to cream paper.
-Composition centered, throne anchors the lower half, figure upright.
+A symbolic allegorical book-plate illustration for a tarot card, not
+a portrait — a stylized archetypal figure rendered in the manner of a
+19th-century book engraving. A figure in a long flowing robe with
+classical sculptural drapery sits upright on a high stone seat with a
+carved back, positioned at the center of a walled cultivated garden.
+The figure's face is mostly hidden beneath a soft veil and shadow —
+features only faintly suggested, never detailed. One hand rests
+composed on the carved stone arm of the seat; the other hand holds a
+slender wooden staff upright beside the seat. The stone seat is plain
+and weathered, carved from a single block. The garden: a few tall
+grasses, a single stalk of grain growing beside the seat, a handful
+of intentional plantings. A single amber fruit on a low stone catches
+warm light — the only warm accent. Background: soft ink-wash distant
+foliage fading to cream paper. Composition centered, seat anchors the
+lower half, figure upright.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -215,15 +216,19 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, crown of stars, Venus shield, peasant
-clothing, farm girl, simple modern dress, wooden bench, small stool,
-demure posture, seated sideways, pastoral setting, rustic cottage,
-folk costume, realistic portrait, historical figure, deckle edge,
-torn paper border, rough paper edges, vintage paper frame, aged
-paper border, irregular frame, uneven edges
+galaxy, starry sky, lens flare, crown of stars, peasant clothing,
+simple modern dress, wooden bench, small stool, demure posture,
+seated sideways, pastoral setting, rustic cottage, folk costume,
+realistic portrait, portrait of a person, specific facial features,
+historical figure, famous person, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, aged paper border, irregular
+frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
+
+**经验教训（给后面类似情况）**：  
+MJ 的 moderator 对"**女性 + 可辨认脸 + 权力意象**"组合特别敏感。如果一张牌需要这组合（皇后 / 皇帝 / 教皇 / 正义），**不要试图硬画清晰的脸**——遮脸、用 veil、用 shadow，用**构图元素**传递权威感，不用**肖像细节**。Luna 的"Hermit 家族"遮脸处理**就是天然的防封号机制**。
 
 ---
 
@@ -231,22 +236,25 @@ paper border, irregular frame, uneven edges
 
 **原型**：王者——沉稳的权威、秩序的守护、领土的拥有者。
 
-**保留**：石座（有 throne 的重量，不是凳子）、仪制袍、手杖、远方领土
-**剥离**：公羊头王座、安卡、金球、红披风、军阵旌旗
+**v2.3 update (2026-04-19)**：v2 "older man with a short grey beard" + "robes of office" + "held this seat for years" + "territory he governs" 触发了和 Empress 一样的 realistic-political-portrait moderation。v2.3 走同一条路：遮脸、去权力词、allegorical 框定。
+
+**保留**：高石座、staff、ceremonial drapery、upright 姿态、遥远山脊
+**剥离**：男性脸部细节（grey beard / stern expression）、政治词（office / governs / held this seat）
 
 ```
-A quiet illustration for a tarot card: an older man with a short grey
-beard seated on a high-backed stone throne carved from a single block
-of rough granite. He wears heavy ceremonial robes draped over his
-shoulders and knees — not ornate, but unmistakably robes of office.
-Both hands rest on a long wooden staff held vertical between his
-knees, the staff's iron cap catching a single amber gleam — the only
-warm accent. His expression is stern, long-thought-out. His stance is
-still, commanding; he is seated as a man who has held this seat for
-years. Behind and below the throne, faint ink-wash distant mountain
-ridges suggest the territory he governs. Background fades to cream
-paper. Composition centered, vertical symmetry, throne dominates the
-lower half, figure upright.
+A symbolic allegorical book-plate illustration for a tarot card, not
+a portrait — a stylized archetypal figure rendered in the manner of a
+19th-century book engraving. A tall robed figure sits upright on a
+high-backed stone seat carved from a single block of rough granite.
+The figure wears heavy ceremonial drapery over the shoulders and
+knees — formal but unadorned. The face is mostly hidden in deep
+shadow beneath a hood or deep-set brow — features only faintly
+suggested, never detailed. Both hands rest on a long wooden staff
+held vertical between the knees, the staff's iron cap catching a
+single amber gleam — the only warm accent. Behind and below the
+stone seat, faint ink-wash distant mountain ridges suggest a wide
+landscape. Background fades to cream paper. Composition centered,
+vertical symmetry, seat anchors the lower half, figure upright.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -259,12 +267,14 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, ram heads, ankh, golden orb, crown
-with jewels, red cape, armor, military banner, peasant, simple stool,
-commoner clothing, deckle edge, torn paper border, rough paper edges,
-vintage paper frame, aged paper border, irregular frame, uneven edges
+galaxy, starry sky, lens flare, crown, royal regalia, red cape, armor,
+military banner, peasant, simple stool, commoner clothing, realistic
+portrait, portrait of a person, specific facial features, historical
+figure, famous person, political leader, deckle edge, torn paper
+border, rough paper edges, vintage paper frame, aged paper border,
+irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
 
 ---
@@ -273,22 +283,26 @@ vintage paper frame, aged paper border, irregular frame, uneven edges
 
 **原型**：神圣权威——传承、典籍、介于世俗与神圣之间的解释者。
 
-**保留**：升起的座（elevated，观者仰视）、仪典袍、典籍、钥匙（权力之 symbol）、石拱建筑
-**剥离**：三重冠（papal tiara）、两个跪拜弟子、三叉权杖、过度彩色 stained glass
+**v2.3 update (2026-04-19)**：移除 "elder figure"、"his role as keeper"、"authority implicit" 等人物细节和政治/宗教词。
+
+**保留**：升起石座、钥匙、典籍、拱门剪影
+**剥离**：面部细节、宗教领袖词、elder 等年龄描述
 
 ```
-A quiet illustration for a tarot card: an elder figure in long
-ceremonial robes seated on a raised stone seat between two shorter
-stone columns — he is elevated above the viewer's eye line, authority
-implicit. His face is partly hidden in shadow, only the chin and
-hands visible. In one hand he holds a large iron key hanging from a
-simple chain; the other hand rests on an open leather-bound tome on a
-carved wooden lectern beside him. The lectern and key together signal
-his role as keeper of sacred knowledge. A single amber candle burns
-on the lectern, casting warm light onto the open page — the only warm
-accent. Background: faint ink-wash stone archway behind him, fading
-to cream paper. Composition centered, symmetrical; figure occupies
-upper-middle 60% of the frame, seat anchors bottom.
+A symbolic allegorical book-plate illustration for a tarot card, not
+a portrait — a stylized archetypal figure rendered in the manner of a
+19th-century book engraving. A robed figure is seated on a raised
+stone seat between two shorter stone columns — elevated above the
+viewer's eye line. The figure's face is completely hidden in deep
+shadow beneath a soft hood, only the chin and hands faintly visible.
+One hand holds a large iron key hanging from a simple chain; the
+other hand rests on an open leather-bound tome on a carved wooden
+lectern beside the seat. The key and tome together suggest the
+keeper of old knowledge. A single amber candle burns on the lectern,
+casting warm light onto the open page — the only warm accent.
+Background: faint ink-wash stone archway behind, fading to cream
+paper. Composition centered, symmetrical; figure occupies upper-
+middle 60% of the frame, seat anchors bottom.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -301,13 +315,14 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, papal tiara, triple crown, papal
-crown, acolytes, two kneeling figures, ornate gold scepter, stained
-glass colors, teacher, schoolmaster, classroom, deckle edge, torn
-paper border, rough paper edges, vintage paper frame, aged paper
-border, irregular frame, uneven edges
+galaxy, starry sky, lens flare, papal tiara, triple crown, acolytes,
+two kneeling figures, ornate gold scepter, stained glass, classroom,
+realistic portrait, portrait of a person, specific facial features,
+historical figure, religious leader, famous person, deckle edge,
+torn paper border, rough paper edges, vintage paper frame, aged
+paper border, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
 
 ---
@@ -316,22 +331,27 @@ border, irregular frame, uneven edges
 
 **原型**：神圣联盟 / 重大选择——被更高的存在见证的"是或不是"。
 
-**保留**：两个对立人物、中央的抉择象征、一棵树（知识树的回响）、一个暗示的更高见证
-**剥离**：亚当夏娃裸体、长翅膀的天使、蛇与苹果
+**v2.3 update (2026-04-19)**：v2 "one slightly taller, one slightly shorter" 模糊了性别，MJ 生成两个男人。塔罗 Lovers 核心是男女（亚当夏娃原型），**必须明写**。v2.3 显式指定 `one man on the left ... one woman on the right`，用服饰（tunic / dress）区分视觉。
+
+**保留**：明确的**男女二元**、中央抉择象征、树、上方见证
+**剥离**：亚当夏娃裸体、天使、苹果、蛇、罗曼气
 
 ```
-A quiet illustration for a tarot card: two standing figures facing
-each other in classical robes — one slightly taller, one slightly
-shorter — their hands meeting at chest level. Between their palms, a
-single amber point of light glows softly, as if held between them —
-the sacred exchange. Behind them, a simple bare tree with two
-branches — one branch bare of leaves, the other with a single leaf
-or small fruit — representing the choice. Above, in the upper
-portion of the frame, a simple arc of faint ink-wash suggests a
-presence watching — no literal angel or wings, just a suggestion of
-something larger bearing witness. Background fades to cream paper.
-Composition: perfectly symmetrical left-right, the two figures
-equal in size and weight, the light between them dead center.
+A symbolic allegorical book-plate illustration for a tarot card, not
+a portrait — stylized archetypal figures rendered in the manner of a
+19th-century book engraving. Two archetypal figures facing each other
+across a small distance — one man on the left in a simple long
+tunic, one woman on the right in a flowing dress with classical
+drapery. Their hands meet at chest level between them. Between their
+palms, a single amber point of light glows softly — the sacred
+exchange. Both figures' faces are mostly hidden in soft veils and
+shadow — features only faintly suggested, never detailed. Behind
+them, a simple bare tree with two branches — one branch bare, the
+other with a single leaf or small fruit — representing the choice.
+Above, in the upper portion of the frame, a faint ink-wash arc
+suggests a witnessing presence. Background fades to cream paper.
+Composition perfectly symmetrical left-right, the two figures equal
+in size and visual weight, the light between them dead center.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -345,11 +365,13 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, angel, wings, apple, serpent, Adam
-and Eve, unclothed subjects, romance clichés, hearts, Eden, deckle edge,
-torn paper border, rough paper edges, vintage paper frame, aged paper
-border, irregular frame, uneven edges
+and Eve, unclothed subjects, romance clichés, hearts, Eden, two men,
+two women, identical figures, realistic portrait, portrait of a
+person, specific facial features, historical figure, famous couple,
+deckle edge, torn paper border, rough paper edges, vintage paper
+frame, aged paper border, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
 
 ---
@@ -489,21 +511,24 @@ frame, aged paper border, irregular frame, uneven edges
 
 **原型**：审判的权柄——以剑衡量、以秤权衡，裁决不是温柔。
 
-**保留**：**剑**（必须保留，是 Justice 的核心符号）、秤、升起的石座、正面姿态
-**剥离**：红披风、金冠、紫袍、背景柱间大帷幕
+**v2.3 update (2026-04-19)**：同 Empress / Emperor 家族——遮脸，去"office"/"判决"等政治权威词。剑保留（archetype 核心）。
+
+**保留**：**剑**、秤（两者必须都有）、升起石座、正面对称
+**剥离**：面部细节、office 政治词、courtroom 暗示
 
 ```
-A quiet illustration for a tarot card: a seated figure on a raised
-stone seat, facing the viewer directly. In one hand, held upright
-across the figure's shoulder or knee, a simple double-edged sword —
-the blade plain iron, no ornament. In the other hand, held out to
-the side, a pair of simple brass scales, suspended from a beam, the
-pans perfectly level. The figure's head is slightly tilted forward,
-face partly in shadow — neither fully hidden nor fully revealed. The
-figure's robes are plain but formal, suggesting office. A single
-amber glint catches the edge of the sword — the only warm accent.
-Background: faint stone wall or column in ink wash, fading to cream
-paper. Composition perfectly centered and vertically symmetric.
+A symbolic allegorical book-plate illustration for a tarot card, not
+a portrait — a stylized archetypal figure rendered in the manner of a
+19th-century book engraving. A robed figure sits on a raised stone
+seat, facing forward in composed symmetry. One hand holds a plain
+iron double-edged sword upright across the figure's shoulder; the
+other hand extends to the side holding the central beam of a pair
+of simple brass scales, the pans perfectly level. The figure's face
+is partly hidden in shadow beneath a soft hood — neither fully
+revealed nor theatrical. The robe has plain formal folds. A single
+amber glint catches the sword edge — the only warm accent.
+Background: faint ink-wash stone column or wall behind, fading to
+cream paper. Composition perfectly centered and vertically symmetric.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -517,11 +542,12 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, red cape, purple robe, golden crown,
-ornate throne, courtroom decoration, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, aged paper border, irregular
-frame, uneven edges
+ornate throne, courtroom, realistic portrait, portrait of a person,
+specific facial features, historical figure, famous judge, deckle
+edge, torn paper border, rough paper edges, vintage paper frame,
+aged paper border, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
 
 ---
