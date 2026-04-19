@@ -183,27 +183,29 @@ irregular frame, uneven edges
 
 **原型**：大地母神 / 丰饶之源。
 
-**v2.7 update (2026-04-19)**：v2.6 Demeter 框架仍触发 moderation。新假设（v2.5 封号 + v2.6 封号都命中同一个 pattern）：MJ 把"**坐 + 露脸 + 古典场景**"识别为"历史王者肖像"模式。v2.7 换成**站立 + 弯腰触麦**（动态姿态破坐像模式），positive prompt 里**完全不出现 "portrait" 词**。
+**v2.8 update (2026-04-19)**：v2.7 站立版 Emperor 过审但 Empress 仍触发。确认 MJ moderation 对**女性 + 可见脸 + 古典设置**组合比男性严得多（trained on deepfake abuse data，女性 bias 重）。v2.8 换框架：**Empress 是一尊古典石雕**（Demeter/Ceres 风格雕像），不是活人，moderation 不触发，但原型意义不变——Demeter 雕像本来就是 Empress 在 19 世纪 engraving 里的传统表现。
 
-**保留**：露脸、classical robe、丰饶花园、头上花+麦穗、amber fruit
-**剥离**：坐姿、"portrait"词、所有 royal 框架
+**保留**：Demeter/Ceres 雕像形态、弯腰触麦、头上花+麦穗、古典袍、丰饶花园、amber 果
+**剥离**：活人 feminine figure、真人 face、flesh tone
 
 ```
 A symbolic allegorical book-plate illustration for a tarot card,
 rendered in the stylized manner of a 19th-century book engraving.
-An allegorical feminine figure — a symbolic representation of
-abundance and nature, not depicting any specific person — stands
-in a lush flowering garden. She bends gently to touch a tall
-stalk of wheat growing beside her. Small flowers and wheat stalks
-are woven softly into her long hair. She wears a flowing classical
-robe with sculptural folds. Her face, visible in three-quarter
-view, is calm and kind, drawn in the simplified stylized manner
-of an old printed engraving. The garden is lush and abundant:
+A classical stone statue of an allegorical feminine figure — a
+symbolic representation of abundance and nature, carved in the
+style of an antique Greek or Roman sculpture — stands at the
+center of a lush flowering garden. The statue depicts her bending
+gently to touch a tall stalk of wheat growing beside her pedestal.
+Small flowers and wheat stalks are carved into her flowing hair.
+She wears a flowing classical robe with sculptural folds, typical
+of Hellenistic sculpture. The statue's face is softly carved in
+the stylized manner of ancient sculpture — serene, calm, kind,
+clearly stone. The garden is lush and abundant around the statue:
 tall grasses, flowering vines, a few ripening fruits on low stems.
-A single ripe amber pomegranate-like fruit on a low stone catches
-warm light — the only warm accent. Background: soft ink-wash lush
-foliage fading to cream paper. Composition centered, figure
-standing gently at the heart of her garden.
+A single ripe amber pomegranate-like fruit on a low stone beside
+the statue's pedestal catches warm light — the only warm accent.
+Background: soft ink-wash lush foliage fading to cream paper.
+Composition centered, statue standing at the heart of the garden.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -216,12 +218,11 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, crown, elaborate throne, scepter,
-royal regalia, seated on throne, formal portrait, historical queen,
-named historical figure, public figure, realistic facial detail,
-peasant clothing, farm girl, deckle edge, torn paper border, rough
-paper edges, vintage paper frame, aged paper border, irregular frame,
-uneven edges
+galaxy, starry sky, lens flare, living woman, real woman, flesh tone,
+realistic skin, crown, elaborate throne, scepter, royal regalia,
+formal portrait, historical queen, named historical figure, public
+figure, deckle edge, torn paper border, rough paper edges, vintage
+paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
