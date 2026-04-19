@@ -232,37 +232,38 @@ paper frame, aged paper border, irregular frame, uneven edges
 
 **原型**：王者——沉稳的权威。
 
-**v2.8 update (2026-04-19)**：v2.7 过审了但出来像先知 / Moses。4 个根因：①大长胡子（prophet 视觉）②长 walking staff（朝圣视觉）③amber accent 被 MJ 画成头顶光环（radiant halo）④circlet 太低调 → 看不见头饰 → 没有 king 身份信号。v2.8 针对性修：**SHORT trimmed beard** + **prominent heavy iron crown 有明确 4 个尖** + **短 ceremonial scepter held across hip** + **amber 移到 crown 顶部**（物理上不会变成光环）+ 强负向 `prophet / sage / Moses / halo behind head / walking staff`。
+**v2.9 update (2026-04-19)**：v2.8 过审但出来是 Tolkien 矮人王。3 个根因：①"broad-shouldered and solidly built" → stocky / short → 矮人身材；②短胡子没压住 → MJ 给了大胡子；③rocky ground + mountain ridges + iron crown + beard = MJ 脑中 Thorin / 矮人王的完整视觉套装。v2.9 三管齐下：**TALL STATUESQUE 身材** + **clean-shaven 无胡子** + **去掉山脉 / 岩地背景**。amber accent 移到 chest medallion（物理低于下巴，不会变头顶光环）。
 
-**保留**：胡子、crown（具体化为 heavy iron with upright points）、mountain ridges、短权杖、广肩身材
-**剥离**：长胡子、长 walking staff、任何 prophet/sage/saint 暗示
+**保留**：铁冠、短权杖、mantle of state、站姿
+**剥离**：矮胖身材、大胡子、山脉背景、任何矮人 / 先知 / 战士 暗示
 
 ```
 A symbolic allegorical book-plate illustration for a tarot card,
 rendered in the stylized manner of a 19th-century book engraving.
-An allegorical bearded male figure — representing stable order and
-worldly authority, not depicting any specific person — stands
-firmly, feet planted wide apart on rocky ground. He is broad-
-shouldered and solidly built, clearly a ruler not a wandering
-sage. His beard is SHORT and neatly trimmed — not a long flowing
-prophet's beard. On his head sits a prominent heavy iron crown,
-a ring of dark metal with four simple upright points clearly
-visible on top. He wears a solid ceremonial tunic gathered at a
-wide leather belt; a short cloak falls from his shoulders. One
-hand grips the pommel of a short ceremonial scepter held across
-his hip at waist height; the other rests firmly at his belt. His
-face is visible in three-quarter view, composed and kingly, drawn
-in the simplified stylized manner of an old printed engraving.
-Behind him, faint ink-wash distant mountain ridges stretch along
-the horizon — his domain. A single amber gleam catches the crown's
-metal at the top — the only warm accent. Background fades to
-cream paper. Composition centered, figure upright and solid,
-silhouette unmistakably that of a ruler.
+An allegorical male figure — TALL and STATUESQUE, of noble
+classical proportions, lean and upright — stands erect, representing
+stable order and worldly authority, not depicting any specific
+person. His stature is tall and noble, NOT stocky, NOT short,
+NOT broad. He is clean-shaven, or has only very short stubble — NO
+long beard, NO thick beard. On his head sits a prominent simple
+iron crown, a thin circular band with four upright points clearly
+visible. He wears a long flowing ceremonial mantle that falls to
+his ankles, over a straight tunic — in the manner of ancient
+ceremonial robes of state, NOT medieval fantasy armor, NOT a
+dwarf-king's stout garb. One hand rests on the pommel of a short
+ceremonial scepter held across his hip at waist height; the other
+rests calmly at his side. His face is visible in three-quarter
+view, composed and kingly, drawn in the simplified stylized manner
+of an old printed engraving. Background: plain dark ink-wash empty
+space fading to cream paper at the edges — NO mountains, NO rocky
+terrain, NO outdoor scenery. A single amber gleam catches a small
+medallion hanging at his chest — the only warm accent. Composition
+centered, tall vertical figure, strong upright axis.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (for the crown's top
+Limited palette of deep ink black, warm amber (for the chest medallion
 only), faint warm brown, cream paper tone. No digital gloss, no
 gradient backgrounds, no particle effects. 19th-century book plate
 engraving feel. At least 40% negative space. NO text, NO borders.
@@ -271,13 +272,16 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, halo behind head,
 aura, light ring, radiant circle, occult symbols, runes, galaxy,
-starry sky, lens flare, long flowing beard, long grey prophet beard,
+starry sky, lens flare, long flowing beard, thick beard, full beard,
+dwarf, gnome, Tolkien dwarf, fantasy dwarf king, mountain dwarf,
+stocky figure, short figure, short stature, broad stocky build,
 prophet, sage, wandering hermit, biblical figure, Moses, monk, saint,
-ascetic, walking staff, tall pilgrim staff, elaborate jeweled crown,
-seated on throne, formal portrait, historical emperor, named
-historical figure, public figure, realistic facial detail, deckle
-edge, torn paper border, rough paper edges, vintage paper frame,
-aged paper border, irregular frame, uneven edges
+ascetic, walking staff, mountains in background, rocky terrain,
+elaborate jeweled crown, seated on throne, formal portrait,
+historical emperor, named historical figure, public figure,
+realistic facial detail, armor, breastplate, deckle edge, torn paper
+border, rough paper edges, vintage paper frame, aged paper border,
+irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
