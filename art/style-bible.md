@@ -90,6 +90,30 @@ Rider-Waite 塔罗（最流行的那一副）每张牌信息量极大——人�
 **自检**：如果一张牌去掉牌名（'III Empress'），观察者是否还能识别出这是皇后？如果看起来只是"一个在花园里的女人"，你剥过头了。  
 反过来：如果这张牌没有 12 颗星 + 金冠也还能看出是皇后（因为她有 queenly presence），那就对了。
 
+### 1.4.1 面部与身份饰物：按牌区分，不是家族统一
+
+**2026-04-19 update**：早先为了防 MJ moderation + 维持 Luna 家族统一性，曾尝试"所有人物都遮脸"，结果皇后、皇帝、教皇互相撞脸，塔罗辨识度崩了。**纠正**：
+
+**遮脸适用**（角色核心就是"隐藏 / 内省 / 无身份"）：
+- IX 隐者、0 愚者（已遮）
+- II 女祭司（遮一半，神秘是她的核心）
+- XII 倒吊人、XIII 死神、XV 恶魔（死亡 / 阴影原型）
+
+**露脸适用**（身份本身就是牌的意义）：
+- III 皇后、IV 皇帝、V 教皇、XI 正义（权威必须可见）
+- I 魔术师（已露脸）
+- VI 恋人（男女两个 face 是 archetype）
+- VII 战车、VIII 力量（战者 / 驯者都需要面向观者）
+- XIX 太阳（小孩子）、XX 审判、XXI 世界
+
+**身份头饰 per card**（权威类必须有一个，不能全部兜帽）：
+- 皇后：slim laurel crown of leaves
+- 皇帝：plain stone circlet 或 simple iron crown（不是金冠）
+- 教皇：tall plain ceremonial cap with gentle triangular peak（mitre 形状，但避开 mitre / papal 这些 moderation trigger 词）
+- 正义：thin plain iron circlet
+
+**塔罗辨识度 > 家族统一感。** 不能为了"每张都是 Luna 兜帽风"把每张都做成一样。
+
 ### 1.5 情感基调
 
 一句话概括：**Solitary. Nocturnal. Literary.**

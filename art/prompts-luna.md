@@ -183,27 +183,28 @@ irregular frame, uneven edges
 
 **原型**：王后——从容的权柄、女性的富饶、掌管自己的领地。
 
-**v2.3 update (2026-04-19)**：v2.2 仍然触发 moderation 封号。根因不是字词，是"画一个可识别的女性肖像 + 权力标记"这个组合模式——只要还在要求"画一张 queenly figure 的脸"，moderator 就识别成 realistic political portrait。v2.3 根本性换思路：**不画脸**，用 Hermit 家族一样的遮脸处理。原型靠**构图元素**（高石座 + 直立 + 持杖 + 花园 + 谷穗）浮出来，而不是靠"可识别的王后"。
+**v2.5 update (2026-04-19)**：v2.3 遮脸导致和 Emperor / HP 撞脸。v2.5 回到**露脸 + 身份头饰**——用"stylized not realistic"的框定防 moderation，用"slim laurel crown"做皇后的身份 marker。
 
-**保留**：高石座、staff、花园、谷穗、upright 姿态、遮脸（Luna 家族特征）
-**剥离**：queen / sovereign / royal / queenly / imperial / 所有权力词 + 所有人脸细节（dark hair / chin / facial features）
+**保留**：高石座、staff、花园、谷穗、upright、**露脸 + 头戴 laurel crown**
+**剥离**：所有权力词（queen / sovereign / imperial）+ 写实肖像感（specific hair color / facial features）
 
 ```
 A symbolic allegorical book-plate illustration for a tarot card, not
-a portrait — a stylized archetypal figure rendered in the manner of a
-19th-century book engraving. A figure in a long flowing robe with
-classical sculptural drapery sits upright on a high stone seat with a
-carved back, positioned at the center of a walled cultivated garden.
-The figure's face is mostly hidden beneath a soft veil and shadow —
-features only faintly suggested, never detailed. One hand rests
-composed on the carved stone arm of the seat; the other hand holds a
-slender wooden staff upright beside the seat. The stone seat is plain
-and weathered, carved from a single block. The garden: a few tall
-grasses, a single stalk of grain growing beside the seat, a handful
-of intentional plantings. A single amber fruit on a low stone catches
-warm light — the only warm accent. Background: soft ink-wash distant
-foliage fading to cream paper. Composition centered, seat anchors the
-lower half, figure upright.
+a portrait — a stylized archetypal figure rendered in the manner of
+a 19th-century book engraving. A woman sits upright on a carved
+stone seat at the center of a cultivated garden. Her face is
+visible — calm, composed, features stylized in the manner of an old
+engraving, never a realistic portrait. On her head, a slim laurel
+crown of leaves. She wears a flowing classical robe with sculptural
+drapery, gathered at the waist. Her right hand rests on a slim
+wooden staff held upright beside the seat. Her left hand rests
+composed on the carved stone armrest. The garden around her is
+cultivated and orderly: tall grasses, a single stalk of grain
+growing beside the seat, a few intentional plantings. A single
+amber fruit on a low stone catches warm light — the only warm
+accent. Background: soft ink-wash distant foliage fading to cream
+paper. Composition centered, seat anchors the lower half, figure
+upright and dignified.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -236,25 +237,27 @@ MJ 的 moderator 对"**女性 + 可辨认脸 + 权力意象**"组合特别敏感
 
 **原型**：王者——沉稳的权威、秩序的守护、领土的拥有者。
 
-**v2.3 update (2026-04-19)**：v2 "older man with a short grey beard" + "robes of office" + "held this seat for years" + "territory he governs" 触发了和 Empress 一样的 realistic-political-portrait moderation。v2.3 走同一条路：遮脸、去权力词、allegorical 框定。
+**v2.5 update (2026-04-19)**：v2.3 遮脸撞脸 Hierophant / Empress。v2.5 回到露脸 + 身份头饰（**plain stone circlet 或 simple iron crown**，不是金冠）+ 胡子，让皇帝视觉独立。
 
-**保留**：高石座、staff、ceremonial drapery、upright 姿态、遥远山脊
-**剥离**：男性脸部细节（grey beard / stern expression）、政治词（office / governs / held this seat）
+**保留**：高石座、staff、ceremonial drapery、upright、遥远山脊、**露脸 + 胡子 + 头戴 stone circlet**
+**剥离**：权力词（office / governs / reigned）+ 写实肖像描述
 
 ```
 A symbolic allegorical book-plate illustration for a tarot card, not
-a portrait — a stylized archetypal figure rendered in the manner of a
-19th-century book engraving. A tall robed figure sits upright on a
-high-backed stone seat carved from a single block of rough granite.
-The figure wears heavy ceremonial drapery over the shoulders and
-knees — formal but unadorned. The face is mostly hidden in deep
-shadow beneath a hood or deep-set brow — features only faintly
-suggested, never detailed. Both hands rest on a long wooden staff
-held vertical between the knees, the staff's iron cap catching a
-single amber gleam — the only warm accent. Behind and below the
-stone seat, faint ink-wash distant mountain ridges suggest a wide
-landscape. Background fades to cream paper. Composition centered,
-vertical symmetry, seat anchors the lower half, figure upright.
+a portrait — a stylized archetypal figure rendered in the manner of
+a 19th-century book engraving. A bearded man sits upright on a
+high-backed stone throne carved from a single block of rough
+granite. His face is visible — composed and serious, features
+stylized in the manner of an old engraving, never a realistic
+portrait. On his head, a plain stone circlet — simple, heavy,
+unadorned, serving as a clear marker of role (not a golden crown).
+He wears heavy ceremonial drapery over the shoulders and knees.
+Both hands rest on a long wooden staff held vertical between the
+knees, the staff's iron cap catching a single amber gleam — the
+only warm accent. Behind and below the throne, faint ink-wash
+distant mountain ridges. Background fades to cream paper.
+Composition centered, vertical symmetry, throne dominates the
+lower half, figure upright.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -515,24 +518,26 @@ frame, aged paper border, irregular frame, uneven edges
 
 **原型**：审判的权柄——以剑衡量、以秤权衡，裁决不是温柔。
 
-**v2.3 update (2026-04-19)**：同 Empress / Emperor 家族——遮脸，去"office"/"判决"等政治权威词。剑保留（archetype 核心）。
+**v2.5 update (2026-04-19)**：v2.3 遮脸撞脸家族。v2.5 露脸 + 头戴 thin iron circlet 做身份 marker。剑 + 秤双元素保留。
 
-**保留**：**剑**、秤（两者必须都有）、升起石座、正面对称
-**剥离**：面部细节、office 政治词、courtroom 暗示
+**保留**：**剑 + 秤**（双元素必不可少）、升起石座、正面对称、**露脸 + 头戴 iron circlet**
+**剥离**：写实肖像描述、courtroom 暗示
 
 ```
 A symbolic allegorical book-plate illustration for a tarot card, not
-a portrait — a stylized archetypal figure rendered in the manner of a
-19th-century book engraving. A robed figure sits on a raised stone
-seat, facing forward in composed symmetry. One hand holds a plain
-iron double-edged sword upright across the figure's shoulder; the
-other hand extends to the side holding the central beam of a pair
-of simple brass scales, the pans perfectly level. The figure's face
-is partly hidden in shadow beneath a soft hood — neither fully
-revealed nor theatrical. The robe has plain formal folds. A single
-amber glint catches the sword edge — the only warm accent.
-Background: faint ink-wash stone column or wall behind, fading to
-cream paper. Composition perfectly centered and vertically symmetric.
+a portrait — a stylized archetypal figure rendered in the manner of
+a 19th-century book engraving. A woman sits upright on a raised
+stone seat, facing the viewer directly. Her face is visible — calm
+and composed, features stylized in the manner of an old engraving,
+never a realistic portrait. On her head, a thin plain iron circlet
+— a clear marker of role. She wears formal robes with classical
+drapery. In her right hand, held upright across the shoulder, a
+plain double-edged iron sword. In her left hand, held out to the
+side, a pair of simple brass scales suspended from a single beam,
+pans perfectly level. A single amber glint catches the sword edge
+— the only warm accent. Background: faint ink-wash stone column or
+wall behind, fading to cream paper. Composition perfectly centered
+and vertically symmetric.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
