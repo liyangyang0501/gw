@@ -13,11 +13,13 @@
 
 ### 1. 第一步：上传 anchor 到 MJ
 
-IX 隐者已经是你的 anchor。在 Discord 里新开一次 `/imagine`，把 `public/cards/luna/hermit.png` 拖进输入框（或者直接拖到 Discord 聊天框发送），MJ 会给你一个 URL。
+IX 隐者已经是你的 anchor。两种做法任选一种：
 
-**把那个 URL 复制下来**——下面每张牌的 prompt 里都会用它作为 `--sref`（style reference）。
+**网页版（midjourney.com）**：  
+在 Create 页面找到 **Style References 槽**，把 `public/cards/luna/hermit.png` 拖进去。之后你写的每个 prompt 都会自动把这张作为 style reference —— **你可以把 prompt 里的 `--sref <HERMIT_URL>` 整段删掉**，只保留 `--sw 500`（权重）。UI 帮你管 URL。
 
-下面把它叫做 `<HERMIT_URL>`，你用的时候替换成真实 URL。例如：
+**Discord 版**：  
+新开一次 `/imagine`，把 hermit.png 拖进输入框发送，MJ 会给你一个 URL。**把那个 URL 复制下来**，然后下面每张 prompt 里把 `<HERMIT_URL>` 替换成它。例如：
 ```
 https://cdn.midjourney.com/....../hermit.png
 ```
@@ -35,7 +37,7 @@ https://cdn.midjourney.com/....../hermit.png
 如果某张牌怎么跑都不对：
 - 先看 `art/style-bible.md` §5 黑名单——是不是出了禁止元素？
 - 再看 §6.4 的 10 条 checklist——哪一条没过？
-- 把 `--sref` 权重从 500 调到 700（更像 anchor），或 300（允许更大自由度）
+- 把 `--sw`（sref 权重）从 500 调到 700 / 800 / 1000（更像 anchor），或 300（允许更大自由度）
 - 把 `--chaos` 从 5 调到 15（更多变体）
 - 主 prompt 砍 20% 的字（模型常被长 prompt 搞晕）
 
@@ -74,10 +76,12 @@ multiple focal points, color saturation
 ## MJ 参数（不要改）
 
 ```
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
-`--sref 500` 是中高权重——保证 22 张一致，又允许每张的主角不同。
+`--sw 500` 是 style reference 权重（0-1000 可调）。500 是中高权重——保证 22 张一致，又允许每张的主角不同。漂了就调到 800 / 1000；太死板了就调低到 300。
+
+**如果用 MJ 网页版**：把 hermit.png 拖进 **Style References 槽**后，UI 已经帮你放好了 `--sref`，你只需要在 prompt 末尾保留 `--sw 500`（或删掉整串 `--sref <HERMIT_URL>` 让 UI 管）。
 
 ---
 
@@ -112,7 +116,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, Instagram aesthetic, busy backgrounds,
 multiple focal points, color saturation
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -145,7 +149,7 @@ plate engraving feel. At least 40% negative space. NO text, NO borders.
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, infinity symbol, Instagram aesthetic
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -178,7 +182,7 @@ plate engraving feel. At least 40% negative space. NO text, NO borders.
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, Instagram aesthetic, elaborate robes
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -211,7 +215,7 @@ feel. At least 40% negative space. NO text, NO borders.
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, crown of stars, elaborate robes
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -243,7 +247,7 @@ feel. At least 40% negative space. NO text, NO borders.
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, crown, elaborate throne, armor
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -277,7 +281,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, papal crown, papal tiara, religious
 iconography, stained glass, gothic architecture
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -311,7 +315,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, angel, wings, apple, serpent, Adam and
 Eve, romance clichés, hearts
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -343,7 +347,7 @@ feel. At least 40% negative space. NO text, NO borders.
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, armor, military, sphinxes, crown of stars
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -376,7 +380,7 @@ feel. At least 40% negative space. NO text, NO borders.
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, infinity symbol, flower wreath, crown
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -418,7 +422,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, sphinx, serpent, winged creatures,
 zodiac signs
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -451,7 +455,7 @@ feel. At least 40% negative space. NO text, NO borders.
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, sword, crown, throne, courtroom
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -483,7 +487,7 @@ engraving feel. At least 40% negative space. NO text, NO borders.
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, halo around head
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -516,7 +520,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, skeleton, skull, scythe, horse, blood,
 gothic horror, black flag
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -549,7 +553,7 @@ engraving feel. At least 40% negative space. NO text, NO borders.
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, angel, wings, crown
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -584,7 +588,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, pentagram, nude figures, gothic horror,
 fire, flames, red eyes
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -618,7 +622,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, lightning bolt, falling figures,
 storm clouds, crown
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -651,7 +655,7 @@ engraving feel. At least 40% negative space. NO text, NO borders.
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky of many stars, lens flare, nude figure, bird on tree
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -687,7 +691,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, crayfish, lobster, towers, howling dog,
 multiple animals
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -722,7 +726,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, sun with face, anthropomorphic sun,
 sunflowers, horse, nude figures, red flag
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -756,7 +760,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, angel, trumpet, coffins, crosses,
 religious iconography
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
@@ -789,7 +793,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, dancer, nude figure, lion, bull, eagle,
 winged beings, elaborate wreath with flowers
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sref 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
 
 ---
