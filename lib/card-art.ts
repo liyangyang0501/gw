@@ -11,7 +11,15 @@ type CharacterId = "luna" | "kai";
 
 const LUNA_ART: ReadonlySet<string> = new Set([
   "hermit", // IX — anchor card, 2026-04-19
+  "fool",   // 0 — 2026-04-19
+  "moon",   // XVIII — 2026-04-19
 ]);
+
+/** Readonly view for /art-preview to iterate over. */
+export function getPaintedCards(characterId: string): string[] {
+  const pack = PACKS[characterId as CharacterId];
+  return pack ? Array.from(pack) : [];
+}
 
 const KAI_ART: ReadonlySet<string> = new Set([
   // empty until Kai rollout
