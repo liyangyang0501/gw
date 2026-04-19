@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import type { DrawnCard } from "@/lib/tarot";
 import { cardName } from "@/lib/tarot";
+import { hasCardArt, cardArtUrl } from "@/lib/card-art";
 import { useLocale } from "./LocaleProvider";
 
 type Size = "sm" | "md" | "lg";
@@ -19,6 +20,16 @@ type Props = {
   size?: Size;
   delay?: number;
   showPositionLabel?: boolean;
+  /** Which character's art pack to check for painted faces. Defaults to
+   *  "luna" since that's the only active reader today. Pass "kai" when
+   *  Kai ships. If no painted art exists for this card under the pack,
+   *  falls back to the code-drawn CardFace automatically. */
+  artPack?: string;
+  /** Override the static LUNA_ART registry lookup. Only set from pages
+   *  that have verified the PNG exists themselves (e.g. /art-preview
+   *  which scans the filesystem at request time). Production surfaces
+   *  leave this undefined and rely on hasCardArt(). */
+  forceArt?: boolean;
 };
 
 export function TarotCard({
@@ -27,11 +38,19 @@ export function TarotCard({
   size = "md",
   delay = 0,
   showPositionLabel = false,
+  artPack = "luna",
+  forceArt,
 }: Props) {
   const { w, h, nameSize, numeralSize, glyphSize } = SIZES[size];
   const showFace = flipped && drawn;
   const reversed = drawn?.reversed ?? false;
   const { locale, t } = useLocale();
+  // Use painted art if available for this (pack, card). Otherwise fall
+  // back to the code-drawn face. Roman numeral + card name are always
+  // overlaid by code regardless — one painting serves both locales.
+  const hasArt = drawn
+    ? (forceArt ?? hasCardArt(artPack, drawn.card.id))
+    : false;
 
   return (
     <div className="flex flex-col items-center gap-3" style={{ perspective: 1200 }}>
@@ -81,7 +100,16 @@ export function TarotCard({
               "0 0 0 1px oklch(58% 0.12 55 / 0.3) inset, 0 18px 40px -18px oklch(0% 0 0 / 0.8)",
           }}
         >
-          {drawn && (
+          {drawn && hasArt && (
+            <PaintedFace
+              drawn={drawn}
+              artPack={artPack}
+              nameSize={nameSize}
+              numeralSize={numeralSize}
+              displayName={cardName(drawn.card, locale)}
+            />
+          )}
+          {drawn && !hasArt && (
             <CardFace
               drawn={drawn}
               nameSize={nameSize}
@@ -244,6 +272,68 @@ function CardFace({
       {/* Bottom: card name */}
       <div
         className={`font-display ${nameSize} text-center leading-tight px-1`}
+        style={{ color: "oklch(22% 0.04 35)" }}
+      >
+        {displayName || card.name}
+      </div>
+    </div>
+  );
+}
+
+// Painted face — when a hand-illustrated PNG exists for this card in
+// the given art pack, render it full-bleed and overlay the Roman numeral
+// (top) + card name (bottom). One illustration serves both en + zh by
+// keeping the text in code. The double-border is kept for visual
+// consistency with the code-drawn CardFace.
+function PaintedFace({
+  drawn,
+  artPack,
+  nameSize,
+  numeralSize,
+  displayName,
+}: {
+  drawn: DrawnCard;
+  artPack: string;
+  nameSize: string;
+  numeralSize: string;
+  displayName: string;
+}) {
+  const { card } = drawn;
+  return (
+    <div className="absolute inset-0">
+      {/* Full-bleed painting — composition extends edge to edge. */}
+      <img
+        src={cardArtUrl(artPack, card.id)}
+        alt=""
+        aria-hidden
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        draggable={false}
+      />
+
+      {/* Decorative double border, drawn on top of the painting. */}
+      <div
+        className="absolute inset-[5px] pointer-events-none"
+        style={{ border: "0.5px solid oklch(42% 0.08 55 / 0.5)" }}
+      />
+      <div
+        className="absolute inset-[9px] pointer-events-none"
+        style={{ border: "0.5px solid oklch(42% 0.08 55 / 0.3)" }}
+      />
+
+      {/* Numeral — pinned just inside the inner border at the very top,
+          centered. Sits on the painting's "sky" area which is usually
+          the clearest part by composition design (§1.2: focal content
+          lives in the middle, not at edges). */}
+      <div
+        className={`absolute top-[12px] left-0 right-0 text-center font-label ${numeralSize} pointer-events-none`}
+        style={{ color: "oklch(38% 0.09 55)" }}
+      >
+        {card.numeral}
+      </div>
+
+      {/* Card name — symmetrically pinned near the bottom edge. */}
+      <div
+        className={`absolute bottom-[12px] left-0 right-0 text-center font-display ${nameSize} leading-tight px-1 pointer-events-none`}
         style={{ color: "oklch(22% 0.04 35)" }}
       >
         {displayName || card.name}
