@@ -68,8 +68,14 @@ NO borders — the card frame is added separately in code.
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, Instagram aesthetic, busy backgrounds,
-multiple focal points, color saturation
+multiple focal points, color saturation, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, aged paper border, irregular
+frame, uneven edges
 ```
+
+**再在主 prompt 结尾加一句正向引导**：`Clean rectangular bleed to edge, no decorative border or torn paper frame.`
+
+（边框由代码侧画双线，painting 本体必须铺满到矩形边，不能有毛边/做旧包边）
 
 ---
 
@@ -110,11 +116,12 @@ Limited palette of deep ink black, warm amber (for the single focal
 light source only), faint warm brown, cream paper tone. No digital
 gloss, no gradient backgrounds, no particle effects. 19th-century book
 plate engraving feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, Instagram aesthetic, busy backgrounds,
-multiple focal points, color saturation
+multiple focal points, color saturation, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -144,10 +151,11 @@ Limited palette of deep ink black, warm amber (for the single focal
 light source only), faint warm brown, cream paper tone. No digital
 gloss, no gradient backgrounds, no particle effects. 19th-century book
 plate engraving feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, infinity symbol, Instagram aesthetic
+galaxy, starry sky, lens flare, infinity symbol, Instagram aesthetic, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -177,10 +185,11 @@ Limited palette of deep ink black, warm amber (for the single focal
 light source only), faint warm brown, cream paper tone. No digital
 gloss, no gradient backgrounds, no particle effects. 19th-century book
 plate engraving feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, Instagram aesthetic, elaborate robes
+galaxy, starry sky, lens flare, Instagram aesthetic, elaborate robes, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -210,10 +219,11 @@ Limited palette of deep ink black, warm amber (for the fruit only),
 faint warm brown, cream paper tone. No digital gloss, no gradient
 backgrounds, no particle effects. 19th-century book plate engraving
 feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, crown of stars, elaborate robes
+galaxy, starry sky, lens flare, crown of stars, elaborate robes, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -242,10 +252,11 @@ Limited palette of deep ink black, warm amber (for the ring only),
 faint warm brown, cream paper tone. No digital gloss, no gradient
 backgrounds, no particle effects. 19th-century book plate engraving
 feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, crown, elaborate throne, armor
+galaxy, starry sky, lens flare, crown, elaborate throne, armor, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -275,11 +286,12 @@ Limited palette of deep ink black, warm amber (for the lamp only),
 faint warm brown, cream paper tone. No digital gloss, no gradient
 backgrounds, no particle effects. 19th-century book plate engraving
 feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, papal crown, papal tiara, religious
-iconography, stained glass, gothic architecture
+iconography, stained glass, gothic architecture, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -309,11 +321,12 @@ Limited palette of deep ink black, warm amber (for the lantern only),
 faint warm brown, cream paper tone. No digital gloss, no gradient
 backgrounds, no particle effects. 19th-century book plate engraving
 feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, angel, wings, apple, serpent, Adam and
-Eve, romance clichés, hearts
+Eve, romance clichés, hearts, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -342,10 +355,11 @@ Limited palette of deep ink black, warm amber (for the bell only),
 faint warm brown, cream paper tone. No digital gloss, no gradient
 backgrounds, no particle effects. 19th-century book plate engraving
 feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, armor, military, sphinxes, crown of stars
+galaxy, starry sky, lens flare, armor, military, sphinxes, crown of stars, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -375,10 +389,11 @@ Limited palette of deep ink black, warm amber (for the pendant only),
 faint warm brown, cream paper tone. No digital gloss, no gradient
 backgrounds, no particle effects. 19th-century book plate engraving
 feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, infinity symbol, flower wreath, crown
+galaxy, starry sky, lens flare, infinity symbol, flower wreath, crown, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -416,11 +431,12 @@ Limited palette of deep ink black, warm amber (for the back-light only),
 faint warm brown, cream paper tone. No digital gloss, no gradient
 backgrounds, no particle effects. 19th-century book plate engraving
 feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, sphinx, serpent, winged creatures,
-zodiac signs
+zodiac signs, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -450,10 +466,11 @@ Limited palette of deep ink black, warm amber (for one scale pan only),
 faint warm brown, cream paper tone. No digital gloss, no gradient
 backgrounds, no particle effects. 19th-century book plate engraving
 feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, sword, crown, throne, courtroom
+galaxy, starry sky, lens flare, sword, crown, throne, courtroom, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -482,10 +499,11 @@ Limited palette of deep ink black, warm amber (for the falling leaf
 only), faint warm brown, cream paper tone. No digital gloss, no
 gradient backgrounds, no particle effects. 19th-century book plate
 engraving feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, halo around head
+galaxy, starry sky, lens flare, halo around head, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -514,11 +532,12 @@ Limited palette of deep ink black, warm amber (for the distant window
 only), faint warm brown, cream paper tone. No digital gloss, no
 gradient backgrounds, no particle effects. 19th-century book plate
 engraving feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, skeleton, skull, scythe, horse, blood,
-gothic horror, black flag
+gothic horror, black flag, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -548,10 +567,11 @@ Limited palette of deep ink black, warm amber (for the water
 reflection only), faint warm brown, cream paper tone. No digital gloss,
 no gradient backgrounds, no particle effects. 19th-century book plate
 engraving feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, angel, wings, crown
+galaxy, starry sky, lens flare, angel, wings, crown, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -582,11 +602,12 @@ Limited palette of deep ink black, warm amber (for the eye-glow only),
 faint warm brown, cream paper tone. No digital gloss, no gradient
 backgrounds, no particle effects. 19th-century book plate engraving
 feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, pentagram, nude figures, gothic horror,
-fire, flames, red eyes
+fire, flames, red eyes, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -616,11 +637,12 @@ Limited palette of deep ink black, warm amber (for the fire only),
 faint warm brown, cream paper tone. No digital gloss, no gradient
 backgrounds, no particle effects. 19th-century book plate engraving
 feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, lightning bolt, falling figures,
-storm clouds, crown
+storm clouds, crown, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -650,10 +672,11 @@ Limited palette of deep ink black, warm amber (for the single star
 only), faint warm brown, cream paper tone. No digital gloss, no
 gradient backgrounds, no particle effects. 19th-century book plate
 engraving feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky of many stars, lens flare, nude figure, bird on tree
+galaxy, starry sky of many stars, lens flare, nude figure, bird on tree, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -689,7 +712,7 @@ NO text, NO borders.
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, crayfish, lobster, towers, howling dog,
-multiple animals
+multiple animals, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -720,11 +743,12 @@ Limited palette of deep ink black, warm amber (for the sun disc only),
 faint warm brown, cream paper tone. No digital gloss, no gradient
 backgrounds, no particle effects. 19th-century book plate engraving
 feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, sun with face, anthropomorphic sun,
-sunflowers, horse, nude figures, red flag
+sunflowers, horse, nude figures, red flag, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -754,11 +778,12 @@ Limited palette of deep ink black, warm amber (for the dawn line only),
 faint warm brown, cream paper tone. No digital gloss, no gradient
 backgrounds, no particle effects. 19th-century book plate engraving
 feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, angel, trumpet, coffins, crosses,
-religious iconography
+religious iconography, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```
@@ -787,11 +812,12 @@ Limited palette of deep ink black, warm amber (for the key/stone only),
 faint warm brown, cream paper tone. No digital gloss, no gradient
 backgrounds, no particle effects. 19th-century book plate engraving
 feel. At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, dancer, nude figure, lion, bull, eagle,
-winged beings, elaborate wreath with flowers
+winged beings, elaborate wreath with flowers, deckle edge, torn paper border, rough paper edges, vintage paper frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
 ```

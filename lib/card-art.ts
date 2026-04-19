@@ -10,9 +10,11 @@
 type CharacterId = "luna" | "kai";
 
 const LUNA_ART: ReadonlySet<string> = new Set([
-  "hermit", // IX — anchor card, 2026-04-19
-  "fool",   // 0 — 2026-04-19
-  "moon",   // XVIII — 2026-04-19
+  "hermit",         // IX — anchor card, 2026-04-19
+  "fool",           // 0 — 2026-04-19
+  "moon",           // XVIII — 2026-04-19 (v2 with cream background)
+  "magician",       // I — 2026-04-19
+  "high_priestess", // II — 2026-04-19
 ]);
 
 /** Readonly view for /art-preview to iterate over. */
