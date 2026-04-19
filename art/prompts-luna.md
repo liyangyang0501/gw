@@ -283,26 +283,29 @@ irregular frame, uneven edges
 
 **原型**：神圣权威——传承、典籍、介于世俗与神圣之间的解释者。
 
-**v2.3 update (2026-04-19)**：移除 "elder figure"、"his role as keeper"、"authority implicit" 等人物细节和政治/宗教词。
+**v2.4 update (2026-04-19)**：v2.3 出来和女祭司撞脸——两张都是"兜帽 + 坐 + 书 + 石建筑"。v2.4 显式引入**视点差**（仰视 vs 平视）+ **姿势差**（teaching gesture + 钥匙外递 vs 静守）+ **建筑差**（台阶 + 拱顶亭 vs 两根独立立柱）。
 
-**保留**：升起石座、钥匙、典籍、拱门剪影
-**剥离**：面部细节、宗教领袖词、elder 等年龄描述
+**保留**：石阶 + 拱顶亭、讲台上的书、teaching gesture、钥匙外递、仰视视点
+**剥离**：与 HP 相同的书在膝上 + 平视姿态 + 两根独立立柱
 
 ```
 A symbolic allegorical book-plate illustration for a tarot card, not
-a portrait — a stylized archetypal figure rendered in the manner of a
-19th-century book engraving. A robed figure is seated on a raised
-stone seat between two shorter stone columns — elevated above the
-viewer's eye line. The figure's face is completely hidden in deep
-shadow beneath a soft hood, only the chin and hands faintly visible.
-One hand holds a large iron key hanging from a simple chain; the
-other hand rests on an open leather-bound tome on a carved wooden
-lectern beside the seat. The key and tome together suggest the
-keeper of old knowledge. A single amber candle burns on the lectern,
-casting warm light onto the open page — the only warm accent.
-Background: faint ink-wash stone archway behind, fading to cream
-paper. Composition centered, symmetrical; figure occupies upper-
-middle 60% of the frame, seat anchors bottom.
+a portrait — a stylized archetypal figure rendered in the manner of
+a 19th-century book engraving. A hooded robed figure is seated on a
+raised stone throne at the TOP of a wide stone staircase, viewed
+from BELOW — the viewer is looking UP at the figure. The figure
+sits beneath a stone arched canopy supported by two short columns.
+Beside the throne stands a tall carved wooden lectern at shoulder
+height, holding an open leather-bound tome. The figure's RIGHT hand
+is raised at chest height in a soft gesture of teaching — fingers
+slightly spread, palm open. The LEFT hand holds a large iron key by
+a simple chain, extended slightly forward as an offering to the
+viewer below. The figure's face is completely hidden in deep shadow
+beneath the hood. Two low stone steps lead up to the throne
+platform. A single amber candle burns atop the lectern, casting warm
+light onto the open page — the only warm accent. Background: faint
+ink-wash temple walls fading to cream paper. Composition centered,
+strong vertical axis, figure occupies upper two-thirds of frame.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -318,9 +321,10 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, papal tiara, triple crown, acolytes,
 two kneeling figures, ornate gold scepter, stained glass, classroom,
 realistic portrait, portrait of a person, specific facial features,
-historical figure, religious leader, famous person, deckle edge,
-torn paper border, rough paper edges, vintage paper frame, aged
-paper border, irregular frame, uneven edges
+historical figure, religious leader, famous person, book on lap,
+book on knees, identical to High Priestess, floor-level viewpoint,
+deckle edge, torn paper border, rough paper edges, vintage paper
+frame, aged paper border, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
