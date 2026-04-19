@@ -13,6 +13,7 @@ import {
   hasBudgetRemaining,
   recordUsage,
 } from "@/lib/db/usage";
+import { hasChatQuota } from "@/lib/db/quota";
 
 const MAX_USER_MESSAGE_CHARS = 2000;
 const CHAT_MAX_OUTPUT_TOKENS = 300;
@@ -80,11 +81,20 @@ export async function POST(req: Request) {
     return new Response("reading-required", { status: 403 });
   }
 
-  // Daily budget guard. If the user has already burned their token
-  // allowance today, reject before spending LLM cost on them. Global
-  // LiteLLM budget is the outer backstop.
+  // User-facing quota: 30 user turns per day per (user, character).
+  // The UI reads the same count to show "X/30 remaining"; hitting this
+  // wall pops the Pro-waitlist modal. Check before the token backstop
+  // so the user-legible error fires first on normal usage.
+  if (!(await hasChatQuota(supabase, user.id, characterId))) {
+    return new Response("quota-exceeded", { status: 429 });
+  }
+
+  // Token budget backstop. Normal users burn turns before tokens, so
+  // this only trips for abusive patterns (spamming long messages).
+  // Same 429 so the UI treats it identically — user just sees "used up
+  // for tonight".
   if (!(await hasBudgetRemaining(user.id))) {
-    return new Response("daily-budget-exceeded", { status: 429 });
+    return new Response("quota-exceeded", { status: 429 });
   }
 
   // Measure the gap since their last reading so the bridge message can

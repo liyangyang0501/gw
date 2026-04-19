@@ -20,6 +20,12 @@ import {
   finalizeReading,
   retellReading,
 } from "@/lib/db/readings";
+import {
+  READING_DAILY_LIMIT,
+  getTodayReadings,
+} from "@/lib/db/quota";
+import { DEFAULT_CHARACTER_ID } from "@/lib/characters";
+import { QuotaModal } from "@/components/QuotaModal";
 import { track, spreadProps } from "@/lib/analytics";
 
 type Phase = "compose" | "shuffling" | "revealing" | "reading";
@@ -47,6 +53,11 @@ export default function NewReading() {
   // InstallPrompt itself decides whether to render (eligibility, dismissal,
   // standalone detection).
   const [installPromptTriggered, setInstallPromptTriggered] = useState(false);
+  // Readings started today (counted server-side). UI uses this for the
+  // "tonight · X/3 left" counter; the server still enforces the cap
+  // authoritatively.
+  const [readingsUsed, setReadingsUsed] = useState<number | null>(null);
+  const [quotaModalOpen, setQuotaModalOpen] = useState(false);
   // Controls the share bottom sheet.
   const [shareOpen, setShareOpen] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -55,8 +66,33 @@ export default function NewReading() {
   // session is ready — the DB insert would fail RLS without a user_id.
   const canSubmit = question.trim().length > 5 && !!user && !authLoading;
 
+  // Load today's usage count once auth is ready so the compose UI can
+  // show "X/3 left". Only fires on the compose phase so we don't re-
+  // query during the reading flow.
+  useEffect(() => {
+    if (authLoading || !user || phase !== "compose") return;
+    let cancelled = false;
+    (async () => {
+      const used = await getTodayReadings(supabase, user.id, DEFAULT_CHARACTER_ID);
+      if (!cancelled) setReadingsUsed(used);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [authLoading, user, supabase, phase]);
+
   async function handleBegin() {
     if (!canSubmit || !user) return;
+
+    // Client-side quota gate. Server enforces authoritatively, but we
+    // block before the shuffling animation so the user isn't teased
+    // with a fake reading start that then 429s.
+    if (readingsUsed !== null && readingsUsed >= READING_DAILY_LIMIT) {
+      track("quota_reached", { surface: "reading" });
+      setQuotaModalOpen(true);
+      return;
+    }
+
     const drawn = drawThree();
     const q = question.trim();
 
@@ -70,6 +106,9 @@ export default function NewReading() {
     hasOpeningRef.current = false;
     setShareOpen(false);
     setPhase("shuffling");
+    // Optimistic increment — row insert below will succeed under normal
+    // conditions, and we want the counter to match reality immediately.
+    setReadingsUsed((n) => (n ?? 0) + 1);
 
     // Persist the pending reading row in the background. Don't block the
     // UI on this — if it fails, the reading still works; it just won't
@@ -153,6 +192,15 @@ export default function NewReading() {
           body: JSON.stringify({ question, spread, locale: readingLocale }),
           signal: ac.signal,
         });
+        if (res.status === 429) {
+          // Server-side quota wall — the client-side check must have
+          // been out of sync. Bounce the user back to compose and show
+          // the paywall modal.
+          track("quota_reached", { surface: "reading" });
+          setQuotaModalOpen(true);
+          setPhase("compose");
+          return;
+        }
         if (!res.ok || !res.body) {
           setInterpText(t("reading.error.network"));
           setTextComplete(true);
@@ -222,6 +270,7 @@ export default function NewReading() {
               canSubmit={canSubmit}
               onBegin={handleBegin}
               textareaRef={textareaRef}
+              readingsUsed={readingsUsed}
             />
           )}
 
@@ -255,6 +304,12 @@ export default function NewReading() {
           source="reading_flow"
         />
       )}
+
+      <QuotaModal
+        open={quotaModalOpen}
+        surface="reading"
+        onClose={() => setQuotaModalOpen(false)}
+      />
     </>
   );
 }
@@ -268,18 +323,30 @@ function ComposeView({
   canSubmit,
   onBegin,
   textareaRef,
+  readingsUsed,
 }: {
   question: string;
   setQuestion: (v: string) => void;
   canSubmit: boolean;
   onBegin: () => void;
   textareaRef: React.RefObject<HTMLTextAreaElement | null>;
+  readingsUsed: number | null;
 }) {
   const { t } = useLocale();
   const examples = useMemo(
     () => [t("compose.example.1"), t("compose.example.2"), t("compose.example.3")],
     [t],
   );
+  // Derive a friendly "X/3 left" string. On the last one (remaining=1) we
+  // swap in a heavier nudge — scarcity makes the single remaining draw
+  // feel like it's worth holding.
+  const remaining = readingsUsed === null ? null : Math.max(0, READING_DAILY_LIMIT - readingsUsed);
+  const counterText =
+    remaining === null
+      ? null
+      : remaining === 1
+        ? t("quota.reading.last")
+        : t("quota.reading.remaining").replace("{n}", String(remaining));
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
@@ -288,9 +355,24 @@ function ComposeView({
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className="pt-6 sm:pt-12"
     >
-      <p className="font-label text-[10px] text-[var(--color-paper-faint)] mb-5">
-        {t("compose.kicker")}
-      </p>
+      <div className="flex items-baseline justify-between gap-4 flex-wrap mb-5">
+        <p className="font-label text-[10px] text-[var(--color-paper-faint)]">
+          {t("compose.kicker")}
+        </p>
+        {counterText && (
+          <p
+            className="font-label text-[9px]"
+            style={{
+              color:
+                remaining === 1
+                  ? "var(--color-amber)"
+                  : "var(--color-paper-faint)",
+            }}
+          >
+            {counterText}
+          </p>
+        )}
+      </div>
       <h1
         className="font-display italic text-[var(--color-paper)] leading-[1.05] mb-4"
         style={{ fontSize: "clamp(2rem, 8vw, 3.4rem)" }}

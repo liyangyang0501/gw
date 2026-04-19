@@ -27,7 +27,9 @@ export async function listChatMessages(
     .eq("character_id", characterId)
     .order("created_at", { ascending: true });
   if (error) {
-    console.error("[db] listChatMessages failed:", error);
+    console.error(
+      `[db] listChatMessages failed: code=${error.code} message=${error.message} details=${error.details ?? ""} hint=${error.hint ?? ""}`,
+    );
     return [];
   }
   return (data ?? []) as ChatMessageRow[];
@@ -43,7 +45,11 @@ export async function insertChatMessage(
   },
 ): Promise<void> {
   const { error } = await supabase.from("chat_messages").insert(input);
-  if (error) console.error("[db] insertChatMessage failed:", error);
+  if (error) {
+    console.error(
+      `[db] insertChatMessage failed: code=${error.code} message=${error.message} details=${error.details ?? ""} hint=${error.hint ?? ""}`,
+    );
+  }
 }
 
 /** Gate check for /chat access: has the user completed at least one
@@ -54,17 +60,23 @@ export async function hasCompletedReading(
   userId: string,
   characterId: string,
 ): Promise<boolean> {
-  const { count, error } = await supabase
+  // Plain `select id limit 1` is friendlier under RLS than head+count —
+  // some PostgREST/policy combinations reject head-only counts while
+  // happily returning a row for the same filter.
+  const { data, error } = await supabase
     .from("readings")
-    .select("id", { count: "exact", head: true })
+    .select("id")
     .eq("user_id", userId)
     .eq("character_id", characterId)
-    .eq("status", "complete");
+    .eq("status", "complete")
+    .limit(1);
   if (error) {
-    console.error("[db] hasCompletedReading failed:", error);
+    console.error(
+      `[db] hasCompletedReading failed: code=${error.code} message=${error.message} details=${error.details ?? ""} hint=${error.hint ?? ""}`,
+    );
     return false;
   }
-  return (count ?? 0) > 0;
+  return (data?.length ?? 0) > 0;
 }
 
 export async function clearChatHistory(
@@ -77,5 +89,9 @@ export async function clearChatHistory(
     .delete()
     .eq("user_id", userId)
     .eq("character_id", characterId);
-  if (error) console.error("[db] clearChatHistory failed:", error);
+  if (error) {
+    console.error(
+      `[db] clearChatHistory failed: code=${error.code} message=${error.message} details=${error.details ?? ""} hint=${error.hint ?? ""}`,
+    );
+  }
 }

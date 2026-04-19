@@ -16,8 +16,13 @@ import {
   clearChatHistory,
   type ChatMessageRow,
 } from "@/lib/db/chat";
+import {
+  CHAT_DAILY_LIMIT,
+  getTodayChatUserTurns,
+} from "@/lib/db/quota";
 import { DEFAULT_CHARACTER_ID } from "@/lib/characters";
 import { track } from "@/lib/analytics";
+import { QuotaModal } from "@/components/QuotaModal";
 
 // Free-form chat with Luna. Gated: the user must have completed at least
 // one reading with the character first. Empty threads stay empty — Luna
@@ -42,6 +47,10 @@ export default function ChatPage() {
   const [streamingText, setStreamingText] = useState("");
   const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // User turns used today (counted from chat_messages). Kept in state so
+  // the "X/30" counter updates locally as the user sends.
+  const [turnsUsed, setTurnsUsed] = useState<number | null>(null);
+  const [quotaModalOpen, setQuotaModalOpen] = useState(false);
   const threadRef = useRef<HTMLDivElement>(null);
 
   // Initial load: gate check + history.
@@ -63,6 +72,9 @@ export default function ChatPage() {
       const rows = await listChatMessages(supabase, user.id, CHARACTER_ID);
       if (cancelled) return;
       setUi({ kind: "ready", history: rows });
+      const used = await getTodayChatUserTurns(supabase, user.id, CHARACTER_ID);
+      if (cancelled) return;
+      setTurnsUsed(used);
       track("chat_opened", { locale, had_history: rows.length > 0 });
     })();
     return () => {
@@ -111,6 +123,12 @@ export default function ChatPage() {
       return;
     }
 
+    if (response.status === 429) {
+      setStreaming(false);
+      track("quota_reached", { surface: "chat" });
+      setQuotaModalOpen(true);
+      return;
+    }
     if (!response.ok || !response.body) {
       setStreaming(false);
       setError(t("chat.error.generic"));
@@ -172,6 +190,14 @@ export default function ChatPage() {
     const content = input.trim();
     if (!content || streaming) return;
 
+    // Client-side quota gate. Server still enforces authoritatively,
+    // but blocking here avoids persisting a user turn we know will 429.
+    if (turnsUsed !== null && turnsUsed >= CHAT_DAILY_LIMIT) {
+      track("quota_reached", { surface: "chat" });
+      setQuotaModalOpen(true);
+      return;
+    }
+
     setInput("");
     // Optimistic: push the user turn and persist it.
     await insertChatMessage(supabase, {
@@ -182,6 +208,7 @@ export default function ChatPage() {
     });
     const rows = await listChatMessages(supabase, user.id, CHARACTER_ID);
     setUi({ kind: "ready", history: rows });
+    setTurnsUsed((n) => (n ?? 0) + 1);
 
     const userTurns = rows.filter((r) => r.role === "user").length;
     track("chat_message_sent", {
@@ -204,10 +231,18 @@ export default function ChatPage() {
       </header>
 
       <main className="flex-1 px-5 mx-auto w-full max-w-[720px] flex flex-col">
-        <div className="pt-4 pb-5">
+        <div className="pt-4 pb-5 flex items-baseline justify-between gap-4 flex-wrap">
           <p className="font-label text-[10px] text-[var(--color-paper-faint)] tracking-[0.15em] uppercase">
             {t("chat.title")}
           </p>
+          {ui.kind === "ready" && turnsUsed !== null && (
+            <p className="font-label text-[9px] text-[var(--color-paper-faint)]">
+              {t("quota.chat.remaining").replace(
+                "{n}",
+                String(Math.max(0, turnsUsed)),
+              )}
+            </p>
+          )}
         </div>
 
         {ui.kind === "loading" && <LoadingSkeleton />}
@@ -278,6 +313,12 @@ export default function ChatPage() {
           </>
         )}
       </main>
+
+      <QuotaModal
+        open={quotaModalOpen}
+        surface="chat"
+        onClose={() => setQuotaModalOpen(false)}
+      />
     </>
   );
 }
