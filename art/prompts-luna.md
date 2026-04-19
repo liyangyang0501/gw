@@ -429,21 +429,27 @@ frame, aged paper border, irregular frame, uneven edges
 
 **原型**：温柔之强——与野兽共处、以意志驯服而非以武力制服。
 
-**保留**：庞大的野兽（狮）、人物与兽近距离的亲密、沉着的手势、人在兽**上方或平视**（不下跪）、一种"力来自内里"的气场
-**剥离**：无限符号、纯白长裙少女、玫瑰花环、狮子咆哮张开血盆大口
+**v2.5 update (2026-04-19)**：v2 兜帽遮脸 + 下跪丢了"力量"气势。露脸 + 直立 + 与野兽近身接触才是这张牌的核心。
+
+**保留**：大型野兽（狮）+ 人物与兽的**近身接触**（手放在狮口或鬃毛上）+ 人物**站立或挺直姿态** + 露脸
+**剥离**：无限符号、花环、下跪姿态、兽咆哮张牙舞爪的戏剧感
 
 ```
-A quiet illustration for a tarot card: a robed figure standing or
-seated beside a large powerful lion, one hand resting gently but
-firmly on the lion's mane or on top of its head. The figure is at
-eye level with the lion or slightly above — this is composure, not
-supplication. The lion's mouth is closed, eyes half-lidded, accepting
-the contact; it is calm. The figure's face is mostly hidden by a
-light hood or shadow, only showing quiet focus. The figure's robe
-has classical drapery, slightly worn. A single amber pendant hangs
-at the figure's chest — the only warm accent. Background: faint
-ink-wash grasses, fading to cream paper. Composition centered,
-figure and lion forming a low strong horizontal mass.
+A symbolic allegorical book-plate illustration for a tarot card, not
+a portrait — a stylized archetypal figure rendered in the manner of
+a 19th-century book engraving. A woman stands upright beside a large
+powerful lion, her posture calm and composed. One of her hands rests
+firmly but gently on the lion's open jaw or mane — the signature
+gesture of this card, intimate close contact with the beast. Her
+face is visible — serene, features stylized in the manner of an old
+engraving, not a realistic portrait. She wears a simple classical
+robe with sculptural drapery. A slim laurel crown of leaves rests in
+her hair. The lion is large, its mouth slightly open in quiet
+panting, not roaring; eyes half-lidded, submitting to her hand. A
+single amber pendant at her chest catches warm light — the only
+warm accent. Background: faint ink-wash grasses fading to cream
+paper. Composition centered, woman upright on the central vertical
+axis, lion anchoring the lower half beside her.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -457,13 +463,14 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, infinity symbol, flower wreath,
-kneeling figure, pure white gown, roaring lion, fangs, aggression,
-deckle edge, torn paper border, rough paper edges, vintage paper
-frame, aged paper border, irregular frame, uneven edges
+kneeling figure, pure white gown, roaring lion, gore, realistic
+portrait, portrait of a person, specific facial features, historical
+figure, woman patting pet dog, farm scene, deckle edge, torn paper
+border, rough paper edges, vintage paper frame, aged paper border,
+irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
-
 ---
 
 ## IX · The Hermit 隐者 · ANCHOR ✅
@@ -645,22 +652,30 @@ frame, aged paper border, irregular frame, uneven edges
 
 ## XIV · Temperance 节制
 
-**原型**：调配、回流——两股力量的安静融合；一个半人半神的介于者。
+**原型**：调配、回流——两股力量的安静融合；**介于两界**的桥梁。
 
-**保留**：两只容器之间的水流（必留）、一脚在水一脚在地（介于两界）、仪典袍、远方通往的路
+**v2.5 update (2026-04-19)**：v2 漏了"一脚水中一脚岸上"这个 dual-realm bridge——这是 Temperance 的核心 insight（融合两界）。v2.5 加回来。
+
+**保留**：两个容器之间的水流（必留）+ **一脚在水、一脚在岸**（dual-realm bridge）+ 古典袍 + 露脸
 **剥离**：天使翅膀、额头金冠、背景太阳、马赛克花丛
 
 ```
-A quiet illustration for a tarot card: a robed figure standing upright
-beside a shallow still pond, one foot resting on a stone at the water's
-edge and one foot submerged in the water — bridging two elements. In
-each hand, a simple ceramic vessel; water flows in a thin steady
-stream from the raised vessel into the lower one. The stream catches a
-single amber glint as it falls — the only warm accent. The figure
-wears classical robes, face partly in shadow. Behind, a faint path
-leads away into soft ink-wash distance. Background: a few sparse reeds
-along the pond's edge, fading to cream paper. Composition centered,
-figure vertical, water stream anchors the middle.
+A symbolic allegorical book-plate illustration for a tarot card, not
+a portrait — a stylized archetypal figure rendered in the manner of
+a 19th-century book engraving. A robed figure stands upright beside
+the edge of a still shallow pond — one foot rests firmly on a stone
+at the water's edge, the other foot steps into the shallow water,
+submerged to the ankle. This dual-realm stance (one foot on land,
+one in water) is the key gesture of this card. In each hand, a
+simple ceramic vessel; water flows in a thin steady stream from the
+raised vessel into the lower one. The stream catches a single amber
+glint as it falls — the only warm accent. The figure's face is
+visible — calm and composed, features stylized in the manner of an
+old engraving, not a realistic portrait. The figure wears flowing
+classical robes. Behind, a faint path leads away into soft ink-wash
+distance. Background: a few sparse reeds along the pond's edge,
+fading to cream paper. Composition centered, figure vertical,
+water stream anchors the middle.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -674,78 +689,90 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, angel, wings, forehead crown,
-background sun, flower mosaics, deckle edge, torn paper border, rough
-paper edges, vintage paper frame, aged paper border, irregular frame,
-uneven edges
+background sun, flower mosaics, realistic portrait, portrait of a
+person, specific facial features, historical figure, deckle edge,
+torn paper border, rough paper edges, vintage paper frame, aged
+paper border, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
-
 ---
 
 ## XV · The Devil 恶魔
 
-**原型**：看不见的枷锁、诱惑的力量——**庞大威压**，但链条其实松的（你可以走）。
+**原型**：看不见的枷锁、诱惑的力量——**庞大的压迫感**，但链其实是松的（你可以走）。
 
-**保留**：庞大的头角剪影（压过画面）、两个较小人形在脚边、**松弛的**链条（这是核心 insight）、黑暗洞穴或石台
-**剥离**：倒五角星、裸体人物、地狱火焰、红眼
+**v2.5 update (2026-04-19)**：v2 还可以，但压迫感可以更强。强调尺寸对比（big 在上，small 在下）+ 明显的角 + 链条明显松弛。
+
+**保留**：**庞大的头角剪影**（压过画面）+ 两个小人物 + **明显松弛的**链条 + 黑暗洞穴 / 石台
+**剥离**：倒五角星、地狱火焰、红眼、gore
 
 ```
-A quiet illustration for a tarot card: a massive shadowy horned
-figure seated on a rough stone platform at the top of a dark cave
-— the figure dominates the upper two-thirds of the frame. Its body
-is a dense ink silhouette, two curved horns rising from its head.
-At the figure's feet, two much smaller human figures kneel on
-either side; loose iron chains run from each of their necks up toward
-the larger figure's hands, but the chains lie slack, clearly
-unattached at the top — they could walk away. The smaller figures
-are hooded, faces hidden. A single amber point of light glows from
-within the shadow where the big figure's eyes would be — the only
-warm accent, cold and unsettling. Background: rough cave walls in
-ink wash, fading to cream paper at the edges. Composition: big
-figure dominates upper two-thirds, smaller figures lower.
+A symbolic allegorical book-plate illustration for a tarot card, not
+a portrait — a stylized archetypal figure rendered in the manner of
+a 19th-century book engraving. A massive shadowy horned figure sits
+on a rough stone platform at the top of a dark cavern — the figure
+is towering, occupying the upper two-thirds of the frame, dominating
+the scene. Two curved horns rise from its head. Its body is a dense
+ink silhouette, menacing but stylized (not realistic / not gore).
+At the figure's feet, two much smaller human figures stand or sit,
+loose iron chains running from each of their necks upward; the
+chains lie visibly slack, sagging, clearly unattached at the top —
+the smaller figures could walk away if they chose. The smaller
+figures are hooded, faces hidden. A single amber point of light
+glows from within the shadow where the big figure's eyes would be
+— the only warm accent, cold and unsettling. Background: rough cave
+walls in ink wash fading to cream paper at edges. Composition:
+huge figure dominates upper two-thirds vertically, smaller figures
+tiny in lower third — strong scale contrast.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (for the eye-glow only),
-faint warm brown, cream paper tone. No digital gloss, no gradient
-backgrounds, no particle effects. 19th-century book plate engraving
-feel. At least 40% negative space. NO text, NO borders.
+Limited palette of deep ink black, warm amber (for the eye-glow
+only), faint warm brown, cream paper tone. No digital gloss, no
+gradient backgrounds, no particle effects. 19th-century book plate
+engraving feel. At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, pentagram, inverted star, nude
-figures, gothic horror, fire, flames, red eyes, deckle
-edge, torn paper border, rough paper edges, vintage paper frame,
-aged paper border, irregular frame, uneven edges
+galaxy, starry sky, lens flare, pentagram, inverted star, unclothed
+subjects, gothic horror, fire, flames, red eyes, gore, blood,
+realistic horror, satanic imagery, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, aged paper border, irregular
+frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
-
 ---
 
 ## XVI · The Tower 塔
 
-**原型**：突然的破坏——不可拒绝的解构，根基垮塌的一刻。
+**原型**：突然的破坏——不可拒绝的解构，根基垮塌的**正在发生**的一刻。
 
-**保留**：高塔、**明显的破坏正在发生**（裂、倾、冒烟或冒火）、下方见证的小人物（是 SUDDEN RUPTURE 不是 quiet decay）
-**剥离**：闪电、坠落的人、飞离的王冠、风暴云
+**v2.5 update (2026-04-19)**：v2 "裂 + 小火"太静态，读起来是"一座有裂缝的旧塔"。Tower 的核心是**ruputure-in-progress**——正在塌、正在碎。加强破坏的动感。
+
+**保留**：高塔 + **明显的破坏正在发生**（裂开 + 落石 + 烟 / 火）+ 下方小人物见证
+**剥离**：闪电、坠落的人、飞离王冠、风暴云
 
 ```
-A quiet illustration for a tarot card: a tall narrow stone tower
-standing alone on a dark hilltop, its upper portion clearly tilted
-and cracked — the top block has just shifted, a few stones visibly
-dislodged. A thin plume of ink-wash smoke rises from the crack. At
-the base of the tower, a small amber fire burns where the crack
-meets the ground — the only warm accent. Below, a very small hooded
-figure stands frozen on the path leading up to the tower, looking
-up at the destruction. The figure is tiny — the tower dominates. The
-sky above is dark ink wash, no stars, no lightning bolt, no storm
-clouds — just the quiet dark of a moment of rupture. Background
+A symbolic allegorical book-plate illustration for a tarot card, not
+a portrait — a stylized archetypal figure rendered in the manner of
+a 19th-century book engraving. A tall narrow stone tower on a dark
+hilltop caught in the moment of structural collapse. The upper
+section of the tower has just cracked open, top block visibly
+tilted and beginning to fall, a few stones breaking loose and
+mid-flight through the air. A thin plume of ink-wash smoke and dust
+curls upward from the fracture. At the base of the tower, where
+the crack meets the ground, a small amber fire burns — the only
+warm accent. On the small path below the hill, a tiny hooded figure
+stands frozen, looking up at the destruction — tiny against the
+falling tower. The sky above is dark ink wash, no stars, no
+literal lightning bolt, just the quiet dark of the moment. Background
 fades to cream paper at edges. Composition: tower center, strong
-vertical, figure small in lower third.
+vertical, dust/broken stones mid-air in upper third, figure small
+in lower third.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -759,13 +786,13 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, lightning bolt, falling human figures,
-storm clouds, crown flying, intact pristine tower, deckle edge, torn
-paper border, rough paper edges, vintage paper frame, aged paper
-border, irregular frame, uneven edges
+storm clouds, crown flying, intact pristine tower, modern demolition,
+explosion debris, realistic disaster scene, deckle edge, torn paper
+border, rough paper edges, vintage paper frame, aged paper border,
+irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
-
 ---
 
 ## XVII · The Star 星星
@@ -857,25 +884,32 @@ frame, aged paper border, irregular frame, uneven edges
 
 ## XX · Judgement 审判
 
-**原型**：召唤 / 清算——被更高的存在呼唤起立，承认自己已经成为的那个人。
+**原型**：召唤 / 清算——被更高的存在呼唤起立。**不是"一个人看远方"，是"被召唤到"**。
 
-**保留**：**召唤感**（不是"一个人在看远方"）——风吹起的衣襟、被光照的姿势、头抬起仰望、一个暗示的上方存在（鸟 / 号声的残响 / 光线束）
-**剥离**：天使吹号角、从棺材起立的人、十字架旗
+**v2.5 update (2026-04-19)**：v2 只有"站水中看远方"，完全没有召唤感。v2.5 加回关键的**被召唤姿态**——手臂张开承接、风吹拂衣襟、明确的远方光源、上方俯冲的鸟影（abstracted 号角声的承载）。
+
+**保留**：**召唤感**（手臂张开 + 风吹起袍角 + 远方 dawn）+ 上方见证（bird 代替 angel + trumpet）+ 水的 between-realm 感
+**剥离**：天使吹号角、棺材起立的人、十字架旗
 
 ```
-A quiet illustration for a tarot card: a single figure standing still
-in waist-deep calm water at dawn, body turned forward, face tilted up
-toward the sky, hands slightly raised palms-up in the posture of
-being called. A wind lifts the figure's cloak and hair backward —
-something is pulling upward. Far above, in the upper portion of the
-frame, a single dark bird (eagle or large crane) in silhouette
-soars downward toward the figure — the summoning presence, abstracted.
-On the far horizon, a single bright amber line of dawn breaks — the
-only warm color, and stronger than just ambient morning light. The
-water around the figure shows a subtle radial ripple as if the bird's
-passing has disturbed it. Background: soft ink-wash distant hills
-below the dawn line, fading to cream paper. Composition centered,
-figure in lower middle, bird upper center, dawn line horizon.
+A symbolic allegorical book-plate illustration for a tarot card, not
+a portrait — a stylized archetypal figure rendered in the manner of
+a 19th-century book engraving. A single figure stands in waist-deep
+calm water at dawn. The figure's arms are raised and open, palms up,
+in a posture of receiving a call from above. The wind is visibly
+lifting the figure's cloak and hair backward — something is pulling
+the figure upward. The figure's face is visible, tilted up toward
+the sky, expression awakened and grave. High above in the upper
+portion of the frame, a single dark bird (eagle or crane) in
+silhouette soars downward toward the figure — the summoning
+presence, abstracted from the traditional trumpeting angel. On the
+far horizon, a single bright amber line of dawn breaks strongly —
+the only warm color, reading as strong morning light, not just
+ambient glow. The water around the figure shows a radial ripple, as
+if the bird's passing has disturbed it. Background: soft ink-wash
+distant hills below the dawn line, fading to cream paper.
+Composition centered, figure in lower middle with arms open, bird
+upper center, dawn line at horizon.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -889,13 +923,13 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, angel, trumpet, coffins, crosses,
-cross-banner flag, religious iconography, deckle edge, torn paper
+cross-banner flag, religious iconography, realistic portrait,
+specific facial features, historical figure, deckle edge, torn paper
 border, rough paper edges, vintage paper frame, aged paper border,
 irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
-
 ---
 
 ## XXI · The World 世界
