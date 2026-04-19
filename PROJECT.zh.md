@@ -1,23 +1,34 @@
 # Noctua — 项目快照（中文版）
 
 > 接手项目就先读这份。
-> 最后更新：**2026-04-18**（MVP 上线冲刺收尾）
+> 最后更新：**2026-04-19**（companion-v1 上线 —— chat surface + 每日配额 + Pro 等候名单，美术方向定了）
 > 英文版在同目录 `PROJECT.md`。产品规划相关文档在 `/opc/`：`tarot-ai-prd.md`（产品愿景）、`noctua-dev-plan.md`（4 周开发计划 + 进度）、`.impeccable.md`（设计方向）、`FINAL-PRD.md` / `FINAL-TECH-DOC.md`（前期规划）。
 
 ---
 
 ## 1. Noctua 是什么（60 秒版）
 
-一个面向"深夜让你睡不着的问题"的 AI 塔罗师。移动优先的 PWA，不做原生 app。核心流程：
+**占卜 + 深夜陪伴** 的 AI 产品，对着"深夜里让你睡不着的问题"。移动优先的 PWA，native app 之后再做。两个互相承接的 surface：
 
+**占卜**（`/reading/new`）：
 1. 用户用自己的话写一个问题（没有模板）。
 2. 抽三张大阿卡纳（过去 / 当下 / 未来，30% 概率逆位）。
 3. **露娜 Luna** —— 塔罗师人设 —— 流式回复 180-260 字的信件式解读，最后一句以 "Tonight's nudge: [一个具体小行动]" 收尾。不预测未来，不神棍话术，读起来像"一个比你大五岁、见过一些事的朋友，不是心理医生，也不是神婆"。
-4. 用户可以继续追问，露娜保持同一种口吻。
+4. 占卜结束后底部有 "**和露娜继续聊 →**" CTA，丝滑接进 chat。
+
+**聊天**（`/chat`）：
+1. Gated：用户必须先和露娜完成过至少一次占卜。
+2. 空 thread 就是空的 —— 露娜等你先说话，没有 AI 开场白（试过两版，minimax 总是说"回来了"这种不合情境的重逢语气，干脆砍掉）。
+3. 用户每发一条消息，服务端会把最近一次已完成的占卜（问题 + 三张牌 + 解读全文）拼成 bridge system message 注入进去 —— 露娜自带上下文，不用客户端多做什么。bridge header 会根据距离读的时间远近自动换措辞（<10 分钟 = "刚刚一起做过"，否则 = "大概 X 前"）。
+4. `chat` 模式的 prompt 是独立的：iMessage 节奏的短回复（30-80 字为主），会读对方状态（长回短回、连续 3 条短回 → 退一步）。
 
 品牌方向 = "天黑以后 / 安静的书房"。深色墨水背景、琥珀色点缀、衬线编辑感字体（Redaction 做标题、Alegreya 做正文、LXGW WenKai 做中文手写）。整个体验像是某个傍晚有人在你门缝下塞了一张纸条，不是一个聊天机器人。
 
-主力市场：中英双语从第一天起。露娜有一套独立的中文 system prompt，她的中文不是翻译腔。
+主力市场：**出海**，中英双语从第一天起。露娜有一套独立的中文 system prompt，她的中文不是翻译腔。**中国大陆明确不做**（不做微信 OAuth、不做 ICP 备案、不做支付宝/微信支付）。
+
+**软付费（soft paywall，已上线）**：每个用户每天 3 次占卜 + 30 条 chat。任何一个墙撞到，弹窗收邮箱进 **Noctua Pro 等候名单** —— 真开付费那天的首批用户就来自这里。点"先解锁"按钮本身就是付费意愿 signal，PostHog 记着。
+
+**Character-as-skin（未来方向）**：目前只有露娜一个角色在线。第二个角色 **Kai**（22 岁犀利直男塔罗师）已经在 DB 里埋好了但标为 inactive。等 Kai 上线的时候，他有自己独立的牌面美术、页面配色、声音 prompt —— 像 LoL 换皮肤那样切换整个视觉世界，而不是换个名字在同一副壳上面重来。
 
 ---
 
@@ -58,12 +69,41 @@
 对标 `noctua-dev-plan.md`。下面全部都已经合并到 `main` 并在 mynoctua.com 线上跑。
 
 ### ✅ 核心占卜流程
-- **首页** `/`：悬浮卡片（idle float 动画）+ 露娜的一封信（drop cap 首字母下沉）+ 今夜的牌引流到 `/daily` + 最终 CTA。全部文案中英双语，中文是自然中文不是翻译腔。
-- **占卜输入** `/reading/new`：问题输入框 + 3 个示例 chip。3 阶段转场：shuffle（1.6s 洗牌动画）→ reveal（三张牌依次翻开约 3s）→ reading（流式写入）。
-- **露娜流式解读** `/api/reading`：匿名优先的 auth 授权、中英独立 system prompt。等待态：三个琥珀色呼吸点 + 类似炉石传说的循环 flavor 文案（每种语言 7 条）。
-- **追问聊天** `/api/chat`：露娜保持同一声音，不重复结尾的 "Tonight's nudge"。turn index 进埋点。
+- **首页** `/`：悬浮卡片（idle float 22px / 4.5s），slogan "三张牌。一个问题。就现在。"（早先的"天黑以后"读起来像机翻，最后一拍换成祈使语气"就现在"救回中文节奏），露娜第一人称写的那封信直接接在 slogan 下面（2026-04-19 文案重写时把下面独立的"露娜写的几句"section 砍了 —— 一个 Luna 口吻，只在一个地方出现），今夜的牌 teaser 引流到 `/daily`，最终 CTA "问问露娜" → `/chat`。全部文案中英双语，中文过了多轮迭代去掉翻译腔 + 反神棍说教。
+- **占卜输入** `/reading/new`：问题输入框 + 3 个示例 chip。3 阶段转场：shuffle（1.6s 洗牌动画）→ reveal（三张牌依次翻开约 3s）→ reading（流式写入）。输入框顶部有每日配额计数器（"今晚 · 剩 X/3"），X=1 时换成琥珀色"最后一次。认真想想你要问什么。"制造稀缺感。
+- **露娜流式解读** `/api/reading`：匿名优先的 auth 授权、中英独立 system prompt，`max_tokens: 800`。等待态：三个琥珀色呼吸点 + 类似炉石传说的循环 flavor 文案（每种语言 7 条）。解读结束后底部干净的 CTA 排：**和露娜继续聊**（→ `/chat`）+ share + 就到这儿。
 - **Retell 重讲**：用户读完后切语言，会出现"让露娜用 [新语言] 重讲一遍"按钮，**保留原三张牌**只换语言重生成解读。
 - **手写信风格**：中文正文用 LXGW WenKai，英文用 Alegreya italic。中文首字下沉用 Ma Shan Zheng，英文用 Redaction。
+
+### ✅ 自由聊天（`/chat`）—— companion-v1
+- **Gate**：用户必须和这个角色至少完成过一次占卜；否则展示 gate 屏 "Luna hasn't read for you yet" 引流去 `/reading/new`。
+- **没有开场白**：空 thread 就是空的。试过两版服务端生成开场（Path 1 "刚做完占卜" + Path 2 "隔了一段时间"），即使写了硬负向 prompt，minimax 还是会开口就是"回来了"这种重逢语气。砍掉反而更好。
+- **每条消息都带 bridge context**：`/api/chat/free` 拉最近一次 `status=complete` 的占卜（问题 + 三张牌完整 + 解读原文）拼成 system message 塞在角色 prompt 下面。Time-aware：< 10 分钟 = "刚刚一起做过"，否则 = "大概 X 前"。Bridge 里有一行硬警告 `**这次一共抽了 3 张牌（不是 2 张，不是 4 张）**`，因为 minimax 在原始措辞下会幻觉成"那两张牌"。
+- **持久化**：`chat_messages` 表（RLS own-rows）。打开页面时加载历史，每条用户/助手消息都持久化。发给 LLM 的 history 截最后 40 轮（DB 保留全部，但不把全部塞 LLM）。
+- **UI**：两侧都有气泡（用户侧琥珀，Luna 侧 paper 色 + line border），window 级滚动 + sticky 输入栏（内部 overflow 需要高度锁死的父级，当前 layout 没给），三个呼吸点加载动画（不循环 flavor 文字 —— 那是占卜页的专属），发送按钮旁边小小的"清空"link（只有有历史时显示，带 `window.confirm`）。
+
+### ✅ 角色注册表 Character registry
+- **Sprint 1（2026-04-18）模式替换**：把单人设的 `lib/luna-prompt.ts` + `lib/daily-prompt.ts` 换成 `lib/characters/` 下的 registry。每个角色有 `{ id, personaDoc, prompts: Record<PromptMode, Record<Locale, string>>, nameFor(locale) }`。`PromptMode` = `"reading" | "followup" | "chat" | "daily"`。`systemPromptFor(characterId, mode, locale)` 拿正确的那一格 prompt。
+- **DB**（migration 004）：`characters`（id、显示名、tagline、头像 URL、主题色、is_active、sort_order）+ `user_character_state`（每用户每角色的 flag + 计数器）。`readings.character_id` 加了列，默认 `'luna'`，历史数据 backfill 成 `'luna'`。
+- **露娜** 在线，中英四种模式的 prompt 都写好了。**Kai** 在 DB 里占位但 `is_active=false`，prompt 只有占位字符串 —— Sprint 3 再填。
+- **旧的 `/api/chat` 路由**（reading followup，和 `/api/chat/free` 不是一回事）在 2026-04-19 删了 —— Sprint 2 把占卜页的 in-page followup UI 砍了之后，这条路由就没人调了。
+
+### ✅ 每用户每日配额 + Pro 等候名单（软付费）
+- **两个用户可见的天花板**：3 次占卜/天、30 条 chat（用户消息数）/天，按 `(user, character, UTC 当天)` 算。常量在 `lib/db/quota.ts`。
+- **看不见的成本兜底**：`usage_daily` 表（migration 006）按用户按天记真实 LLM token 数。默认 30 000/天，用户永远看不到这个数字。正常用户先撞 turn/reading 墙；token 墙只对异常用户（刷 2000 字长消息的）触发。token 数从 LLM 的 `stream_options.include_usage` 拿；拿不到就按字符数 fallback。
+- **数据源是源表**（`readings`、`chat_messages`）—— 不另建 counter 表免得漂移。DB 出错时 fail-closed（算作已满）避免白白送免费机会。
+- **服务端强制**：`hasReadingQuota` / `hasChatQuota` 在 LLM 调用前判，所有 429 都返 `"quota-exceeded"` body 字符串，UI 不区分 turn 墙还是 token 墙。
+- **UI**：reading 和 chat 页的输入框上方显示 "今晚 · 剩 X/3" / "今晚 · X/30"。撞墙弹出 `<QuotaModal>` —— 三段式弹窗：
+  1. 墙提示：*"今晚的三次读完了。/ 今晚聊到这儿了。"* + 两个按钮：明天再来 / 先解锁 →
+  2. 等候名单邮箱捕获：*"Noctua Pro 快上线了。留个邮箱，上线通知你，第一个月 50% off。"*
+  3. 提交完成确认。
+- **邮箱进 `waitlist_pro`**（migration 007），带 `surface` 字段（`reading` / `chat`）知道是哪面墙导致的 signup。`lower(email)` 唯一索引；重复提交幂等。
+- **为什么是软付费不是真付费**：Stripe 集成还没做。付费基础设施 1-2 周工作量，在没有信号之前不值得前置投入。"先解锁"点击 + 邮箱提交是免费的付费意愿调研；真开 Pro 那天，这些用户就是首批付费种子。
+
+### ✅ Auth 兜底（2026-04-19）
+- **过期会话修复**：浏览器 tab 放着 1 小时+ 没动，Supabase 的 in-tab auto-refresh 计时器会错过，session 还在 cookie 里但每个 API 调用都 401。UI 不知道，静默降级：`/chat` 永远显示 gate 屏（即使用户有 readings），因为 `hasCompletedReading` 401 了 fall through 到 `return false`。
+- 修在 `AuthProvider.tsx` 的 `bootstrap()`：检查 `session.expires_at` 距离现在是不是还有 60 秒余量。不够就 `refreshSession()`；refresh 也挂了（refresh_token 死透）就 `signOut()` 掉落到匿名重签。用户任何一次打开页面都能自愈，不用自己清 cookie。
+- 顺手：`hasCompletedReading` 以前用 `select(count: "exact", head: true)` 在某些 RLS + 过期会话组合下会被 abort（ERR_ABORTED）。换成 `select("id").limit(1)` 存在性查询更稳。错误日志也统一成单行字符串（`code=X message=Y details=Z hint=W`），因为有些日志管道把对象 serialize 成 `"[object Object]"`。
 
 ### ✅ 持久化 + 历史
 - Supabase Postgres。默认匿名 session；邮件 magic link 升级后通过 `auth.updateUser({email})` 保留全部历史记录（不会丢）。
@@ -119,7 +159,7 @@
 ### ✅ 分析（PostHog）
 - `lib/analytics.ts` —— 类型化 `EventMap`。加新事件必须改这个文件，这样命名 review + 隐私 review 强制在一个地方发生。
 - **顶部硬性隐私规则**：永远不 track 问题文字、露娜回复、追问内容、解读文本。只发 metadata。
-- 事件列表：`landing_viewed`、`language_switched`、`reading_started/completed/failed`、`retell_used`、`followup_sent/completed`、`share_opened/downloaded/native/generate_failed`、`signin_started/sent/completed`、`install_prompt_shown/accepted/dismissed`、`push_*`。
+- 事件列表：`landing_viewed`、`language_switched`、`reading_started/completed/failed`、`retell_used`、`followup_sent/completed`、`share_opened/downloaded/native/generate_failed`、`signin_started/sent/completed`、`install_prompt_shown/accepted/dismissed`、`push_*`、`chat_opened/gated/message_sent/reply_completed`、`quota_reached`（surface: reading|chat）、`waitlist_pro_opened/submitted`。
 - `components/PostHogProvider.tsx` —— 纯副作用（return null），**作为兄弟节点挂到 app 树外**（不包 children），避免 `useSearchParams` 的 Suspense 触发 SSR hydration 错位。管 identify、anon → email 的 alias、App Router 路由切换的 `$pageview`。
 
 ---
@@ -130,94 +170,90 @@
 noctua/
 ├── app/
 │   ├── layout.tsx               # 根 layout。AuthProvider + LocaleProvider + PostHog + PWA init。
-│   │                            # metadata: title / OG / twitter / apple-web-app / manifest / robots。
-│   ├── page.tsx                 # 首页。Hero card + 露娜信件 + 今夜的牌入口 + 最终 CTA。
-│   ├── globals.css              # 全部自定义 CSS。Tailwind v4 @import + .letter-body /
-│   │                            # .legal-doc / .btn-ink 等 + body 的 safe-area-inset padding。
-│   ├── reading/new/page.tsx     # ~700 行。整套三阶段占卜流程。状态机：
-│   │                            # compose / shuffling / revealing / reading，露娜流式写入，
-│   │                            # 追问对话，retell 逻辑，埋点都在这里。
+│   ├── page.tsx                 # 首页。Hero card（card-float 动画 22px/4.5s）+ slogan +
+│   │                            # 露娜第一人称信 + 今夜的牌 + 最终 CTA。
+│   ├── globals.css              # Tailwind v4 @import + .letter-body / .legal-doc / .btn-ink /
+│   │                            # .journal-input + body 的 safe-area-inset padding。
+│   ├── reading/new/page.tsx     # 占卜流程。三阶段状态机（compose → shuffling → revealing →
+│   │                            # reading）。每日配额计数器 + QuotaModal 接入。完成后底部
+│   │                            # CTA 排：继续聊 → /chat + share + 就到这儿。
 │   ├── readings/page.tsx        # 历史列表（需登录）
 │   ├── readings/[id]/page.tsx   # 只读详情页
-│   ├── daily/page.tsx           # 公开的每日一牌页。daily_cards 表 public SELECT RLS。
+│   ├── chat/page.tsx            # /chat —— 自由聊天。gated on completed reading。空 thread
+│   │                            # 就是空的。气泡 UI、sticky composer、三点加载、清空按钮、
+│   │                            # 配额计数器、QuotaModal。
+│   ├── daily/page.tsx           # 公开的每日一牌页
 │   ├── offline/page.tsx         # SW 离线兜底
-│   ├── auth/signin/page.tsx     # 邮箱 magic link 表单
-│   ├── auth/callback/route.ts   # exchangeCodeForSession
-│   ├── privacy/page.tsx         # 法务 EN + ZH 行内
-│   ├── terms/page.tsx           # 法务 + 免责 EN + ZH 行内
-│   ├── not-found.tsx            # 自定义 404
-│   ├── error.tsx                # 自定义错误边界
-│   ├── manifest.ts              # PWA manifest
-│   ├── icon.tsx                 # 动态 PNG 图标
-│   ├── apple-icon.tsx           # 180×180 iOS 主屏图标
-│   ├── opengraph-image.tsx      # 1200×630 站点 OG 预览图
-│   ├── robots.ts                # /robots.txt
-│   ├── sitemap.ts               # /sitemap.xml
+│   ├── auth/signin/page.tsx / auth/callback/route.ts
+│   ├── privacy/page.tsx / terms/page.tsx
+│   ├── not-found.tsx / error.tsx
+│   ├── manifest.ts / icon.tsx / apple-icon.tsx / opengraph-image.tsx / robots.ts / sitemap.ts
 │   └── api/
-│       ├── reading/route.ts         # POST — 开场解读流式
-│       ├── chat/route.ts            # POST — 追问流式
-│       ├── share/[id]/og/route.tsx  # GET — 9:16 分享图
-│       ├── push/subscribe/route.ts  # POST — upsert 订阅
-│       ├── push/unsubscribe/route.ts
+│       ├── reading/route.ts         # POST — 开场解读流式。Quota + token-budget 双重 gated。
+│       │                            # max_tokens: 800, stream_options.include_usage。
+│       ├── chat/free/route.ts       # POST — 自由聊天流式。从最近一次占卜取 bridge context
+│       │                            # （time-aware）。max_tokens: 300。Quota + token-budget gated。
+│       ├── waitlist/pro/route.ts    # POST { email, surface } —— 插入 waitlist_pro。
+│       │                            # lower(email) 唯一索引，重复提交幂等。
+│       ├── share/[id]/og/route.tsx  # GET — 9:16 分享图（RLS owner-only）
+│       ├── push/subscribe/route.ts / push/unsubscribe/route.ts
 │       └── cron/
 │           ├── daily/route.ts        # GET — 生成今日卡（CRON_SECRET bearer）
 │           └── push-daily/route.ts   # GET — 群发今日卡
 │
 ├── components/
-│   ├── AuthProvider.tsx         # Supabase session + 匿名 bootstrap + signInWithEmail
-│   ├── LocaleProvider.tsx       # i18n context、localStorage、<html lang> 同步
-│   ├── LocaleSwitcher.tsx       # EN / 中 下拉
-│   ├── PostHogProvider.tsx      # 纯副作用（return null）。identify + $pageview。
-│   ├── PWAInit.tsx              # 生产注册 /sw.js（dev 加 ?enable-sw=1 也能注册）
-│   ├── InstallPrompt.tsx        # 底部弹出，iOS 步骤说明 / Android beforeinstallprompt
-│   ├── PushToggle.tsx           # 5 种渲染态；放在 /daily
-│   ├── ShareSheet.tsx           # preview + download + navigator.share
-│   ├── UserMenu.tsx             # header 头像 / 登录入口
-│   ├── Wordmark.tsx             # ✦ noctua
-│   └── TarotCard.tsx            # 3D 翻转卡片，带图案背面 + 正面。sm/md/lg 三档尺寸。
-│                                # 读 useLocale() 本地化牌名 + 位置标签。
+│   ├── AuthProvider.tsx         # Supabase session + 匿名 bootstrap + 过期会话自愈（refresh/re-anon）
+│   ├── LocaleProvider.tsx / LocaleSwitcher.tsx
+│   ├── PostHogProvider.tsx      # 纯副作用（return null）
+│   ├── PWAInit.tsx / InstallPrompt.tsx / PushToggle.tsx / ShareSheet.tsx
+│   ├── QuotaModal.tsx           # 三段式弹窗：wall → 邮箱收集 → 完成。reading + chat 共用。
+│   │                            # 接受 `surface: "reading" | "chat"` prop。
+│   ├── UserMenu.tsx / Wordmark.tsx
+│   └── TarotCard.tsx            # 3D 翻转卡片。sm/md/lg 三档尺寸。
 │
 ├── lib/
-│   ├── i18n.ts                  # 类型化字典（EN + ZH）+ WAITING_MESSAGES 数组
-│   ├── analytics.ts             # 类型化 EventMap + track() 工具。隐私规则顶部写明。
-│   ├── tarot.ts                 # 22 张大阿卡纳数据 + drawThree() + cardName()
-│   ├── luna-prompt.ts           # LUNA_SYSTEM_PROMPT_EN / _ZH，chat 模式补丁，
-│   │                            # buildReadingPrompt(question, spread, locale)
-│   ├── daily-prompt.ts          # DAILY_SYSTEM_PROMPT_EN / _ZH、buildDailyUserPrompt
-│   ├── llm.ts                   # getLLMClient() 懒加载 + LLM_MODEL
-│   ├── share.ts                 # extractShareQuote / fitQuoteForCard
-│   ├── share-fonts.ts           # loadShareFonts(locale) 从 public/fonts/share 读 TTF
-│   ├── push.ts                  # sendToOne / sendToMany（服务端 web-push）
-│   ├── push-client.ts           # probeEnv / subscribeToPush / unsubscribeFromPush（客户端）
-│   ├── pwa.ts                   # isStandalone / isIOS / dismissed 标记
-│   ├── legal.ts                 # LAST_UPDATED + CONTACT_EMAIL
-│   ├── site.ts                  # siteUrl() 权威 URL 解析
+│   ├── i18n.ts / analytics.ts / tarot.ts / llm.ts
+│   ├── characters/              # 角色注册表 —— prompt 新的住处。
+│   │   ├── types.ts             #   Character 类型、PromptMode union、共享 prompt builder
+│   │   │                        #   （buildReadingUserPrompt、buildDailyUserPrompt）。
+│   │   ├── luna.ts              #   露娜完整 persona doc + 四种模式 × 两种语言的 prompt。
+│   │   ├── kai.ts               #   Sprint-3 占位（DB 里 is_active=false）。真正的 prompt
+│   │   │                        #   等 Kai 皮肤上线时再写。
+│   │   └── index.ts             #   REGISTRY + getCharacter() + systemPromptFor(id,mode,locale)
+│   ├── share.ts / share-fonts.ts / push.ts / push-client.ts / pwa.ts / legal.ts / site.ts
 │   ├── db/
-│   │   ├── readings.ts          # createReading, finalizeReading, retellReading, insertMessage,
-│   │   │                        # listReadings, getReading, listMessages
-│   │   └── daily.ts             # todayUtcDate(), getDailyCard, getLatestDailyCard
+│   │   ├── readings.ts          # createReading / finalizeReading / retellReading /
+│   │   │                        # listReadings / getReading / listMessages / insertMessage
+│   │   ├── daily.ts             # todayUtcDate / getDailyCard / getLatestDailyCard
+│   │   ├── chat.ts              # listChatMessages / insertChatMessage / hasCompletedReading /
+│   │   │                        # clearChatHistory。错误日志统一成单行字符串。
+│   │   ├── quota.ts             # READING_DAILY_LIMIT=3、CHAT_DAILY_LIMIT=30。
+│   │   │                        # getTodayReadings / getTodayChatUserTurns /
+│   │   │                        # hasReadingQuota / hasChatQuota。DB 出错 fail-closed。
+│   │   └── usage.ts             # Token 兜底。DAILY_TOKEN_BUDGET（env，默认 30k）。
+│   │                            # getTodayTokens / hasBudgetRemaining / recordUsage /
+│   │                            # estimateTokens（拿不到 usage 时字符数 fallback）。
 │   └── supabase/
-│       ├── client.ts            # createBrowserClient（客户端组件用）
-│       ├── server.ts            # createServerClient 带 cookies()（route handler 用）
-│       ├── session.ts           # updateSession(request)，proxy.ts 用来刷 cookie
-│       └── admin.ts             # createAdminClient —— service-role，绕过 RLS。仅服务端！
+│       ├── client.ts / server.ts / session.ts / admin.ts
 │
-├── proxy.ts                     # Next 16 对 middleware 的重命名。每个请求跑 updateSession。
+├── proxy.ts                     # Next 16 对 middleware 的重命名
 ├── supabase/migrations/
-│   ├── 001_initial_schema.sql   # readings + messages + RLS
-│   ├── 002_daily_cards.sql      # daily_cards + public-select RLS
-│   └── 003_push_subscriptions.sql  # push_subscriptions + per-user RLS
+│   ├── 001_initial_schema.sql      # readings + messages + RLS
+│   ├── 002_daily_cards.sql         # daily_cards + public-select RLS
+│   ├── 003_push_subscriptions.sql  # push_subscriptions + per-user RLS
+│   ├── 004_characters.sql          # characters + user_character_state。Seed Luna（active）
+│   │                               # 和 Kai（inactive）。readings 加 character_id 列并 backfill。
+│   ├── 005_chat_messages.sql       # chat_messages（每用户每角色的 thread）
+│   ├── 006_usage_daily.sql         # usage_daily（看不见的 token 兜底）
+│   └── 007_waitlist_pro.sql        # waitlist_pro（Pro 等候名单邮箱收集）
 ├── scripts/
-│   └── prepare-share-fonts.mjs  # wawoff2 → TTF。升级 @fontsource 后跑一次。
+│   └── prepare-share-fonts.mjs     # wawoff2 → TTF
 ├── public/
-│   ├── sw.js                    # service worker（push + fetch + notificationclick）
-│   ├── manifest.webmanifest     # 由 app/manifest.ts 生成
-│   └── fonts/share/             # 给 Satori 预解压好的 TTF：
-│                                #   alegreya-regular.ttf、alegreya-italic.ttf、
-│                                #   noto-serif-sc-regular.ttf
-├── vercel.json                  # cron 配置
-└── AGENTS.md / CLAUDE.md        # 警告："This is NOT the Next.js you know" —— Next 16
-                                 # 破坏性变更。改任何东西前读 node_modules/next/dist/docs/。
+│   ├── sw.js / manifest.webmanifest / fonts/share/
+├── vercel.json                     # cron 配置
+├── PROJECT.md / PROJECT.zh.md      # 这份文档（中英）
+└── AGENTS.md / CLAUDE.md           # 警告："This is NOT the Next.js you know" —— Next 16
+                                    # 破坏性变更。改任何东西前读 node_modules/next/dist/docs/。
 ```
 
 ---
@@ -231,6 +267,7 @@ noctua/
 id uuid PK, user_id uuid (auth.users FK, ON DELETE CASCADE),
 question text, spread jsonb (DrawnCard[]), interpretation text,
 locale text DEFAULT 'en',
+character_id text NOT NULL DEFAULT 'luna' (FK → characters.id, migration 004 加的，历史 backfill),
 status text CHECK ('pending'|'complete'|'failed') DEFAULT 'pending',
 created_at timestamptz, updated_at timestamptz（trigger 自动更新）
 ```
@@ -259,8 +296,46 @@ locale text DEFAULT 'en', user_agent text NULL, created_at
 ```
 RLS：只能读写自己的。群发 cron 用 service role 全量读。
 
+### `characters`（migration 004）
+```
+id text PK,                              -- "luna"、"kai"
+display_name_en text, display_name_zh text,
+tagline_en text, tagline_zh text,
+portrait_url text NULL, portrait_thumb_url text NULL,
+theme_color text DEFAULT '#f0a53a',
+is_active bool DEFAULT true, sort_order int, created_at
+```
+RLS：`is_active = true` 的行公开 SELECT。写入仅限 service role（migration / 管理面板）。**prompt 文本不在这里** —— 在 `lib/characters/*.ts`，这样声音改动走 PR review 不走运行时写入。
+
+### `user_character_state`（migration 004）
+```
+(user_id, character_id) PK, is_current bool,
+chat_count int, reading_count int, last_interaction_at, created_at
+```
+partial unique index 保证每个用户至多一行 `is_current = true`。RLS own-rows。目前只是为将来的记忆 / 主动推送系统占位 —— app 里目前只有单角色 `DEFAULT_CHARACTER_ID`。
+
+### `chat_messages`（migration 005）
+```
+id uuid PK, user_id uuid, character_id text DEFAULT 'luna',
+role text CHECK ('user'|'assistant'), content text, created_at
+```
+RLS：own-rows（select / insert / delete）。索引在 `(user_id, character_id, created_at)` 上用于 thread 检索。给 `/chat` 的自由聊天 surface 用 —— 每个 (user, character) 一条 thread。跟 `messages` 表（绑在 `reading_id` 上的旧 in-reading followup 表，现在已经没人调了）不是一回事。
+
+### `usage_daily`（migration 006）
+```
+(user_id, date) PK, prompt_tokens int, completion_tokens int, updated_at
+```
+RLS：用户读自己（给将来 UI 展示用）。写入仅 service role —— 用户代码不能刷自己的计数器。`/api/reading` 和 `/api/chat/free` 在流结束时调 `recordUsage()` 写入。对用户不可见：这是每日 LLM token 兜底（默认 30 000）。
+
+### `waitlist_pro`（migration 007）
+```
+id uuid PK, email text, user_id uuid NULL,
+surface text CHECK ('reading'|'chat'), created_at
+```
+`lower(email)` 唯一索引 —— 重复提交幂等。RLS insert-own-or-anon。客户端不读 —— service role 导出 / 日后 email 营销用。`surface` 记录是哪面墙导致的 signup（便于分析按 surface 的转化率）。
+
 ### 登录系统
-Supabase 自管 `auth.users`。**匿名登录在 Supabase 项目设置里是打开状态**（之前需要手动开启，不要关掉）。
+Supabase 自管 `auth.users`。**匿名登录在 Supabase 项目设置里是打开状态**（之前需要手动开启，不要关掉）。access token 过期由 `AuthProvider.tsx` 的 bootstrap 负责（过期就 refresh 或 re-anon）。
 
 ---
 
@@ -283,6 +358,7 @@ Supabase 自管 `auth.users`。**匿名登录在 Supabase 项目设置里是打�
 | `VAPID_SUBJECT` | 服务端 | `mailto:hello@mynoctua.com` |
 | `CRON_SECRET` | 服务端 | `/api/cron/*` 必须带的 Bearer |
 | `NEXT_PUBLIC_SITE_URL` | 都能读 | `https://mynoctua.com`。给 `siteUrl()` + metadataBase 用。 |
+| `DAILY_TOKEN_BUDGET` | 服务端 | 可选。每用户每天的 token 兜底上限。没设默认 `30000`。chat 墙对真用户太紧就调高，LLM 花销烫就调低。LiteLLM 侧也要设项目总预算 —— 在 LiteLLM 后台面板上设。 |
 
 **build 阶段坑**：早期版本 `LITELLM_API_KEY` 没在 Vercel 设的时候 build 会挂，因为 OpenAI client 在 route 文件顶层构造就会执行。PR #8 修好了 —— LLM client 懒加载放 `lib/llm.ts`。
 
@@ -326,8 +402,8 @@ pnpm run lint         # eslint
 
 ## 10. 一些规约和硬规则
 
-### 露娜声音（这是产品本身）
-`lib/luna-prompt.ts` 和 `lib/daily-prompt.ts` 里的 prompt 是产品最大的质量杠杆。迭代了很多轮。**不要**随手 paraphrase 或"整理"声音规则。关键规则：
+### 角色声音（这是产品本身）
+`lib/characters/` 里的 prompt 是产品最大的质量杠杆。露娜的已经迭代了很多轮；Kai 的将来也要同样用心。`lib/luna-prompt.ts` 和 `lib/daily-prompt.ts` 在 Sprint 1 已经删了 —— 如果文档还提到这两个文件，文档过时了。**不要**随手 paraphrase 或"整理"声音规则。露娜的规则：
 
 - 温暖但不腻；直接但不冷；"一个比你大五岁、见过一些事的朋友"。
 - 零灵修-工业-联合体词汇：不用 "energy / vibration / higher self / divine feminine / ascension / manifestation / sacred journey / universe conspiring"。
@@ -336,6 +412,12 @@ pnpm run lint         # eslint
 - 塔罗是镜子不是预报。永远不说 "你会……"、"这件事会发生"。
 - 结尾固定以 `Tonight's nudge:` / `今晚的一点建议：` 加一个具体的、今晚能做的小动作。
 - **中文露娜不是英文的翻译** —— 中文 prompt 有自己独立的"反翻译腔"规则和具体反例。添加中文新文案：先看现有 ZH prompt，不要从 EN 翻译。
+
+### 新增 / 编辑一个角色
+- prompt 文本：`lib/characters/<id>.ts` —— 四种 `PromptMode`（`reading | followup | chat | daily`）× 两种语言，每一格都是一套独立校准的 system prompt。模式之间共享主题（声音规则、禁用词、危机兜底），但长度、节奏、结构因模式不同。在 `lib/characters/index.ts` 的 `REGISTRY` 里注册。
+- DB metadata：migration 里 `characters` 表加一行（显示名、tagline、portrait URL、主题色、is_active、sort_order）。prompt 文本**不放 DB** —— prompt 走 PR review 不走 admin panel。
+- 美术：每个角色有自己一套 22 张大阿卡纳牌面插画。风格必须**明显**区别于其他角色（调色板、线条质量、氛围）—— character-as-skin 的意义就在于露娜的世界和 Kai 的世界看起来不像"同一个 app 换了个名字"。详见 Section 11 "待办" 里的露娜牌面美术方案。
+- 确保 `/chat` 和 `/reading/new` 都把 `character_id` 一路传到 `/api/chat/free` 和 `/api/reading`。目前两个页面都 hardcode 了 `DEFAULT_CHARACTER_ID = "luna"` —— 切换是 Sprint 3 的活。
 
 ### 隐私规则（写在 `lib/analytics.ts` 文件顶部）
 - 永远不发问题文字、露娜回复、追问内容、任何用户 free-form 内容到 PostHog 或任何 off-device 的地方。
@@ -368,33 +450,77 @@ pnpm run lint         # eslint
 
 ---
 
-## 11. 待办 / 上线后的工作
+## 11. 待办 / 接下来的工作
 
-产品已经可用了，下面是还没完成的现实 next steps：
+当前在线：MVP 占卜流程 + 每日一牌 + 分享卡 + push + PWA + 匿名 auth + companion-v1 chat + 软付费 + Pro 等候名单。接下来按 owner 和 Claude 商量好的优先级：
 
-### 近期（这周该做）
-- **换 Supabase SMTP**。默认 SMTP 限每小时 2 封 + 只能发到白名单邮箱。任何营销之前：在 Supabase Auth 设置里配 **Resend**（免费档 3000/月）做自定义 SMTP。owner 有 `mynoctua.com`，在 Porkbun 配 DKIM/SPF。
-- **真实 contact email**。`lib/legal.ts` 里 `CONTACT_EMAIL = "hello@noctua.app"` 是 placeholder。替换成 owner 真实邮箱。
-- **iPhone + Android 真机 smoke test**，特别是 iOS 16.4+ PWA 装到主屏后的 push 接收路径 —— 这是唯一还没在真机完整跑通的链路。
+### 下一件（美术方向 —— 露娜的牌组）
+**22 张大阿卡纳的插画，用 AIGC。** 产品目前只有文字 + 品牌色，牌面本身是极简的数字 + glyph + 米色方块。上一版手绘美术是下一个看得见的质量飞跃，也是"character-as-skin"策略的基础。
 
-### 中期（`noctua-dev-plan.md` Week 4 未完成项）
-- **Paywall（Day 22-23）**。规格：$6.99/月，第一次占卜免费，第 2 次触发 paywall。Provider 还没定 —— Stripe Checkout 对 web 比 RevenueCat 简单。DB 表 `subscriptions` 待建。在 `lib/db/readings.ts` 的 `createReading` 外包一层权限检查。
-- **冷启动内容（Day 28）**。3 条 TikTok 脚本 + 一篇 Reddit r/tarot 首帖。内容就是增长渠道。
-- **每日 cron 性能**。`/api/cron/daily` 跑两次 LLM 花 ~30 秒。能用，流量起来再考虑 prompt cache。
+**美术方向（露娜的牌组）**：
+- 参照系：Penguin Classics 封面 + Alan Lee 插画 + 简化版 Mucha / 新艺术运动 + Aubrey Beardsley 的线条 + 旧版画 / 书签式 engraving + Pamela Colman Smith (RWS) 的牌但**更疏朗、更有呼吸**。
+- 绝对不要：Insta 神婆风（Wild Unknown、Morgan Greer）、水晶/能量/频率意象、霓虹/赛博朋克、动漫/少女、黑魔女审美、Rider-Waite 那种五彩缤纷。
+- 调色板锁死在品牌色：琥珀 `#f0a53a`、酒红 `#b04e3e`（只作强调）、墨黑 `#1a130f`、书页米（现有牌面底色）。不要擅自引入新色。
+- 构图：一张牌中央一个图腾（人物 / 物件 / 动物），大量留白，极细双线边框，顶部罗马数字，底部牌名。**绝不画露娜自己**（她是 reader 不是被读的对象）。
 
-### 长期（MVP 明确砍掉，按 dev plan）
+**AIGC 工作流 —— #1 大坑是 22 张之间风格漂移**：
+1. 先写一页 `art/style-bible.md`（色块、字样、明确的 do / don't、3 张 mood 参考图）。
+2. 选**一张 anchor**，来回迭代 30-50 次锁死。推荐 anchor：**IX 隐者**（最贴露娜的气质 —— 夜里的灯、书店、独坐）。**不要**从 0 愚者 开始 —— 那张被画烂了。
+3. Anchor 锁死后，后面每张都用同样的 base prompt + anchor 图作 image-to-image reference。一张一张来，每张出来跟前一张对比。
+4. 22 张都出完后，一起拿出来看整体，修复漂移最大的 2-3 张。
+
+产出：22 张 PNG（如果工具能出 SVG 更好），替换 `components/TarotCard.tsx` 里当前的 `CardFace` 渲染。大概会落在 `public/cards/luna/<card-id>.png` + `TarotCard` 里接一个按角色切换 art pack 的开关。
+
+### 露娜牌组之后（Kai 之前的验证关卡）
+两周被动观察：
+- 用户在不在截图 / 分享读牌或牌面？（`share_downloaded` + 社交上的提及）
+- Chat 流量值不值得 token 花销？`waitlist_pro_submitted` 转化率多少？
+- DAU / 回流率有没有变化？
+
+**只有这些信号正面 → 才投入 Kai**。character-as-skin 美术成本不小；露娜还没被验证之前别烧。
+
+### Character-as-skin（Kai，Sprint 3，gated on 上面）
+Kai 在 `characters` 表里已经是 `is_active=false` 占位。真正要做的：
+1. `lib/characters/kai.ts` 里写 Kai 的 persona doc + 8 个 prompt（reading/followup/chat/daily × en/zh）。他 22 岁，直接、切不解释，和露娜 31 岁的慢热温暖成对比。中文语言风格也要独立 —— 比露娜更短、更干、更快。
+2. Kai 的独立 22 张牌组（同样的 AIGC 工作流，不同的 anchor 风格 —— 大概率冷色、硬线条、没那么怀旧）。
+3. `characters` 表：Kai 的 `is_active=true`，`theme_color='#b04e3e'`（酒红）+ 头像。
+4. **页面随角色换皮**：`/reading/new`、`/chat`、`/readings/[id]` 读到 `character_id='kai'` 时整体换 accent 色（可能还换背景 gradient）。框架已经有了 —— `characters.theme_color` 存着，UI 那边接上。
+5. 角色选择器 UI：可能放在 `/` 或 UserMenu 里。读 `characters where is_active=true`。
+6. 按角色的 `user_character_state.is_current`：用户选了哪个就停在哪个，直到手动切换。
+
+**成本估算**：光美术就 2-3 周 part-time（配合 AIGC）。prompt + UI 接入再一周。
+
+### 记忆系统（推迟到原生 app 版本）
+pgvector 在 Supabase 上点一下就能装。架构：
+- `memories` 表（id, user_id, content, embedding vector(1536), importance, created_at）
+- 每 N 轮聊天或"重"消息时调 embedding API 存一条
+- 下次请求 top-K 相似记忆拼进 bridge system message
+
+现在不做是因为：owner 决定把记忆系统放到原生 app 版本。Web PWA 版本只用 40 轮 history cap 做"记忆"。到做 app 时再来谈这个。
+
+### Google / Apple OAuth（推迟到原生 app 版本）
+Google OAuth 在当前 Supabase 上半天就能搞定（Google Cloud 建 OAuth client → 贴进 Supabase 后台 → 加个按钮）。Apple 要一整天 + `$99/年 Apple Developer Account`。owner 决定 web 版不需要 —— 匿名登录 + 邮件 magic link 升级已经覆盖当前所有流程，加 OAuth 按钮只是给首次占卜路径加摩擦。做原生 app 时再来（Apple Sign In 在 App Store 上架里基本是强制的）。
+
+### 近期运维类
+- **换 Supabase SMTP**。默认 SMTP 每小时 2 封 + 只能发到白名单邮箱。任何营销之前：在 Supabase Auth 设置里配 **Resend**（免费档 3000/月）做自定义 SMTP。owner 有 `mynoctua.com`，在 Porkbun 配 DKIM/SPF。
+- **真实 contact email**。`lib/legal.ts` 里 `CONTACT_EMAIL = "hello@noctua.app"` 是 placeholder。替换。
+- **LiteLLM 总预算 alert**。在 LiteLLM 后台设月预算 USD 上限 + 80% email alert。每用户 token cap 是 app 侧护栏；LiteLLM 侧预算是商业侧护栏，兜住 app 侧漏掉的情况。
+- **iOS Web Push 真机验证**。`/daily` 的 PushToggle 还没在真 iPhone 上验证过一次推送是否送达。
+
+### 砍了不做（长期 / 明确现在不做）
 - 完整 78 张（小阿卡纳）
-- 星盘功能
-- 露娜之外的多人格
-- 原生 iOS app
-- 年订阅
+- 星盘 / 占星
+- 原生 iOS app（计划中，未排期）
+- 年订阅（Pro 月付验证之后再谈）
 - 真人占星师连线
+- 支付集成（Stripe / Paddle / Lemon Squeezy）—— 等 waitlist 转化率信号
 
 ### 已知软问题
-- **iOS Web Push** 必须先加到主屏 + 16.4+ 才能用。`PushToggle` 有"先加到主屏"提示文案，但**真机上真的收到 push 从未验证过**。值得测一次。
-- **某些牌的 glyph**（♋ ♈ ♃）系统默认渲染成彩色 emoji。`TarotCard.tsx` 用 `\uFE0E` variation selector 修了。如果以后加的新牌有类似码点但没这个处理，会以紫色 emoji 贴纸出现。
-- **错误观测除了 PostHog + console 什么都没**。有真用户之后接个 Sentry 值得。
-- **Magic link 邮件发送**从没在生产端到端跑过 —— 默认 Supabase SMTP 可能根本发不到。第一天 smoke test 要包含这条路径。
+- **iOS Web Push** 必须先加到主屏 + 16.4+。`PushToggle` 有"先加到主屏"提示，但**真机上真的收到 push 从未验证过**。
+- **某些牌的 glyph**（♋ ♈ ♃）系统默认渲染成彩色 emoji。`TarotCard.tsx` 用 `\uFE0E` 修了。以后加新牌要注意。
+- **错误观测只有 PostHog + console**。有真用户之后接 Sentry 值得。
+- **Magic link 邮件发送**从没在生产端到端跑过 —— 默认 Supabase SMTP 可能根本发不到。
+- **角色选择器 UI 还没做**。reading 和 chat 页都 hardcode 了 `DEFAULT_CHARACTER_ID='luna'`。Kai 上线时两个都要改。
 
 ---
 
@@ -428,6 +554,13 @@ pnpm run lint         # eslint
 - **pnpm 把依赖装到 `/opc/package.json`**（上级目录，没有 repo）—— 永远在 `noctua/` 里跑 `pnpm add`。如果再发生，删掉 `/opc/package.json` + `/opc/pnpm-lock.yaml` 重新在正确 cwd add。
 - **PostHogProvider 造成 hydration mismatch** —— `useSearchParams` 包 Suspense 再包 children 会让 SSR 把整页 suspend 掉。修复：让 `PostHogTelemetry` 做 null-render 的兄弟节点，不包 children。
 - **Fast Refresh 有时状态不 sync** —— 偶尔影响 auth / locale 行为。硬刷新修。某个改动"应该生效但没生效"时试 cache-busting query。
+- **Minimax 拒绝多个连续 system message** —— `chat.completions.create` 里有 2 个或以上连续的 `role: "system"` 会返回 `"invalid chat setting (2013)"`。解决：用 `\n\n———\n\n` 把多段 system 拼成一条 system message。`/api/chat/free` 就是这么干的（prompt + bridge 合并）。
+- **Minimax "chat content is empty"** —— 当我们短暂有过一版 opening line、只发 system 没 user turn 的时候，Minimax 返回 `"chat content is empty"`。兜底：加一个极简的 user turn（"（我打开了聊天）"）。后来整个 opening 分支删了（空 thread 就是空），但教训留着：永远不要给 Minimax 发全 system 的 payload。
+- **Minimax 牌数幻觉** —— bridge message 明明写着"你抽到的三张牌"并列了三行，Minimax 在 follow-up 问题里还会说"那两张牌"。修复：加一行硬警告 `**这次一共抽了 3 张牌（不是 2 张，不是 4 张）**` + "不要自己编数量 / 编牌名 / 编解读"的约束。模式：数字精确性不能信 LLM；要就在 system message 里加数字护栏。
+- **露娜开场白"回来了"的坑** —— Sprint 2 做过一版 /chat 首次进入 LLM 生成开场白的功能。即使写了负向 prompt 禁止 reunion 语气，模型还是开口就说"回来了"。两轮 prompt 加固（负例、time-aware 分支）没能稳定修好。最终：砍掉整个 opening 功能 —— 空 thread 就是空，等用户先说话。模式：prompt 怎么调都压不住的行为，砍掉依赖那个行为的功能。
+- **匿名 JWT 过期导致软锁** —— 浏览器 tab 闲置超过 access_token 默认 1 小时 TTL 后，Supabase in-tab refresh 计时器错过窗口；session 还在 cookie 里但每个 API 调用都 401。UI 静默降级：`/chat` 显示 gate 屏（即使用户有 readings），因为 `hasCompletedReading` 401 了 fall through 到 `return false`。修复：`AuthProvider.bootstrap()` 检查 `session.expires_at`，过期或临近就 `refreshSession()`（或 signOut + 重新匿名）。模式：不要只相信 storage 里的 auth 状态；启动时要验证它还活着。
+- **PostgREST HEAD+count 在过期 auth 下被 abort** —— `.select("id", { count: "exact", head: true })` 结合 RLS + 过期 JWT 在 Chrome 里表现为 `ERR_ABORTED`。修复：存在性查询改用 `.select("id").limit(1)` 更稳（读更少、没有 abort 模式）。要真正数值的 quota 查询保留 `count: "exact", head: true`。
+- **Supabase client 错误日志通过 console 管道会丢细节** —— `console.error("...", errorObject)` 在 preview / CI 日志抓取里显示成 `[object Object]`。修复：改成单行格式化字符串 `code=${e.code} message=${e.message} details=${e.details} hint=${e.hint}`。`lib/db/chat.ts` 和 `lib/db/quota.ts` 都用这个模式；老文件可能还没改。
 
 ---
 
@@ -435,7 +568,7 @@ pnpm run lint         # eslint
 
 1. **改任何 Next.js API 之前先读 `AGENTS.md` + `node_modules/next/dist/docs/`**，因为 Next 16 有破坏性变更，跟训练数据不一致。
 2. **守住 `lib/analytics.ts` 里的隐私规则**。事件里永远不带内容文字。永远。
-3. **守住露娜声音**。`lib/luna-prompt.ts` 里的规则是打出来的，不要 paraphrase。
+3. **守住角色声音**。`lib/characters/luna.ts` 里的规则是打出来的，不要 paraphrase。Kai 上线时他那套 `lib/characters/kai.ts` 同样规矩。
 4. **推之前 build 必须过**。`pnpm run build` 是闸门 —— 它会抓 `pnpm dev` 不抓的 TS strict 错。
 5. **PR body 纪律**。Summary / What ships / Reviewer notes / Test plan，保持住。
 6. **中文回复**除非是写代码 / commit / PR body。
