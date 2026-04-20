@@ -610,38 +610,45 @@ aged paper border, irregular frame, uneven edges
 
 **原型**：倒置的视角——主动选择的悬挂、静观、脱离常规时空。
 
-**v2.1 update (2026-04-20)**：v2 完全失败——4/4 张都没把人物倒置过来，画成了"绳吊坐姿 / 绞刑"。根因：①"suspended upside down" MJ 可以读成"被绳吊着悬在空中"（不等于身体倒置）；②"figure-four shape" 是几何术语 MJ 不懂；③没写"脸在画面底部"这种方位坐标；④人物尺寸太小（挂在枝角），没成为画面主体。v2.1 四处改：①用方位写倒置（**脸在画面下方、脚在画面上方、头发向下垂**）；②把 figure-4 拆成具体动作（左腿直伸向上绑在枝、右腿弯曲膝盖勾在左腿后）；③手臂放**背后**（经典 Waite，不要放胸前）；④明确人物占画面垂直 70%，是画面主体。
+**v2.2 update (2026-04-20)**：v2.1 倒置过来了 ✓ 但出了新问题——人物被画成**裹尸布缠身的干尸**，狰狞、死寂、阴森；两腿平行直挂（没 figure-4）；文字水印涌出。根因：①"robe bunches around chest/shoulders" MJ 执行成裹尸布；②兜帽 + 倒置 + 束腰 + 枯树 = 哥特绞刑视觉 combo；③Hermit sref 的厚重阴影加重死寂感；④情绪基调没先写清楚——MJ 默认走向恐怖解读。v2.2：①**情绪基调前置**（serene / alive / meditative）；②**砍掉兜帽**，露脸且安详；③衣着改简洁 tunic + 裤，自然下垂不 bunch；④figure-4 更强硬（两腿必须成可见 4 字形）；⑤列举所有可能的文字形式到负向里。
 
-**保留**：倒置姿态、绑脚的绳、T 形木、松弛、amber 落叶
-**剥离**：正坐 / 正挂的绞刑读法、figure-4 几何术语、手臂在胸前
+**保留**：倒置坐标、绑脚的绳、tree branch、amber 落叶、figure-4
+**剥离**：兜帽、bunched robe（裹尸布成因）、恐怖读法、水印文字
 
 ```
-A quiet illustration for a tarot card: a single robed human figure
-hangs INVERTED in mid-air — the figure's body is upside down, face
-pointing DOWN toward the bottom of the picture frame, feet pointing
-UP toward the top of the picture frame. This complete inversion is
-the defining feature of the entire image — there is no ambiguity
-about the orientation, the figure is unmistakably hanging head-down.
-A thick horizontal bare tree branch runs across the upper edge of
-the frame. The figure's LEFT ankle is tied with a simple rope to
-the underside of the branch, so the left leg extends straight UP
-from the figure's hip to the branch. The RIGHT leg is bent at the
-knee, with the right foot hooked behind the left thigh — forming a
-clear "4" shape with the two legs when viewed from the front. The
-figure's arms are folded behind the figure's back, elbows
-projecting outward to the sides — NOT crossed at the chest, NOT
-dangling free. The figure's robe and hood hang DOWNWARD with
-gravity — meaning the hem of the robe falls toward the figure's
-head, and the loose fabric bunches around the chest/shoulders. The
-figure's face, at the bottom of the frame, is mostly hidden in
-the hood's shadow but calm, NOT strangled, NOT in pain — serene,
-meditative. The expression is deliberately peaceful. Beside the
-figure, a single amber autumn leaf drifts frozen in mid-descent —
-the only warm color. Background: faint ink-wash suggestion of more
-bare trees beyond, fading to cream paper. Composition centered,
-the figure occupies the vertical center of the frame and takes up
-roughly 70% of the frame height, branch runs across the top, amber
-leaf near the figure's hands.
+A quiet illustration for a tarot card: a serene living human figure
+hangs INVERTED and PEACEFUL in mid-air, as if floating in restful
+meditation — this is a card about contemplation, NOT an execution,
+NOT a corpse. The figure's body is upside down: face pointing DOWN
+toward the bottom of the picture frame, feet pointing UP toward
+the top of the picture frame. A thick horizontal bare tree branch
+runs across the upper edge of the frame. The figure's LEFT ankle
+is tied by a simple rope to the underside of the branch; the left
+leg extends straight UP from the figure's hip to the branch. The
+RIGHT leg is bent sharply at the knee (roughly 90 degrees), with
+the right foot hooked behind the left thigh. The two legs together
+form a clearly visible "4" shape — this figure-4 leg pose is a
+defining feature and MUST be clearly readable. The figure's arms
+are folded behind the back at the waist, elbows projecting outward
+to the sides.
+The figure wears simple clean clothing: a plain fitted long tunic
+and loose trousers, everything drawn with light natural fabric that
+hangs smoothly downward (toward the figure's head) — the clothing
+is NEAT and NATURAL, NOT wrapped, NOT bunched into a shroud, NOT
+bandaged, NOT like a mummy. The figure's head is BARE — NO hood,
+hair falls loosely toward the bottom of the frame with gravity.
+The face, at the bottom of the frame, is clearly visible: eyes
+half-closed or softly shut, expression calmly meditative, almost
+smiling — a living person resting peacefully, NOT dead, NOT in
+pain, NOT strangled, NOT decaying.
+Beside the figure, in mid-air near the hands, a single small
+bright amber autumn leaf drifts in mid-descent — warm amber orange
+against the cream paper, clearly a WARM ACCENT, the ONLY warm
+color in the whole image. Background: faint ink-wash suggestion
+of more bare tree shapes, fading to cream paper. Composition
+centered, the figure occupies the vertical center of the frame
+and takes up roughly 70% of the frame height, branch runs across
+the top, amber leaf floats near the figure's hands area.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -657,14 +664,25 @@ anime, 3D render, photorealistic, glowing halo around head, occult
 symbols, runes, galaxy, starry sky, lens flare, golden halo,
 right-side-up figure, upright figure, figure sitting normally,
 figure standing, figure in upright orientation, execution scene,
-noose, gallows, hanged by the neck, strangled, face twisted in pain,
-both legs dangling straight down, legs swinging, head at top of
-frame, feet at bottom of frame, body hanging in normal orientation,
-figure cropped at edges, tiny figure in corner,
+noose around neck, gallows, hanged by the neck, strangled, face
+twisted in pain, dead body, corpse, mummy, mummified figure, body
+wrapped in bandages, wrapped in cloth shroud, bandaged figure,
+cocooned figure, burial shroud, decaying flesh, skeletal figure,
+gothic horror, hooded figure, hood over head, cowl, robe bunched
+around shoulders, cloth wrapping the torso, both legs dangling
+straight down, parallel legs, legs swinging, legs without figure-4,
+head at top of frame, feet at bottom of frame, body hanging in
+normal orientation, figure cropped at edges, tiny figure in corner,
+Roman numerals, Roman numeral I, Roman numeral II, Roman numeral III,
+Roman numeral IV, Roman numeral V, Roman numeral VI, Roman numeral
+VII, Roman numeral VIII, Roman numeral IX, Roman numeral X, Roman
+numeral XII, the letters XII, card name at bottom, text label at
+bottom, the word hanged, the word man, any letters, any numbers,
+any printed text, any typography, signature, watermark, card caption,
 deckle edge, torn paper border, rough paper edges, vintage paper
 frame, aged paper border, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 400
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
 
 ---
