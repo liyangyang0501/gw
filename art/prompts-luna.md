@@ -676,28 +676,38 @@ frame, aged paper border, irregular frame, uneven edges
 
 **原型**：调配、回流——两股力量的安静融合；**介于两界**的桥梁。
 
-**v2.5 update (2026-04-19)**：v2 漏了"一脚水中一脚岸上"这个 dual-realm bridge——这是 Temperance 的核心 insight（融合两界）。v2.5 加回来。
+**v2.6 update (2026-04-20)**：v2.5 跑出来完全走样——MJ 忽略"两个罐之间的水流"画成单瓶倒池，Hermit anchor 污染把"露脸"打回兜帽，第一张还有 halo trap。v2.6 三处强化：①把**两个罐之间的水流**写成画面的结构中心（不是附属动作）；②显式 `NO hood, NO hood pulled up` 对抗 sref anchor；③halo 显式负向。
 
-**保留**：两个容器之间的水流（必留）+ **一脚在水、一脚在岸**（dual-realm bridge）+ 古典袍 + 露脸
-**剥离**：天使翅膀、额头金冠、背景太阳、马赛克花丛
+**保留**：两罐 + 罐间水流（画面核心）、一脚水一脚岸、露脸、古典袍
+**剥离**：兜帽遮脸、单瓶倒池、halo、lamps on chains
 
 ```
 A symbolic allegorical book-plate illustration for a tarot card, not
 a portrait — a stylized archetypal figure rendered in the manner of
-a 19th-century book engraving. A robed figure stands upright beside
-the edge of a still shallow pond — one foot rests firmly on a stone
-at the water's edge, the other foot steps into the shallow water,
-submerged to the ankle. This dual-realm stance (one foot on land,
-one in water) is the key gesture of this card. In each hand, a
-simple ceramic vessel; water flows in a thin steady stream from the
-raised vessel into the lower one. The stream catches a single amber
-glint as it falls — the only warm accent. The figure's face is
-visible — calm and composed, features stylized in the manner of an
-old engraving, not a realistic portrait. The figure wears flowing
-classical robes. Behind, a faint path leads away into soft ink-wash
-distance. Background: a few sparse reeds along the pond's edge,
-fading to cream paper. Composition centered, figure vertical,
-water stream anchors the middle.
+a 19th-century book engraving. The central subject of the image is
+TWO simple ceramic jugs being held by a standing robed figure, one
+jug held UP and tilted in her right hand at shoulder height, the
+other jug held LOW in her left hand at waist height. A continuous
+thin amber stream of water flows from the mouth of the upper jug
+DOWN THROUGH THE AIR into the mouth of the lower jug — this
+flowing stream between the two vessels is the anchoring structural
+element of the whole composition, occupying the vertical center of
+the frame. The stream catches warm light and is the ONLY warm
+color in the image.
+The figure stands upright at the edge of a still shallow pond:
+her LEFT foot rests firmly on dry stone at the water's edge, her
+RIGHT foot is submerged ankle-deep in the still pond water. This
+dual-realm stance (one foot on land, one in water) is a secondary
+but essential gesture.
+The figure's head is BARE — NO hood, NO hood pulled up, hair loose
+or simply gathered. Her face is clearly visible in three-quarter
+view, serene and composed, drawn in the simplified stylized manner
+of an old printed engraving — not a realistic portrait. She wears
+flowing classical robes with sculptural drapery.
+Background: a few sparse reeds along the pond's edge, soft ink-wash
+distance behind, fading to cream paper at the edges. Composition
+centered, figure vertical, the amber water stream between the two
+jugs forms the strong vertical axis of the image.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -709,14 +719,17 @@ engraving feel. At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, angel, wings, forehead crown,
-background sun, flower mosaics, realistic portrait, portrait of a
-person, specific facial features, historical figure, deckle edge,
-torn paper border, rough paper edges, vintage paper frame, aged
-paper border, irregular frame, uneven edges
+anime, 3D render, photorealistic, glowing halo, halo behind head,
+aura, light ring, radiant circle, occult symbols, runes, galaxy,
+starry sky, lens flare, angel, wings, forehead crown, background sun,
+flower mosaics, realistic portrait, portrait of a person, specific
+facial features, historical figure, hooded figure, hood pulled up,
+face hidden in hood, monk, lantern on chain, lamps hanging from hands,
+single jug pouring into pond, figure standing on a small island stone,
+deckle edge, torn paper border, rough paper edges, vintage paper
+frame, aged paper border, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 250
 ```
 ---
 
