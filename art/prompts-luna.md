@@ -867,8 +867,10 @@ paper frame, aged paper border, irregular frame, uneven edges
 
 **原型**：简单的喜悦、通透的孩童心、被照亮的一日。
 
-**保留**：孩童 / 少年形象（不是大人）、下方某种生机（简单向日葵 / 野花）、**简洁的太阳圆盘**（不是拟人脸）
-**剥离**：白马、孩子裸体、太阳有脸、四朵对称向日葵、红色飘扬旌旗
+**v2.12 update (2026-04-20)**：v2 "plain amber disc, NO rays" → MJ 画成饼。古罗马 Sol Invictus 的经典形象是**放射冠**：圆盘中心 + 向外辐射的**直线光芒**（不是光晕、不是面部）。v2.12 加回光芒但严格约束成"古典雕刻式的直线放射"，仍然拒绝太阳脸。
+
+**保留**：孩童 / 少年形象、下方野花、**Sol Invictus 放射冠式太阳**（disc + 直线 rays）
+**剥离**：白马、孩子裸体、太阳有脸、四朵对称向日葵、红色飘扬旌旗、pancake disc
 
 ```
 A quiet illustration for a tarot card: a small child or young figure
@@ -876,9 +878,15 @@ in a simple light robe standing in the center of a wide open field,
 arms slightly raised or outstretched, face turned up toward the sky
 with a soft smile. Below the child, a few simple wildflowers grow —
 drawn lightly, suggestion only, not a literal sunflower wall. Above,
-in the upper center of the sky, a plain amber sun disc hangs — a
-simple warm circle, NO face drawn on it, NO literal rays emanating,
-just a warm disc of light. It is the only warm color in the image.
+in the upper center of the sky, a classical Sol Invictus radiate
+sun — a warm amber disc at the center with straight engraved rays
+emanating outward in all directions like a Roman radiate crown.
+The rays are CLEAN STRAIGHT LINES of varying length, drawn in the
+stylized manner of a 19th-century book engraving or an ancient
+Roman coin relief — NOT soft glow, NOT gradient aura, NOT literal
+flames. The sun bears NO face, NO features — it is a symbolic
+radiate disc, like the sun on an antique Roman coin. The sun is
+the only warm color in the image.
 Background: tall sparse grasses, ink-wash distant horizon, fading to
 cream paper. Composition: sun upper third, child lower center, open
 field between them.
@@ -895,7 +903,9 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, sun with face, anthropomorphic sun,
-four sunflower wall, horse, unclothed subject, red flag, crown of flowers,
+smiling sun, sun god portrait, four sunflower wall, horse, unclothed
+subject, red flag, crown of flowers, flat disc, featureless pancake sun,
+soft glowing aura around sun, gradient sunburst, fire rays, flame rays,
 deckle edge, torn paper border, rough paper edges, vintage paper
 frame, aged paper border, irregular frame, uneven edges
 
