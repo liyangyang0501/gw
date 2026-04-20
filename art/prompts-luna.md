@@ -505,22 +505,34 @@ irregular frame, uneven edges
 
 **原型**：不可抗的循环——非人格的运转、起落、时间之轮。
 
-**保留**：庞大的轮（古老、沉重、有 presence）、明暗对立的两侧（一半光一半影）、轮上刻有简单的辐条或符号
-**剥离**：希伯来字母、四生物角标、斯芬克斯、jackal、serpent
+**v2.1 update (2026-04-20)**：v2 跑出来 MJ 把 "wheel" 全读成 "stone archway / portal / moongate"——空心石环站在山上，像门不像轮。原因：①"wheel" 太抽象、没具体视觉参考；②"standing upright on a hillside" + "monumental stone" → 石阵 / 纪念门；③"inscription" 让环内出现"门内发光"。v2.1 三处修：①引入具体参考 **"like a giant ancient millwheel or wooden cartwheel"**；②写死结构 **轮缘 + 中心轮毂 + 8 根实心辐条**（不是抽象的 "radial spokes"）；③轮子 **架在短石轴上或斜靠木支架**（不是站地上），打破 portal 视觉；④砍掉 inscription。光暗二元保留。
+
+**保留**：庞大的轮（古老、沉重）、明显的轮毂 + 辐条 + 轮缘、明暗对立的两侧、底部小见证者
+**剥离**：inscription、石门 / portal 暗示、空心石环、站立地面的纪念碑形
 
 ```
-A quiet illustration for a tarot card: a large ancient stone wheel,
-monumental and worn, standing upright on a bare windswept hillside.
-The wheel is etched with simple radial spokes and a single faint
-inscription (not legible, just suggested). One half of the wheel is
-bathed in a faint amber glow — as if from a hidden light source
-behind — while the other half falls into ink-wash shadow, creating
-a sharp duality of light and dark across its surface. In the far
-distance below, a very small hooded figure stands at the base of
-the hill, watching the wheel; the figure is tiny, the wheel
-dominates. Background: sparse grass, thin horizon line, fading to
-cream paper. Composition: wheel center-upper occupying 60% of the
-frame, figure lower center very small, strong vertical axis.
+A quiet illustration for a tarot card: an enormous ancient weathered
+wooden wheel — LIKE A GIANT MILLWHEEL OR OLD CARTWHEEL, thick
+wooden construction, clearly a functional wheel and NOT a stone
+archway or gate. The wheel has a thick solid circular RIM at its
+outer edge, a solid central circular HUB at its axis, and EIGHT
+thick wooden SPOKES radiating from the hub outward to the rim like
+the spokes of a cartwheel. The wheel is set vertically in the
+landscape, its axle resting on a short stone support or wooden
+trestle at its base — the wheel is raised slightly off the ground,
+clearly a wheel on an axle, NOT a standing stone monument. One
+half of the wheel (left side) is bathed in a warm amber glow as if
+caught by hidden lantern-light from behind — the ONLY warm color
+in the image. The other half (right side) falls into deep ink-wash
+shadow, creating a sharp duality of light and dark split down the
+wheel's vertical center. The wheel's surface is bare — no text, no
+letters, no carved inscriptions, no symbols. In the far distance
+below, a very small hooded figure stands on sparse grass at the
+base of the slope, watching the wheel; the figure is tiny,
+occupying less than 8% of the frame height. Background: bare
+windswept ground, thin ink-wash horizon, fading to cream paper.
+Composition: wheel dominates the upper two-thirds of the frame,
+figure small in the lower third, strong vertical axis.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -535,10 +547,14 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, sphinx, serpent, jackal, winged
 creatures in corners, Hebrew letters, zodiac signs, tarot letters,
+carved inscription, carved text, engraved symbols on rim, stone
+archway, stone arch, stone gate, moongate, stargate, portal, doorway,
+gateway, ring of stones, hollow stone ring, standing stone monument,
+dolmen, henge, opening in stone, stone portal with light inside,
 deckle edge, torn paper border, rough paper edges, vintage paper
 frame, aged paper border, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 400
 ```
 
 ---
