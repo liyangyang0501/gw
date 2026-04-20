@@ -660,6 +660,12 @@ of the frame and takes up roughly 70% of the frame height, branch
 runs across the top, amber leaf floats near the figure's hands
 area.
 
+STRICT — the entire image must contain ZERO letters, ZERO
+characters, ZERO numbers, ZERO written symbols anywhere in the
+frame. No alphabet characters of any kind. No captions, no labels,
+no signatures, no page numbers, no plate marks, no Roman numerals,
+no Arabic numerals. The picture is pure illustration only.
+
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
@@ -683,19 +689,10 @@ around shoulders, cloth wrapping the torso, both legs dangling
 straight down, parallel legs, legs swinging, legs without figure-4,
 head at top of frame, feet at bottom of frame, body hanging in
 normal orientation, figure cropped at edges, tiny figure in corner,
-Roman numerals, Roman numeral I, Roman numeral II, Roman numeral III,
-Roman numeral IV, Roman numeral V, Roman numeral VI, Roman numeral
-VII, Roman numeral VIII, Roman numeral IX, Roman numeral X, Roman
-numeral XII, the letters XII, the letter A, the letter B, the letter
-C, the letter D, the letter E, the letter F, the letter G, the
-letter H, the letter I, the letter J, the letter K, the letter L,
-the letter M, the letter N, the letter O, the letter P, the letter
-Q, the letter R, the letter S, the letter T, the letter U, the
-letter V, the letter W, the letter X, the letter Y, the letter Z,
-single letter in corner, "Plate A" label, plate number, figure
-caption, card name at bottom, text label at bottom, the word hanged,
-the word man, any letters, any numbers, any printed text, any
-typography, signature, watermark, card caption, anatomy errors,
+text, letters, numbers, characters, typography, captions, labels,
+signatures, watermarks, page numbers, plate marks, Roman numerals,
+Arabic numerals, written words, inscriptions, any written symbol,
+anatomy errors,
 twisted body, impossible pose, feet facing opposite direction from
 face, mismatched body parts, body split between two viewpoints,
 face in one direction feet in another, broken human anatomy,
