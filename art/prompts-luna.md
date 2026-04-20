@@ -676,38 +676,38 @@ frame, aged paper border, irregular frame, uneven edges
 
 **原型**：调配、回流——两股力量的安静融合；**介于两界**的桥梁。
 
-**v2.6 update (2026-04-20)**：v2.5 跑出来完全走样——MJ 忽略"两个罐之间的水流"画成单瓶倒池，Hermit anchor 污染把"露脸"打回兜帽，第一张还有 halo trap。v2.6 三处强化：①把**两个罐之间的水流**写成画面的结构中心（不是附属动作）；②显式 `NO hood, NO hood pulled up` 对抗 sref anchor；③halo 显式负向。
+**v2.7 update (2026-04-20)**：v2.6 两罐高度差太大（肩 vs 腰），MJ 读成"上罐倒水到地，下罐只是手上另拎着的道具"，水流不在两罐之间。兜帽 + 小岛站姿还是顶不住 Hermit anchor。v2.7 做两个决断：①**两罐改为同高、几乎相挨**（经典 Waite Temperance 姿势：两杯在胸前对接，短距离水流）②**暂时放弃双域站姿**——这个次要 gesture 在分散 MJ 注意力；先把核心的"罐间水流"画对，双域以后有空间再加回。sw 再降到 200。
 
-**保留**：两罐 + 罐间水流（画面核心）、一脚水一脚岸、露脸、古典袍
-**剥离**：兜帽遮脸、单瓶倒池、halo、lamps on chains
+**保留**：两罐 + 短距离罐间水流（唯一核心）、露脸、古典袍
+**剥离**：兜帽、小岛站姿、垂直长水流、单瓶倒池、双域站姿（暂时）
 
 ```
 A symbolic allegorical book-plate illustration for a tarot card, not
 a portrait — a stylized archetypal figure rendered in the manner of
-a 19th-century book engraving. The central subject of the image is
-TWO simple ceramic jugs being held by a standing robed figure, one
-jug held UP and tilted in her right hand at shoulder height, the
-other jug held LOW in her left hand at waist height. A continuous
-thin amber stream of water flows from the mouth of the upper jug
-DOWN THROUGH THE AIR into the mouth of the lower jug — this
-flowing stream between the two vessels is the anchoring structural
-element of the whole composition, occupying the vertical center of
-the frame. The stream catches warm light and is the ONLY warm
-color in the image.
-The figure stands upright at the edge of a still shallow pond:
-her LEFT foot rests firmly on dry stone at the water's edge, her
-RIGHT foot is submerged ankle-deep in the still pond water. This
-dual-realm stance (one foot on land, one in water) is a secondary
-but essential gesture.
-The figure's head is BARE — NO hood, NO hood pulled up, hair loose
-or simply gathered. Her face is clearly visible in three-quarter
+a 19th-century book engraving. The single defining gesture of this
+image is this: a standing robed figure holds two simple ceramic
+jugs CLOSE TOGETHER at chest height, one in each hand. Both jugs
+are at roughly the same height and positioned side by side, almost
+touching each other, held in front of her chest. Her right jug is
+tilted gently so its mouth pours into the mouth of her left jug,
+which is held upright and slightly lower to receive. A short
+continuous amber stream — NO MORE than a hand-span long — flows
+from the tilted jug DIRECTLY into the receiving jug. The stream
+is brief and horizontal, not a long vertical waterfall; it exists
+only in the small space between the two vessel mouths. The stream
+catches warm light and is the ONLY warm color in the image.
+The figure's head is BARE — NO hood, NO veil over head, hair
+simply gathered. Her face is clearly visible in three-quarter
 view, serene and composed, drawn in the simplified stylized manner
 of an old printed engraving — not a realistic portrait. She wears
-flowing classical robes with sculptural drapery.
-Background: a few sparse reeds along the pond's edge, soft ink-wash
-distance behind, fading to cream paper at the edges. Composition
-centered, figure vertical, the amber water stream between the two
-jugs forms the strong vertical axis of the image.
+flowing classical robes with sculptural drapery. She stands upright
+on simple flat ground.
+Background: plain dark ink-wash empty space behind her, a few
+sparse grasses at her feet, fading to cream paper at the edges —
+NO pond, NO water below, NO rocks, NO stream falling to the
+ground. Composition centered, figure vertical, the two jugs and
+the brief stream between them anchor the chest-level middle of
+the image.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -724,12 +724,15 @@ aura, light ring, radiant circle, occult symbols, runes, galaxy,
 starry sky, lens flare, angel, wings, forehead crown, background sun,
 flower mosaics, realistic portrait, portrait of a person, specific
 facial features, historical figure, hooded figure, hood pulled up,
-face hidden in hood, monk, lantern on chain, lamps hanging from hands,
-single jug pouring into pond, figure standing on a small island stone,
+face hidden in hood, veil over face, monk, lantern on chain, lamps
+hanging from hands, single jug pouring into pond, figure standing on
+a small island stone, long vertical waterfall, stream falling to
+ground, stream falling past lower jug, stream going past the vessel,
+jugs at different heights, one jug at shoulder one at waist,
 deckle edge, torn paper border, rough paper edges, vintage paper
 frame, aged paper border, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 250
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 200
 ```
 ---
 
