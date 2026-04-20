@@ -610,45 +610,55 @@ aged paper border, irregular frame, uneven edges
 
 **原型**：倒置的视角——主动选择的悬挂、静观、脱离常规时空。
 
-**v2.2 update (2026-04-20)**：v2.1 倒置过来了 ✓ 但出了新问题——人物被画成**裹尸布缠身的干尸**，狰狞、死寂、阴森；两腿平行直挂（没 figure-4）；文字水印涌出。根因：①"robe bunches around chest/shoulders" MJ 执行成裹尸布；②兜帽 + 倒置 + 束腰 + 枯树 = 哥特绞刑视觉 combo；③Hermit sref 的厚重阴影加重死寂感；④情绪基调没先写清楚——MJ 默认走向恐怖解读。v2.2：①**情绪基调前置**（serene / alive / meditative）；②**砍掉兜帽**，露脸且安详；③衣着改简洁 tunic + 裤，自然下垂不 bunch；④figure-4 更强硬（两腿必须成可见 4 字形）；⑤列举所有可能的文字形式到负向里。
+**v2.3 update (2026-04-20)**：v2.2 修好了裹尸布问题 ✓ 但出了**人体结构错乱**——脸朝左、脚尖朝右，身体扭曲违反解剖学。同时 "A" 字母水印继续出现（v2.2 负向只堵了罗马数字和 Hanged/Man 词）。根因：①缺**视角锚点**——prompt 里 "face down"、"feet up"、"left leg straight"、"right leg bent"、"hair falls" 一堆独立方位指令，MJ 没拿到统一身体朝向，把不同参考视图拼到一起；②字母 A 是 MJ 书卷风常带的 "Plate A" / 签名 A 水印，单独穷举。v2.3：①**前置视角锚点**（"viewed from the front, chest facing the viewer directly, front view"），后续所有方位都从这个参考框架描述；②穷举所有 26 字母到负向；③补充 "anatomically natural, body in one consistent front view"。
 
-**保留**：倒置坐标、绑脚的绳、tree branch、amber 落叶、figure-4
-**剥离**：兜帽、bunched robe（裹尸布成因）、恐怖读法、水印文字
+**保留**：v2.2 的情绪基调 + 露脸 + 简洁衣着 + figure-4 + amber 落叶
+**剥离**：多视角拼接的错乱解剖、字母水印
 
 ```
 A quiet illustration for a tarot card: a serene living human figure
 hangs INVERTED and PEACEFUL in mid-air, as if floating in restful
 meditation — this is a card about contemplation, NOT an execution,
-NOT a corpse. The figure's body is upside down: face pointing DOWN
-toward the bottom of the picture frame, feet pointing UP toward
-the top of the picture frame. A thick horizontal bare tree branch
-runs across the upper edge of the frame. The figure's LEFT ankle
-is tied by a simple rope to the underside of the branch; the left
-leg extends straight UP from the figure's hip to the branch. The
-RIGHT leg is bent sharply at the knee (roughly 90 degrees), with
-the right foot hooked behind the left thigh. The two legs together
-form a clearly visible "4" shape — this figure-4 leg pose is a
-defining feature and MUST be clearly readable. The figure's arms
-are folded behind the back at the waist, elbows projecting outward
-to the sides.
-The figure wears simple clean clothing: a plain fitted long tunic
-and loose trousers, everything drawn with light natural fabric that
-hangs smoothly downward (toward the figure's head) — the clothing
-is NEAT and NATURAL, NOT wrapped, NOT bunched into a shroud, NOT
-bandaged, NOT like a mummy. The figure's head is BARE — NO hood,
-hair falls loosely toward the bottom of the frame with gravity.
-The face, at the bottom of the frame, is clearly visible: eyes
-half-closed or softly shut, expression calmly meditative, almost
-smiling — a living person resting peacefully, NOT dead, NOT in
-pain, NOT strangled, NOT decaying.
-Beside the figure, in mid-air near the hands, a single small
-bright amber autumn leaf drifts in mid-descent — warm amber orange
-against the cream paper, clearly a WARM ACCENT, the ONLY warm
-color in the whole image. Background: faint ink-wash suggestion
-of more bare tree shapes, fading to cream paper. Composition
-centered, the figure occupies the vertical center of the frame
-and takes up roughly 70% of the frame height, branch runs across
-the top, amber leaf floats near the figure's hands area.
+NOT a corpse.
+
+VIEWPOINT — this is the single most important framing instruction:
+the figure is viewed from the FRONT, with the figure's CHEST FACING
+THE VIEWER DIRECTLY. The entire body is in one consistent front
+view — anatomically natural, no impossible twist, no mismatched
+body parts, head and feet belong to the same front-facing body.
+
+ORIENTATION — the figure is upside down: the HEAD is at the
+BOTTOM of the picture frame, the FEET are at the TOP of the
+picture frame. Hair falls downward with gravity toward the bottom
+of the frame. The face looks gently toward the viewer.
+
+POSE — a thick horizontal bare tree branch runs across the upper
+edge of the frame. The figure's LEFT ankle is tied by a simple
+rope to the underside of the branch; the left leg extends straight
+upward (toward the top of the frame) from hip to branch. The right
+leg is bent sharply at the knee, with the right foot crossed behind
+the left calf. The two legs together form a clearly visible "4"
+shape when seen from this front view. Both feet belong to the same
+front-facing body — the feet and the face are on the same side of
+the body (the viewer's side). The figure's arms are folded behind
+the back at the waist, elbows projecting outward to the sides.
+
+CLOTHING — a plain fitted long tunic and loose trousers, light
+natural fabric hanging smoothly downward (toward the head) —
+clothing is NEAT and NATURAL, NOT wrapped, NOT bunched into a
+shroud, NOT bandaged, NOT like a mummy. The head is BARE — NO
+hood, NO cowl. Face clearly visible: eyes half-closed or softly
+shut, expression calmly meditative, almost smiling — a living
+person resting peacefully.
+
+ACCENT — beside the figure in mid-air, a single small bright
+amber autumn leaf drifts in mid-descent — warm amber orange, the
+ONLY warm color in the image. Background: faint ink-wash
+suggestion of more bare tree shapes, fading to cream paper.
+Composition centered, the figure occupies the vertical center
+of the frame and takes up roughly 70% of the frame height, branch
+runs across the top, amber leaf floats near the figure's hands
+area.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -676,9 +686,19 @@ normal orientation, figure cropped at edges, tiny figure in corner,
 Roman numerals, Roman numeral I, Roman numeral II, Roman numeral III,
 Roman numeral IV, Roman numeral V, Roman numeral VI, Roman numeral
 VII, Roman numeral VIII, Roman numeral IX, Roman numeral X, Roman
-numeral XII, the letters XII, card name at bottom, text label at
-bottom, the word hanged, the word man, any letters, any numbers,
-any printed text, any typography, signature, watermark, card caption,
+numeral XII, the letters XII, the letter A, the letter B, the letter
+C, the letter D, the letter E, the letter F, the letter G, the
+letter H, the letter I, the letter J, the letter K, the letter L,
+the letter M, the letter N, the letter O, the letter P, the letter
+Q, the letter R, the letter S, the letter T, the letter U, the
+letter V, the letter W, the letter X, the letter Y, the letter Z,
+single letter in corner, "Plate A" label, plate number, figure
+caption, card name at bottom, text label at bottom, the word hanged,
+the word man, any letters, any numbers, any printed text, any
+typography, signature, watermark, card caption, anatomy errors,
+twisted body, impossible pose, feet facing opposite direction from
+face, mismatched body parts, body split between two viewpoints,
+face in one direction feet in another, broken human anatomy,
 deckle edge, torn paper border, rough paper edges, vintage paper
 frame, aged paper border, irregular frame, uneven edges
 
