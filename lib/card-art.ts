@@ -18,12 +18,20 @@ const LUNA_ART: ReadonlySet<string> = new Set([
   "hierophant",     // V — 2026-04-19 (v2.5 face-visible + head marker)
   "lovers",         // VI — 2026-04-19 (v2.3 explicit m+f)
   "empress",        // III — 2026-04-19
-  "emperor",        // IV — 2026-04-19
+  "emperor",        // IV — 2026-04-19 (v2.9 + v3 touchup 2026-04-20)
   "chariot",        // VII — 2026-04-19
   "strength",       // VIII — 2026-04-19
   "justice",        // XI — 2026-04-19
   "death",          // XIII — 2026-04-19
   "devil",          // XV — 2026-04-19
+  "wheel",          // X — 2026-04-20
+  "hanged",         // XII — 2026-04-20
+  "temperance",     // XIV — 2026-04-20
+  "tower",          // XVI — 2026-04-20
+  "star",           // XVII — 2026-04-20
+  "sun",            // XIX — 2026-04-20
+  "judgement",      // XX — 2026-04-20
+  "world",          // XXI — 2026-04-20
 ]);
 
 /** Readonly view for /art-preview to iterate over. */

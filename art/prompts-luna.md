@@ -505,22 +505,34 @@ irregular frame, uneven edges
 
 **原型**：不可抗的循环——非人格的运转、起落、时间之轮。
 
-**保留**：庞大的轮（古老、沉重、有 presence）、明暗对立的两侧（一半光一半影）、轮上刻有简单的辐条或符号
-**剥离**：希伯来字母、四生物角标、斯芬克斯、jackal、serpent
+**v2.1 update (2026-04-20)**：v2 跑出来 MJ 把 "wheel" 全读成 "stone archway / portal / moongate"——空心石环站在山上，像门不像轮。原因：①"wheel" 太抽象、没具体视觉参考；②"standing upright on a hillside" + "monumental stone" → 石阵 / 纪念门；③"inscription" 让环内出现"门内发光"。v2.1 三处修：①引入具体参考 **"like a giant ancient millwheel or wooden cartwheel"**；②写死结构 **轮缘 + 中心轮毂 + 8 根实心辐条**（不是抽象的 "radial spokes"）；③轮子 **架在短石轴上或斜靠木支架**（不是站地上），打破 portal 视觉；④砍掉 inscription。光暗二元保留。
+
+**保留**：庞大的轮（古老、沉重）、明显的轮毂 + 辐条 + 轮缘、明暗对立的两侧、底部小见证者
+**剥离**：inscription、石门 / portal 暗示、空心石环、站立地面的纪念碑形
 
 ```
-A quiet illustration for a tarot card: a large ancient stone wheel,
-monumental and worn, standing upright on a bare windswept hillside.
-The wheel is etched with simple radial spokes and a single faint
-inscription (not legible, just suggested). One half of the wheel is
-bathed in a faint amber glow — as if from a hidden light source
-behind — while the other half falls into ink-wash shadow, creating
-a sharp duality of light and dark across its surface. In the far
-distance below, a very small hooded figure stands at the base of
-the hill, watching the wheel; the figure is tiny, the wheel
-dominates. Background: sparse grass, thin horizon line, fading to
-cream paper. Composition: wheel center-upper occupying 60% of the
-frame, figure lower center very small, strong vertical axis.
+A quiet illustration for a tarot card: an enormous ancient weathered
+wooden wheel — LIKE A GIANT MILLWHEEL OR OLD CARTWHEEL, thick
+wooden construction, clearly a functional wheel and NOT a stone
+archway or gate. The wheel has a thick solid circular RIM at its
+outer edge, a solid central circular HUB at its axis, and EIGHT
+thick wooden SPOKES radiating from the hub outward to the rim like
+the spokes of a cartwheel. The wheel is set vertically in the
+landscape, its axle resting on a short stone support or wooden
+trestle at its base — the wheel is raised slightly off the ground,
+clearly a wheel on an axle, NOT a standing stone monument. One
+half of the wheel (left side) is bathed in a warm amber glow as if
+caught by hidden lantern-light from behind — the ONLY warm color
+in the image. The other half (right side) falls into deep ink-wash
+shadow, creating a sharp duality of light and dark split down the
+wheel's vertical center. The wheel's surface is bare — no text, no
+letters, no carved inscriptions, no symbols. In the far distance
+below, a very small hooded figure stands on sparse grass at the
+base of the slope, watching the wheel; the figure is tiny,
+occupying less than 8% of the frame height. Background: bare
+windswept ground, thin ink-wash horizon, fading to cream paper.
+Composition: wheel dominates the upper two-thirds of the frame,
+figure small in the lower third, strong vertical axis.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -535,10 +547,14 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, sphinx, serpent, jackal, winged
 creatures in corners, Hebrew letters, zodiac signs, tarot letters,
+carved inscription, carved text, engraved symbols on rim, stone
+archway, stone arch, stone gate, moongate, stargate, portal, doorway,
+gateway, ring of stones, hollow stone ring, standing stone monument,
+dolmen, henge, opening in stone, stone portal with light inside,
 deckle edge, torn paper border, rough paper edges, vintage paper
 frame, aged paper border, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 400
 ```
 
 ---
@@ -594,21 +610,61 @@ aged paper border, irregular frame, uneven edges
 
 **原型**：倒置的视角——主动选择的悬挂、静观、脱离常规时空。
 
-**保留**：倒挂的姿态、绑脚的绳、松弛的手臂（放下、放弃挣扎）、T 形木
-**剥离**：头部光环（§5 禁）、金色装饰
+**v2.3 update (2026-04-20)**：v2.2 修好了裹尸布问题 ✓ 但出了**人体结构错乱**——脸朝左、脚尖朝右，身体扭曲违反解剖学。同时 "A" 字母水印继续出现（v2.2 负向只堵了罗马数字和 Hanged/Man 词）。根因：①缺**视角锚点**——prompt 里 "face down"、"feet up"、"left leg straight"、"right leg bent"、"hair falls" 一堆独立方位指令，MJ 没拿到统一身体朝向，把不同参考视图拼到一起；②字母 A 是 MJ 书卷风常带的 "Plate A" / 签名 A 水印，单独穷举。v2.3：①**前置视角锚点**（"viewed from the front, chest facing the viewer directly, front view"），后续所有方位都从这个参考框架描述；②穷举所有 26 字母到负向；③补充 "anatomically natural, body in one consistent front view"。
+
+**保留**：v2.2 的情绪基调 + 露脸 + 简洁衣着 + figure-4 + amber 落叶
+**剥离**：多视角拼接的错乱解剖、字母水印
 
 ```
-A quiet illustration for a tarot card: a hooded figure suspended
-upside down from a horizontal tree branch by one foot, the other leg
-bent loosely behind the straight one to form a soft figure-four
-shape. The figure's arms hang relaxed, slightly crossed at the chest
-— deliberately NOT struggling. Cloak and hood fall downward with
-gravity. Face is hidden in the hood's deep shadow. The tree branch
-above is bare, drawn in confident ink wash, just two or three
-secondary twigs visible. A single amber leaf drifts mid-air beside
-the figure, frozen in descent — the only warm accent. Background:
-faint suggestion of more bare tree shapes, fading to cream paper.
-Composition centered, figure forms a strong vertical inverted line.
+A quiet illustration for a tarot card: a serene living human figure
+hangs INVERTED and PEACEFUL in mid-air, as if floating in restful
+meditation — this is a card about contemplation, NOT an execution,
+NOT a corpse.
+
+VIEWPOINT — this is the single most important framing instruction:
+the figure is viewed from the FRONT, with the figure's CHEST FACING
+THE VIEWER DIRECTLY. The entire body is in one consistent front
+view — anatomically natural, no impossible twist, no mismatched
+body parts, head and feet belong to the same front-facing body.
+
+ORIENTATION — the figure is upside down: the HEAD is at the
+BOTTOM of the picture frame, the FEET are at the TOP of the
+picture frame. Hair falls downward with gravity toward the bottom
+of the frame. The face looks gently toward the viewer.
+
+POSE — a thick horizontal bare tree branch runs across the upper
+edge of the frame. The figure's LEFT ankle is tied by a simple
+rope to the underside of the branch; the left leg extends straight
+upward (toward the top of the frame) from hip to branch. The right
+leg is bent sharply at the knee, with the right foot crossed behind
+the left calf. The two legs together form a clearly visible "4"
+shape when seen from this front view. Both feet belong to the same
+front-facing body — the feet and the face are on the same side of
+the body (the viewer's side). The figure's arms are folded behind
+the back at the waist, elbows projecting outward to the sides.
+
+CLOTHING — a plain fitted long tunic and loose trousers, light
+natural fabric hanging smoothly downward (toward the head) —
+clothing is NEAT and NATURAL, NOT wrapped, NOT bunched into a
+shroud, NOT bandaged, NOT like a mummy. The head is BARE — NO
+hood, NO cowl. Face clearly visible: eyes half-closed or softly
+shut, expression calmly meditative, almost smiling — a living
+person resting peacefully.
+
+ACCENT — beside the figure in mid-air, a single small bright
+amber autumn leaf drifts in mid-descent — warm amber orange, the
+ONLY warm color in the image. Background: faint ink-wash
+suggestion of more bare tree shapes, fading to cream paper.
+Composition centered, the figure occupies the vertical center
+of the frame and takes up roughly 70% of the frame height, branch
+runs across the top, amber leaf floats near the figure's hands
+area.
+
+STRICT — the entire image must contain ZERO letters, ZERO
+characters, ZERO numbers, ZERO written symbols anywhere in the
+frame. No alphabet characters of any kind. No captions, no labels,
+no signatures, no page numbers, no plate marks, no Roman numerals,
+no Arabic numerals. The picture is pure illustration only.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -621,11 +677,29 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo around head, occult
-symbols, runes, galaxy, starry sky, lens flare, golden halo, deckle
-edge, torn paper border, rough paper edges, vintage paper frame,
-aged paper border, irregular frame, uneven edges
+symbols, runes, galaxy, starry sky, lens flare, golden halo,
+right-side-up figure, upright figure, figure sitting normally,
+figure standing, figure in upright orientation, execution scene,
+noose around neck, gallows, hanged by the neck, strangled, face
+twisted in pain, dead body, corpse, mummy, mummified figure, body
+wrapped in bandages, wrapped in cloth shroud, bandaged figure,
+cocooned figure, burial shroud, decaying flesh, skeletal figure,
+gothic horror, hooded figure, hood over head, cowl, robe bunched
+around shoulders, cloth wrapping the torso, both legs dangling
+straight down, parallel legs, legs swinging, legs without figure-4,
+head at top of frame, feet at bottom of frame, body hanging in
+normal orientation, figure cropped at edges, tiny figure in corner,
+text, letters, numbers, characters, typography, captions, labels,
+signatures, watermarks, page numbers, plate marks, Roman numerals,
+Arabic numerals, written words, inscriptions, any written symbol,
+anatomy errors,
+twisted body, impossible pose, feet facing opposite direction from
+face, mismatched body parts, body split between two viewpoints,
+face in one direction feet in another, broken human anatomy,
+deckle edge, torn paper border, rough paper edges, vintage paper
+frame, aged paper border, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
 ```
 
 ---
@@ -676,28 +750,38 @@ frame, aged paper border, irregular frame, uneven edges
 
 **原型**：调配、回流——两股力量的安静融合；**介于两界**的桥梁。
 
-**v2.5 update (2026-04-19)**：v2 漏了"一脚水中一脚岸上"这个 dual-realm bridge——这是 Temperance 的核心 insight（融合两界）。v2.5 加回来。
+**v2.7 update (2026-04-20)**：v2.6 两罐高度差太大（肩 vs 腰），MJ 读成"上罐倒水到地，下罐只是手上另拎着的道具"，水流不在两罐之间。兜帽 + 小岛站姿还是顶不住 Hermit anchor。v2.7 做两个决断：①**两罐改为同高、几乎相挨**（经典 Waite Temperance 姿势：两杯在胸前对接，短距离水流）②**暂时放弃双域站姿**——这个次要 gesture 在分散 MJ 注意力；先把核心的"罐间水流"画对，双域以后有空间再加回。sw 再降到 200。
 
-**保留**：两个容器之间的水流（必留）+ **一脚在水、一脚在岸**（dual-realm bridge）+ 古典袍 + 露脸
-**剥离**：天使翅膀、额头金冠、背景太阳、马赛克花丛
+**保留**：两罐 + 短距离罐间水流（唯一核心）、露脸、古典袍
+**剥离**：兜帽、小岛站姿、垂直长水流、单瓶倒池、双域站姿（暂时）
 
 ```
 A symbolic allegorical book-plate illustration for a tarot card, not
 a portrait — a stylized archetypal figure rendered in the manner of
-a 19th-century book engraving. A robed figure stands upright beside
-the edge of a still shallow pond — one foot rests firmly on a stone
-at the water's edge, the other foot steps into the shallow water,
-submerged to the ankle. This dual-realm stance (one foot on land,
-one in water) is the key gesture of this card. In each hand, a
-simple ceramic vessel; water flows in a thin steady stream from the
-raised vessel into the lower one. The stream catches a single amber
-glint as it falls — the only warm accent. The figure's face is
-visible — calm and composed, features stylized in the manner of an
-old engraving, not a realistic portrait. The figure wears flowing
-classical robes. Behind, a faint path leads away into soft ink-wash
-distance. Background: a few sparse reeds along the pond's edge,
-fading to cream paper. Composition centered, figure vertical,
-water stream anchors the middle.
+a 19th-century book engraving. The single defining gesture of this
+image is this: a standing robed figure holds two simple ceramic
+jugs CLOSE TOGETHER at chest height, one in each hand. Both jugs
+are at roughly the same height and positioned side by side, almost
+touching each other, held in front of her chest. Her right jug is
+tilted gently so its mouth pours into the mouth of her left jug,
+which is held upright and slightly lower to receive. A short
+continuous amber stream — NO MORE than a hand-span long — flows
+from the tilted jug DIRECTLY into the receiving jug. The stream
+is brief and horizontal, not a long vertical waterfall; it exists
+only in the small space between the two vessel mouths. The stream
+catches warm light and is the ONLY warm color in the image.
+The figure's head is BARE — NO hood, NO veil over head, hair
+simply gathered. Her face is clearly visible in three-quarter
+view, serene and composed, drawn in the simplified stylized manner
+of an old printed engraving — not a realistic portrait. She wears
+flowing classical robes with sculptural drapery. She stands upright
+on simple flat ground.
+Background: plain dark ink-wash empty space behind her, a few
+sparse grasses at her feet, fading to cream paper at the edges —
+NO pond, NO water below, NO rocks, NO stream falling to the
+ground. Composition centered, figure vertical, the two jugs and
+the brief stream between them anchor the chest-level middle of
+the image.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -709,14 +793,20 @@ engraving feel. At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, angel, wings, forehead crown,
-background sun, flower mosaics, realistic portrait, portrait of a
-person, specific facial features, historical figure, deckle edge,
-torn paper border, rough paper edges, vintage paper frame, aged
-paper border, irregular frame, uneven edges
+anime, 3D render, photorealistic, glowing halo, halo behind head,
+aura, light ring, radiant circle, occult symbols, runes, galaxy,
+starry sky, lens flare, angel, wings, forehead crown, background sun,
+flower mosaics, realistic portrait, portrait of a person, specific
+facial features, historical figure, hooded figure, hood pulled up,
+face hidden in hood, veil over face, monk, lantern on chain, lamps
+hanging from hands, single jug pouring into pond, figure standing on
+a small island stone, long vertical waterfall, stream falling to
+ground, stream falling past lower jug, stream going past the vessel,
+jugs at different heights, one jug at shoulder one at waist,
+deckle edge, torn paper border, rough paper edges, vintage paper
+frame, aged paper border, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 300
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 200
 ```
 ---
 
@@ -867,8 +957,10 @@ paper frame, aged paper border, irregular frame, uneven edges
 
 **原型**：简单的喜悦、通透的孩童心、被照亮的一日。
 
-**保留**：孩童 / 少年形象（不是大人）、下方某种生机（简单向日葵 / 野花）、**简洁的太阳圆盘**（不是拟人脸）
-**剥离**：白马、孩子裸体、太阳有脸、四朵对称向日葵、红色飘扬旌旗
+**v2.12 update (2026-04-20)**：v2 "plain amber disc, NO rays" → MJ 画成饼。古罗马 Sol Invictus 的经典形象是**放射冠**：圆盘中心 + 向外辐射的**直线光芒**（不是光晕、不是面部）。v2.12 加回光芒但严格约束成"古典雕刻式的直线放射"，仍然拒绝太阳脸。
+
+**保留**：孩童 / 少年形象、下方野花、**Sol Invictus 放射冠式太阳**（disc + 直线 rays）
+**剥离**：白马、孩子裸体、太阳有脸、四朵对称向日葵、红色飘扬旌旗、pancake disc
 
 ```
 A quiet illustration for a tarot card: a small child or young figure
@@ -876,9 +968,15 @@ in a simple light robe standing in the center of a wide open field,
 arms slightly raised or outstretched, face turned up toward the sky
 with a soft smile. Below the child, a few simple wildflowers grow —
 drawn lightly, suggestion only, not a literal sunflower wall. Above,
-in the upper center of the sky, a plain amber sun disc hangs — a
-simple warm circle, NO face drawn on it, NO literal rays emanating,
-just a warm disc of light. It is the only warm color in the image.
+in the upper center of the sky, a classical Sol Invictus radiate
+sun — a warm amber disc at the center with straight engraved rays
+emanating outward in all directions like a Roman radiate crown.
+The rays are CLEAN STRAIGHT LINES of varying length, drawn in the
+stylized manner of a 19th-century book engraving or an ancient
+Roman coin relief — NOT soft glow, NOT gradient aura, NOT literal
+flames. The sun bears NO face, NO features — it is a symbolic
+radiate disc, like the sun on an antique Roman coin. The sun is
+the only warm color in the image.
 Background: tall sparse grasses, ink-wash distant horizon, fading to
 cream paper. Composition: sun upper third, child lower center, open
 field between them.
@@ -895,7 +993,9 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
 anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, sun with face, anthropomorphic sun,
-four sunflower wall, horse, unclothed subject, red flag, crown of flowers,
+smiling sun, sun god portrait, four sunflower wall, horse, unclothed
+subject, red flag, crown of flowers, flat disc, featureless pancake sun,
+soft glowing aura around sun, gradient sunburst, fire rays, flame rays,
 deckle edge, torn paper border, rough paper edges, vintage paper
 frame, aged paper border, irregular frame, uneven edges
 
