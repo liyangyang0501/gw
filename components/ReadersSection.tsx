@@ -19,8 +19,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { useLocale } from "./LocaleProvider";
 import { track } from "@/lib/analytics";
 
-// Swap to "/readers/luna.png" once the painted portrait ships.
-const LUNA_PORTRAIT_SRC: string | null = null;
+const LUNA_PORTRAIT_SRC: string | null = "/readers/luna.png";
 // Kai stays silhouette until his rollout.
 const KAI_PORTRAIT_SRC: string | null = null;
 
