@@ -203,9 +203,9 @@ function LunaPanel() {
         </div>
       </div>
 
-      {/* Right: portrait */}
+      {/* Right: portrait — aspect matches source 9:16 so full body shows */}
       <div
-        className="relative rounded-[3px] overflow-hidden order-1 md:order-2 aspect-[3/4] md:aspect-auto md:min-h-[520px]"
+        className="relative rounded-[3px] overflow-hidden order-1 md:order-2 aspect-[9/16] md:aspect-auto md:min-h-[640px]"
         style={{
           background: "oklch(12% 0.008 45)",
           border: "1px solid var(--color-line)",
@@ -249,9 +249,9 @@ function KaiPanel() {
         </p>
       </div>
 
-      {/* Right: silhouette */}
+      {/* Right: silhouette — same aspect as Luna for layout consistency */}
       <div
-        className="relative rounded-[3px] overflow-hidden order-1 md:order-2 aspect-[3/4] md:aspect-auto md:min-h-[520px]"
+        className="relative rounded-[3px] overflow-hidden order-1 md:order-2 aspect-[9/16] md:aspect-auto md:min-h-[640px]"
         style={{
           background: "oklch(12% 0.008 45)",
           border: "1px solid var(--color-line)",
