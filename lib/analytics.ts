@@ -99,6 +99,10 @@ export type EventMap = {
   push_permission_denied: {};
   push_subscribed: { locale: Locale };
   push_unsubscribed: {};
+
+  // Reader character drawer (Luna / Kai intro on landing)
+  reader_drawer_opened: { reader: "luna" | "kai" };
+  reader_drawer_closed: { reader: "luna" | "kai" };
 };
 
 export type EventName = keyof EventMap;

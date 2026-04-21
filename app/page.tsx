@@ -6,6 +6,7 @@ import { Wordmark } from "@/components/Wordmark";
 import { TarotCard } from "@/components/TarotCard";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { UserMenu } from "@/components/UserMenu";
+import { ReadersSection } from "@/components/ReadersSection";
 import { useLocale } from "@/components/LocaleProvider";
 import { CARDS, cardName } from "@/lib/tarot";
 import type { TKey } from "@/lib/i18n";
@@ -104,6 +105,9 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* READERS — Luna + Kai character intros (drawer pattern). */}
+        <ReadersSection />
 
         {/* TONIGHT'S CARD — visual teaser; the real daily lives at /daily. */}
         <section className="px-5 py-14 mx-auto max-w-[680px]">
