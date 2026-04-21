@@ -280,7 +280,14 @@ export default function ChatPage() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
+                  // Enter to send, Shift+Enter for newline. isComposing
+                  // guards against IME candidates (pinyin, etc.) — hitting
+                  // Enter to pick a Chinese character mustn't submit.
+                  if (
+                    e.key === "Enter" &&
+                    !e.shiftKey &&
+                    !e.nativeEvent.isComposing
+                  ) {
                     e.preventDefault();
                     void onSend();
                   }
@@ -291,14 +298,14 @@ export default function ChatPage() {
                 disabled={streaming}
               />
               <div className="mt-3 flex items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => void onSend()}
-                  disabled={!input.trim() || streaming}
-                  className="btn-ghost disabled:opacity-40 disabled:cursor-not-allowed"
+                {/* Secondary actions on the left, primary Send on the
+                    right — right-handed users hit Send without crossing. */}
+                <Link
+                  href="/"
+                  className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors"
                 >
-                  {t("chat.send")}
-                </button>
+                  {t("chat.back")}
+                </Link>
                 {ui.history.length > 0 && (
                   <button
                     type="button"
@@ -309,12 +316,14 @@ export default function ChatPage() {
                     {t("chat.clear")}
                   </button>
                 )}
-                <Link
-                  href="/"
-                  className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors ml-auto"
+                <button
+                  type="button"
+                  onClick={() => void onSend()}
+                  disabled={!input.trim() || streaming}
+                  className="btn-ghost disabled:opacity-40 disabled:cursor-not-allowed ml-auto"
                 >
-                  {t("chat.back")}
-                </Link>
+                  {t("chat.send")}
+                </button>
               </div>
             </div>
           </>
