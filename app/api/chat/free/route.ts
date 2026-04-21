@@ -16,7 +16,14 @@ import {
 import { hasChatQuota, isOwnerEmail } from "@/lib/db/quota";
 
 const MAX_USER_MESSAGE_CHARS = 2000;
-const CHAT_MAX_OUTPUT_TOKENS = 300;
+// Cap is generous on purpose. Luna's chat system prompt already tells
+// her to keep replies short (30-80 Chinese chars typical), so most
+// responses land well under this — raising the cap doesn't make her
+// verbose. But when the user steers her into a reading continuation
+// ("继续说说刚才没说完的") she legitimately needs the room. The old 300
+// cap cut those mid-sentence; 600 matches the reading route's 800
+// ceiling roughly and gives her enough rope without blowing budget.
+const CHAT_MAX_OUTPUT_TOKENS = 600;
 
 export const runtime = "nodejs";
 // Extend Vercel's default 10s serverless timeout for the LLM stream.
