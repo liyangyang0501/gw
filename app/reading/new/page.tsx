@@ -278,6 +278,7 @@ export default function NewReading() {
               onBegin={handleBegin}
               textareaRef={textareaRef}
               readingsUsed={readingsUsed}
+              isOwner={user ? isOwnerEmail(user.email) : false}
             />
           )}
 
@@ -331,6 +332,7 @@ function ComposeView({
   onBegin,
   textareaRef,
   readingsUsed,
+  isOwner,
 }: {
   question: string;
   setQuestion: (v: string) => void;
@@ -338,6 +340,7 @@ function ComposeView({
   onBegin: () => void;
   textareaRef: React.RefObject<HTMLTextAreaElement | null>;
   readingsUsed: number | null;
+  isOwner: boolean;
 }) {
   const { t } = useLocale();
   const examples = useMemo(
@@ -346,10 +349,13 @@ function ComposeView({
   );
   // Derive a friendly "X/3 left" string. On the last one (remaining=1) we
   // swap in a heavier nudge — scarcity makes the single remaining draw
-  // feel like it's worth holding.
+  // feel like it's worth holding. Owners bypass the quota entirely, so
+  // we don't show a counter for them — it would just say "0/3" forever
+  // even though every attempt works.
   const remaining = readingsUsed === null ? null : Math.max(0, READING_DAILY_LIMIT - readingsUsed);
-  const counterText =
-    remaining === null
+  const counterText = isOwner
+    ? null
+    : remaining === null
       ? null
       : remaining === 1
         ? t("quota.reading.last")
