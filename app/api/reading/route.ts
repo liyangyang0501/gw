@@ -12,6 +12,11 @@ import {
 import { hasReadingQuota, isOwnerEmail } from "@/lib/db/quota";
 
 export const runtime = "nodejs";
+// Vercel's default serverless timeout is 10s — too tight for LiteLLM's
+// time-to-first-token on longer prompts. Extend to 60s (the Hobby-plan
+// ceiling; Pro goes up to 300) so a slow first token doesn't kill the
+// stream before Luna has said anything.
+export const maxDuration = 60;
 
 const MAX_QUESTION_CHARS = 1000;
 const READING_MAX_OUTPUT_TOKENS = 800;

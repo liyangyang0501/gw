@@ -19,6 +19,10 @@ const MAX_USER_MESSAGE_CHARS = 2000;
 const CHAT_MAX_OUTPUT_TOKENS = 300;
 
 export const runtime = "nodejs";
+// Extend Vercel's default 10s serverless timeout for the LLM stream.
+// Matches /api/reading — LiteLLM's first token can take 10-20s under
+// load; anything less and the stream dies before the reply begins.
+export const maxDuration = 60;
 
 type Body = {
   locale?: Locale;
