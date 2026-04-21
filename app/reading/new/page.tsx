@@ -407,6 +407,22 @@ function ComposeView({
         ref={textareaRef}
         value={question}
         onChange={(e) => setQuestion(e.target.value)}
+        onKeyDown={(e) => {
+          // Enter submits (matches /chat + modern messaging apps).
+          // Shift+Enter and the IME composition state still let users
+          // type newlines / commit Chinese input without accidentally
+          // firing the reading. `isComposing` guards against
+          // finalizing pinyin/IME candidates triggering submit.
+          if (
+            e.key === "Enter" &&
+            !e.shiftKey &&
+            !e.nativeEvent.isComposing &&
+            canSubmit
+          ) {
+            e.preventDefault();
+            onBegin();
+          }
+        }}
         placeholder={t("compose.placeholder")}
         className="journal-input"
         rows={5}
@@ -435,12 +451,16 @@ function ComposeView({
       </div>
 
       <div className="mt-10 flex items-center gap-4 flex-wrap">
-        <button onClick={onBegin} disabled={!canSubmit} className="btn-ink">
-          {t("compose.cta")}
-        </button>
         <span className="font-label text-[10px] text-[var(--color-paper-faint)]">
           {t("compose.ppp")}
         </span>
+        <button
+          onClick={onBegin}
+          disabled={!canSubmit}
+          className="btn-ink ml-auto"
+        >
+          {t("compose.cta")}
+        </button>
       </div>
     </motion.div>
   );
