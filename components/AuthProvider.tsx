@@ -118,24 +118,40 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const trimmed = email.trim();
       if (!trimmed) return { error: "email required" };
 
-      // If the user is currently anonymous, updateUser links the email to
-      // the existing anonymous account — their historical readings carry
-      // over. If they aren't anonymous, this is a normal magic-link sign-in.
+      const redirectTo =
+        typeof window !== "undefined"
+          ? `${window.location.origin}/auth/callback`
+          : undefined;
+
+      // If the user is currently anonymous, try to link the email to the
+      // existing anonymous account first — that way their in-flight
+      // readings carry over. If the email is already registered to
+      // another (non-anonymous) account, updateUser fails; fall back to
+      // a normal magic-link sign-in so the user lands back in their
+      // original account instead of getting a blanket "try again" error.
       const isAnon = session?.user?.is_anonymous === true;
 
       if (isAnon) {
         const { error } = await supabase.auth.updateUser({ email: trimmed });
-        return { error: error?.message ?? null };
+        if (!error) return { error: null };
+
+        // Detect "this email is already on another user" and retry via OTP.
+        // Supabase uses varied error shapes across versions; match broadly.
+        const msg = (error.message ?? "").toLowerCase();
+        const code = (error as unknown as { code?: string }).code ?? "";
+        const emailAlreadyTaken =
+          code === "email_exists" ||
+          code === "user_already_exists" ||
+          /already|exists|registered|taken/i.test(msg);
+        if (!emailAlreadyTaken) {
+          return { error: error.message };
+        }
+        // fall through to signInWithOtp
       }
 
       const { error } = await supabase.auth.signInWithOtp({
         email: trimmed,
-        options: {
-          emailRedirectTo:
-            typeof window !== "undefined"
-              ? `${window.location.origin}/auth/callback`
-              : undefined,
-        },
+        options: { emailRedirectTo: redirectTo },
       });
       return { error: error?.message ?? null };
     },
