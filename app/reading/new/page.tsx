@@ -22,6 +22,7 @@ import {
 } from "@/lib/db/readings";
 import {
   READING_DAILY_LIMIT,
+  isOwnerEmail,
   getTodayReadings,
 } from "@/lib/db/quota";
 import { DEFAULT_CHARACTER_ID } from "@/lib/characters";
@@ -86,8 +87,14 @@ export default function NewReading() {
 
     // Client-side quota gate. Server enforces authoritatively, but we
     // block before the shuffling animation so the user isn't teased
-    // with a fake reading start that then 429s.
-    if (readingsUsed !== null && readingsUsed >= READING_DAILY_LIMIT) {
+    // with a fake reading start that then 429s. Owner emails bypass,
+    // matching the server-side bypass.
+    const ownerBypass = isOwnerEmail(user.email);
+    if (
+      !ownerBypass &&
+      readingsUsed !== null &&
+      readingsUsed >= READING_DAILY_LIMIT
+    ) {
       track("quota_reached", { surface: "reading" });
       setQuotaModalOpen(true);
       return;

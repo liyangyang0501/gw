@@ -23,8 +23,24 @@ type AuthState = {
    * reach their data from another device until they upgrade via magic link.
    */
   isAnonymous: boolean;
-  /** Send a magic link to the given email. */
-  signInWithEmail: (email: string) => Promise<{ error: string | null }>;
+  /** Sign in with email + password. */
+  signInWithPassword: (
+    email: string,
+    password: string,
+  ) => Promise<{ error: string | null }>;
+  /** Create a new account (or convert an anonymous user to a permanent
+   *  email+password user when one exists). If Supabase requires email
+   *  verification, `needsVerification` is true and the user must click
+   *  the link in their inbox before they can sign in. */
+  signUp: (
+    email: string,
+    password: string,
+  ) => Promise<{ error: string | null; needsVerification: boolean }>;
+  /** Send a password-reset link to the given email. */
+  sendPasswordReset: (email: string) => Promise<{ error: string | null }>;
+  /** Called on the /auth/reset page after the user arrives via the reset
+   *  email link — updates the logged-in session's password. */
+  updatePassword: (password: string) => Promise<{ error: string | null }>;
   /** Sign out — returns to an anonymous session on next load. */
   signOut: () => Promise<void>;
 };
@@ -113,33 +129,85 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, [supabase]);
 
-  const signInWithEmail = useCallback(
-    async (email: string) => {
+  const signInWithPassword = useCallback(
+    async (email: string, password: string) => {
       const trimmed = email.trim();
-      if (!trimmed) return { error: "email required" };
-
-      // If the user is currently anonymous, updateUser links the email to
-      // the existing anonymous account — their historical readings carry
-      // over. If they aren't anonymous, this is a normal magic-link sign-in.
-      const isAnon = session?.user?.is_anonymous === true;
-
-      if (isAnon) {
-        const { error } = await supabase.auth.updateUser({ email: trimmed });
-        return { error: error?.message ?? null };
-      }
-
-      const { error } = await supabase.auth.signInWithOtp({
+      if (!trimmed || !password) return { error: "credentials required" };
+      const { error } = await supabase.auth.signInWithPassword({
         email: trimmed,
-        options: {
-          emailRedirectTo:
-            typeof window !== "undefined"
-              ? `${window.location.origin}/auth/callback`
-              : undefined,
-        },
+        password,
       });
       return { error: error?.message ?? null };
     },
+    [supabase],
+  );
+
+  const signUp = useCallback(
+    async (email: string, password: string) => {
+      const trimmed = email.trim();
+      if (!trimmed || !password) {
+        return { error: "credentials required", needsVerification: false };
+      }
+
+      const emailRedirectTo =
+        typeof window !== "undefined"
+          ? `${window.location.origin}/auth/callback`
+          : undefined;
+
+      // If the user is currently anonymous, convert their anon account
+      // into a permanent email+password user. Preserves any in-flight
+      // readings tied to that anonymous user_id. If the email is already
+      // registered to another user, updateUser fails — bubble that up so
+      // the register page can tell them to sign in instead.
+      const isAnon = session?.user?.is_anonymous === true;
+      if (isAnon) {
+        const { error } = await supabase.auth.updateUser({
+          email: trimmed,
+          password,
+        });
+        if (error) return { error: error.message, needsVerification: false };
+        // Supabase still requires email confirmation for the newly linked
+        // email before password sign-in works.
+        return { error: null, needsVerification: true };
+      }
+
+      const { data, error } = await supabase.auth.signUp({
+        email: trimmed,
+        password,
+        options: { emailRedirectTo },
+      });
+      if (error) return { error: error.message, needsVerification: false };
+      // When email confirmation is required, signUp returns a user row
+      // but no session. We use that to drive the "check your email" screen.
+      const needsVerification = !data.session;
+      return { error: null, needsVerification };
+    },
     [supabase, session],
+  );
+
+  const sendPasswordReset = useCallback(
+    async (email: string) => {
+      const trimmed = email.trim();
+      if (!trimmed) return { error: "email required" };
+      const redirectTo =
+        typeof window !== "undefined"
+          ? `${window.location.origin}/auth/reset`
+          : undefined;
+      const { error } = await supabase.auth.resetPasswordForEmail(trimmed, {
+        redirectTo,
+      });
+      return { error: error?.message ?? null };
+    },
+    [supabase],
+  );
+
+  const updatePassword = useCallback(
+    async (password: string) => {
+      if (!password) return { error: "password required" };
+      const { error } = await supabase.auth.updateUser({ password });
+      return { error: error?.message ?? null };
+    },
+    [supabase],
   );
 
   const signOut = useCallback(async () => {
@@ -156,10 +224,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       session,
       loading,
       isAnonymous: user?.is_anonymous === true,
-      signInWithEmail,
+      signInWithPassword,
+      signUp,
+      sendPasswordReset,
+      updatePassword,
       signOut,
     };
-  }, [session, loading, signInWithEmail, signOut]);
+  }, [
+    session,
+    loading,
+    signInWithPassword,
+    signUp,
+    sendPasswordReset,
+    updatePassword,
+    signOut,
+  ]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

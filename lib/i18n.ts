@@ -124,11 +124,40 @@ type Dict = {
   "auth.signin.title": string;
   "auth.signin.desc": string;
   "auth.signin.email_placeholder": string;
+  "auth.signin.password_placeholder": string;
   "auth.signin.cta": string;
-  "auth.signin.sent.title": string;
-  "auth.signin.sent.desc": string;
-  "auth.signin.error": string;
+  "auth.signin.submitting": string;
+  "auth.signin.forgot": string;
+  "auth.signin.switch_to_register": string;
+  "auth.signin.error.invalid": string;
+  "auth.signin.error.unverified": string;
+  "auth.signin.error.generic": string;
   "auth.signin.back": string;
+  "auth.register.title": string;
+  "auth.register.desc": string;
+  "auth.register.password_hint": string;
+  "auth.register.cta": string;
+  "auth.register.submitting": string;
+  "auth.register.switch_to_signin": string;
+  "auth.register.sent.title": string;
+  "auth.register.sent.desc": string;
+  "auth.register.error.taken": string;
+  "auth.register.error.weak": string;
+  "auth.register.error.generic": string;
+  "auth.forgot.title": string;
+  "auth.forgot.desc": string;
+  "auth.forgot.cta": string;
+  "auth.forgot.sent.title": string;
+  "auth.forgot.sent.desc": string;
+  "auth.forgot.back_to_signin": string;
+  "auth.reset.title": string;
+  "auth.reset.desc": string;
+  "auth.reset.cta": string;
+  "auth.reset.submitting": string;
+  "auth.reset.done.title": string;
+  "auth.reset.done.desc": string;
+  "auth.reset.done.cta": string;
+  "auth.reset.error": string;
   "auth.callback.processing": string;
   "auth.callback.error": string;
   // Add-to-home-screen install prompt
@@ -305,16 +334,43 @@ const EN: Dict = {
   "header.readings": "readings",
   "header.account": "account",
   "header.signout": "sign out",
-  "auth.signin.title": "Save your readings",
-  "auth.signin.desc":
-    "Enter your email — I'll send a one-click link. No password. Your readings will follow you across devices.",
+  "auth.signin.title": "Sign in",
+  "auth.signin.desc": "Welcome back. Sign in with the email and password you registered with.",
   "auth.signin.email_placeholder": "you@example.com",
-  "auth.signin.cta": "Send me a link",
-  "auth.signin.sent.title": "Check your email",
-  "auth.signin.sent.desc":
-    "I sent a link to {email}. Open it on this device and you'll be signed in.",
-  "auth.signin.error": "Something went wrong. Try again.",
+  "auth.signin.password_placeholder": "password",
+  "auth.signin.cta": "Sign in",
+  "auth.signin.submitting": "Signing in…",
+  "auth.signin.forgot": "Forgot password?",
+  "auth.signin.switch_to_register": "Don't have an account? Create one →",
+  "auth.signin.error.invalid": "Email or password is incorrect.",
+  "auth.signin.error.unverified": "Your email isn't verified yet. Check your inbox for the verification link.",
+  "auth.signin.error.generic": "Couldn't sign in. Try again.",
   "auth.signin.back": "← back",
+  "auth.register.title": "Create account",
+  "auth.register.desc": "Pick an email and a password. We'll send you one email to verify — click the link and you're in.",
+  "auth.register.password_hint": "At least 8 characters.",
+  "auth.register.cta": "Create account",
+  "auth.register.submitting": "Creating…",
+  "auth.register.switch_to_signin": "Already have an account? Sign in →",
+  "auth.register.sent.title": "Check your email",
+  "auth.register.sent.desc": "We sent a verification link to {email}. Open it to finish setting up your account.",
+  "auth.register.error.taken": "An account with this email already exists. Try signing in.",
+  "auth.register.error.weak": "Password is too short. Use at least 8 characters.",
+  "auth.register.error.generic": "Couldn't create the account. Try again.",
+  "auth.forgot.title": "Reset password",
+  "auth.forgot.desc": "Enter your email — we'll send a link to set a new password.",
+  "auth.forgot.cta": "Send reset link",
+  "auth.forgot.sent.title": "Check your email",
+  "auth.forgot.sent.desc": "If an account exists for {email}, we sent a reset link. Open it on this device to continue.",
+  "auth.forgot.back_to_signin": "← back to sign in",
+  "auth.reset.title": "Set a new password",
+  "auth.reset.desc": "Pick a new password for your account. You'll stay signed in after this.",
+  "auth.reset.cta": "Save new password",
+  "auth.reset.submitting": "Saving…",
+  "auth.reset.done.title": "Password updated",
+  "auth.reset.done.desc": "You're all set.",
+  "auth.reset.done.cta": "Continue",
+  "auth.reset.error": "Couldn't save the password. The reset link may have expired — request a new one.",
   "auth.callback.processing": "Signing you in…",
   "auth.callback.error":
     "That link didn't work. It may have expired. Try again.",
@@ -538,16 +594,43 @@ const ZH: Dict = {
   "header.readings": "历史",
   "header.account": "账号",
   "header.signout": "退出",
-  "auth.signin.title": "把你的占卜存下来",
-  "auth.signin.desc":
-    "留个邮箱——我给你发一个一键登录链接。不需要密码。你所有的占卜都会跟过去，换设备也在。",
+  "auth.signin.title": "登录",
+  "auth.signin.desc": "用你注册时的邮箱和密码登录。",
   "auth.signin.email_placeholder": "your@email.com",
-  "auth.signin.cta": "给我发链接",
-  "auth.signin.sent.title": "去收一下邮箱",
-  "auth.signin.sent.desc":
-    "链接已经发到 {email}。在这台设备上打开它，就登录成功了。",
-  "auth.signin.error": "出了点问题。再试一次。",
+  "auth.signin.password_placeholder": "密码",
+  "auth.signin.cta": "登录",
+  "auth.signin.submitting": "正在登录……",
+  "auth.signin.forgot": "忘记密码？",
+  "auth.signin.switch_to_register": "还没有账号？去注册 →",
+  "auth.signin.error.invalid": "邮箱或密码不对。",
+  "auth.signin.error.unverified": "这个邮箱还没验证。去收件箱点一下确认链接。",
+  "auth.signin.error.generic": "登录失败，再试一次。",
   "auth.signin.back": "← 返回",
+  "auth.register.title": "注册",
+  "auth.register.desc": "填邮箱和密码。我们会给你发一封验证邮件，点链接确认就完成了。",
+  "auth.register.password_hint": "至少 8 个字符。",
+  "auth.register.cta": "注册",
+  "auth.register.submitting": "正在创建……",
+  "auth.register.switch_to_signin": "已有账号？去登录 →",
+  "auth.register.sent.title": "去收邮箱",
+  "auth.register.sent.desc": "验证链接已经发到 {email}。点链接完成注册。",
+  "auth.register.error.taken": "这个邮箱已经注册过了，直接去登录吧。",
+  "auth.register.error.weak": "密码太短，至少 8 个字符。",
+  "auth.register.error.generic": "没注册成功，再试一次。",
+  "auth.forgot.title": "重置密码",
+  "auth.forgot.desc": "输入你的邮箱，我们给你发一条重置链接。",
+  "auth.forgot.cta": "发送重置链接",
+  "auth.forgot.sent.title": "去收邮箱",
+  "auth.forgot.sent.desc": "如果 {email} 存在账户，我们已经把重置链接发过去了。在这台设备上点开继续。",
+  "auth.forgot.back_to_signin": "← 返回登录",
+  "auth.reset.title": "设置新密码",
+  "auth.reset.desc": "为你的账户设置一个新密码。设置完会自动保持登录。",
+  "auth.reset.cta": "保存新密码",
+  "auth.reset.submitting": "保存中……",
+  "auth.reset.done.title": "密码已更新",
+  "auth.reset.done.desc": "好了。",
+  "auth.reset.done.cta": "继续",
+  "auth.reset.error": "保存失败——重置链接可能过期了，重新申请一条。",
   "auth.callback.processing": "正在登录……",
   "auth.callback.error": "这个链接失效了——可能过期了。再试一次。",
 

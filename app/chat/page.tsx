@@ -18,6 +18,7 @@ import {
 } from "@/lib/db/chat";
 import {
   CHAT_DAILY_LIMIT,
+  isOwnerEmail,
   getTodayChatUserTurns,
 } from "@/lib/db/quota";
 import { DEFAULT_CHARACTER_ID } from "@/lib/characters";
@@ -192,7 +193,13 @@ export default function ChatPage() {
 
     // Client-side quota gate. Server still enforces authoritatively,
     // but blocking here avoids persisting a user turn we know will 429.
-    if (turnsUsed !== null && turnsUsed >= CHAT_DAILY_LIMIT) {
+    // Owner emails bypass, matching the server.
+    const ownerBypass = isOwnerEmail(user.email);
+    if (
+      !ownerBypass &&
+      turnsUsed !== null &&
+      turnsUsed >= CHAT_DAILY_LIMIT
+    ) {
       track("quota_reached", { surface: "chat" });
       setQuotaModalOpen(true);
       return;

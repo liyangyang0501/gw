@@ -9,7 +9,7 @@ import {
   hasBudgetRemaining,
   recordUsage,
 } from "@/lib/db/usage";
-import { hasReadingQuota } from "@/lib/db/quota";
+import { hasReadingQuota, isOwnerEmail } from "@/lib/db/quota";
 
 export const runtime = "nodejs";
 
@@ -53,11 +53,14 @@ export async function POST(req: Request) {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return new Response("unauthorized", { status: 401 });
-  if (!(await hasReadingQuota(supabase, user.id, characterId))) {
-    return new Response("quota-exceeded", { status: 429 });
-  }
-  if (!(await hasBudgetRemaining(user.id))) {
-    return new Response("quota-exceeded", { status: 429 });
+  const ownerBypass = isOwnerEmail(user.email);
+  if (!ownerBypass) {
+    if (!(await hasReadingQuota(supabase, user.id, characterId))) {
+      return new Response("quota-exceeded", { status: 429 });
+    }
+    if (!(await hasBudgetRemaining(user.id))) {
+      return new Response("quota-exceeded", { status: 429 });
+    }
   }
 
   const messages = [
