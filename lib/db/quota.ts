@@ -13,6 +13,23 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 export const READING_DAILY_LIMIT = 3;
 export const CHAT_DAILY_LIMIT = 30;
 
+/** Emails that bypass the per-user daily limits (owner / testers).
+ *  Configured via `NEXT_PUBLIC_NOCTUA_OWNER_EMAILS` — comma-separated list.
+ *  Exposed to the client so the page's client-side gate can also skip,
+ *  otherwise the server would allow it but the UI would still block. The
+ *  list isn't a security boundary; it just disables the dev paywall.
+ */
+export function isOwnerEmail(email: string | null | undefined): boolean {
+  if (!email) return false;
+  const raw = process.env.NEXT_PUBLIC_NOCTUA_OWNER_EMAILS ?? "";
+  if (!raw) return false;
+  const allow = raw
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+  return allow.includes(email.toLowerCase());
+}
+
 function startOfTodayUtcIso(): string {
   const d = new Date();
   return new Date(

@@ -13,7 +13,7 @@ import {
   hasBudgetRemaining,
   recordUsage,
 } from "@/lib/db/usage";
-import { hasChatQuota } from "@/lib/db/quota";
+import { hasChatQuota, isOwnerEmail } from "@/lib/db/quota";
 
 const MAX_USER_MESSAGE_CHARS = 2000;
 const CHAT_MAX_OUTPUT_TOKENS = 300;
@@ -85,16 +85,18 @@ export async function POST(req: Request) {
   // The UI reads the same count to show "X/30 remaining"; hitting this
   // wall pops the Pro-waitlist modal. Check before the token backstop
   // so the user-legible error fires first on normal usage.
-  if (!(await hasChatQuota(supabase, user.id, characterId))) {
-    return new Response("quota-exceeded", { status: 429 });
-  }
-
-  // Token budget backstop. Normal users burn turns before tokens, so
-  // this only trips for abusive patterns (spamming long messages).
-  // Same 429 so the UI treats it identically — user just sees "used up
-  // for tonight".
-  if (!(await hasBudgetRemaining(user.id))) {
-    return new Response("quota-exceeded", { status: 429 });
+  // Owner emails in NEXT_PUBLIC_NOCTUA_OWNER_EMAILS skip both gates so
+  // the product owner can iterate without hitting their own paywall.
+  const ownerBypass = isOwnerEmail(user.email);
+  if (!ownerBypass) {
+    if (!(await hasChatQuota(supabase, user.id, characterId))) {
+      return new Response("quota-exceeded", { status: 429 });
+    }
+    // Token budget backstop. Normal users burn turns before tokens, so
+    // this only trips for abusive patterns (spamming long messages).
+    if (!(await hasBudgetRemaining(user.id))) {
+      return new Response("quota-exceeded", { status: 429 });
+    }
   }
 
   // Measure the gap since their last reading so the bridge message can
