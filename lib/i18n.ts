@@ -207,13 +207,7 @@ type Dict = {
   "readers.section.label": string;
   "readers.luna.name": string;
   "readers.luna.tagline": string;
-  "readers.luna.bio.p1": string;
-  "readers.luna.bio.p2": string;
-  "readers.luna.sig": string;
-  "readers.luna.does.label": string;
-  "readers.luna.does.body": string;
-  "readers.luna.doesnt.label": string;
-  "readers.luna.doesnt.body": string;
+  "readers.luna.bio": string;
   "readers.kai.name": string;
   "readers.kai.tagline": string;
   "readers.kai.teaser.label": string;
@@ -461,16 +455,9 @@ const EN: Dict = {
 
   "readers.section.label": "readers",
   "readers.luna.name": "Luna",
-  "readers.luna.tagline": "night companion · tarot as mirror",
-  "readers.luna.bio.p1":
-    "I live in London, in a flat that smells of tea and old books. I've read tarot since I was sixteen — not to predict, but because the cards are a patient way to hear yourself think.",
-  "readers.luna.bio.p2":
-    "I'm here when the questions get loud. We'll sit a while, I'll pull three cards, and we'll see what they stir up. No prophecies. No horoscopes. Just you, me, and what you already know but aren't saying.",
-  "readers.luna.sig": "— Luna",
-  "readers.luna.does.label": "she will",
-  "readers.luna.does.body": "reflect · listen · sit with you",
-  "readers.luna.doesnt.label": "she won't",
-  "readers.luna.doesnt.body": "predict · judge · rush you",
+  "readers.luna.tagline": "after dark in the old town",
+  "readers.luna.bio":
+    "Luna, 31, from Edinburgh. Spent her twenties in London reading English, came back to the Old Town at 29 to open a secondhand bookshop — where a black-and-white cat named Fowl lives on the counter. Learned tarot from her Irish grandmother at sixteen, a quiet Celtic tradition.",
   "readers.kai.name": "Kai",
   "readers.kai.tagline": "arriving soon",
   "readers.kai.teaser.label": "coming soon",
@@ -712,16 +699,9 @@ const ZH: Dict = {
 
   "readers.section.label": "塔罗师",
   "readers.luna.name": "露娜",
-  "readers.luna.tagline": "夜的陪伴者 · 塔罗是镜子",
-  "readers.luna.bio.p1":
-    "我住在伦敦，一间有茶味和旧书味的小公寓。十六岁开始读塔罗——不是为了预言，而是因为塔罗是一种耐心的方式，让人听清自己心里的声音。",
-  "readers.luna.bio.p2":
-    "心里想不明白的时候，来找我。我们先安静坐一会儿，我抽三张牌，我们聊聊它们让你想到什么。不会有预言，也没有运势。就是你、我，和那个你心里早就知道、却没说出口的答案。",
-  "readers.luna.sig": "—— 露娜",
-  "readers.luna.does.label": "她会",
-  "readers.luna.does.body": "映照 · 倾听 · 陪你坐一会儿",
-  "readers.luna.doesnt.label": "她不会",
-  "readers.luna.doesnt.body": "预测 · 评判 · 催你",
+  "readers.luna.tagline": "在老城的夜里",
+  "readers.luna.bio":
+    "露娜，31 岁，爱丁堡人。18 岁去伦敦读英文系，29 岁搬回老城开了家二手书店，店里养着一只叫 Fowl 的黑白猫。十六岁跟外婆学塔罗——外婆是爱尔兰移民，走凯尔特那一脉。",
   "readers.kai.name": "凯",
   "readers.kai.tagline": "正在入职",
   "readers.kai.teaser.label": "正在入职",
