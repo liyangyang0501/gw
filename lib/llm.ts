@@ -28,5 +28,8 @@ export function getLLMClient(): OpenAI {
   return cached;
 }
 
-/** Model name used for all Luna completions. Overridable per environment. */
-export const LLM_MODEL = process.env.LITELLM_MODEL ?? "minimax-m2.7";
+/** Model name used for all Luna completions. Overridable per environment.
+ *  Default is deepseek-v3.2 — picked for fast time-to-first-token
+ *  (~1-3s vs minimax-m2.7's 50+s that was killing Vercel functions
+ *  mid-stream). The LiteLLM proxy handles the actual routing. */
+export const LLM_MODEL = process.env.LITELLM_MODEL ?? "deepseek-v3.2";
