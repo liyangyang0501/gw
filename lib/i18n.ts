@@ -386,8 +386,7 @@ const EN: Dict = {
   "install.later": "maybe later",
 
   "readings.title": "Past readings",
-  "readings.empty.title":
-    "Nothing here yet. Your readings will show up here after you've done one.",
+  "readings.empty.title": "Nothing here yet.",
   "readings.empty.cta": "Start a reading",
   "readings.detail.back": "← all readings",
   "readings.detail.continue": "continue this reading →",
@@ -418,7 +417,7 @@ const EN: Dict = {
   "share.button": "share",
   "share.title": "Take it with you",
   "share.desc":
-    "A 9:16 card you can save or post anywhere. The question and the cards stay between us.",
+    "Save it, post it, keep it. What you asked and what she said stays between us.",
   "share.download": "Download",
   "share.native": "Share…",
   "share.close": "close",
@@ -444,7 +443,7 @@ const EN: Dict = {
     "Clear this whole conversation? Luna will start fresh next time.",
 
   "quota.reading.remaining": "tonight · {n}/3 left",
-  "quota.reading.last": "last one tonight. ask what you actually want.",
+  "quota.reading.last": "last one tonight.",
   "quota.chat.remaining": "tonight · {n}/30",
   "quota.exhausted.reading.title": "That's three for tonight.",
   "quota.exhausted.chat.title": "We've talked enough for tonight.",
@@ -453,7 +452,7 @@ const EN: Dict = {
   "quota.exhausted.unlock": "unlock →",
   "waitlist.title": "Noctua Pro is coming.",
   "waitlist.desc":
-    "Leave your email and I'll let you know when it ships — 50% off your first month.",
+    "Leave your email. I'll write when it's ready — half off your first month.",
   "waitlist.email.placeholder": "you@example.com",
   "waitlist.submit": "join the waitlist",
   "waitlist.submitting": "sending…",
@@ -476,13 +475,13 @@ const EN: Dict = {
   "readers.kai.tagline": "arriving soon",
   "readers.kai.teaser.label": "coming soon",
   "readers.kai.teaser.body":
-    "A different voice. A different way of sitting with the cards. Arriving soon.",
+    "A different voice. A different way of sitting with the cards.",
   "readers.drawer.label": "reader",
   "readers.drawer.close": "close",
 
   "meta.title": "Noctua — Three cards. One question. After dark.",
   "meta.description":
-    "A quiet place to ask what you can't ask anyone else. Meet Luna, your AI tarot reader.",
+    "A quiet place to ask what you can't ask anyone else. Luna is waiting.",
 };
 
 const ZH: Dict = {
@@ -493,7 +492,7 @@ const ZH: Dict = {
   "landing.intro":
     "塔罗不是用来预测未来的。它只是让你看清那个你早就知道却不愿承认的答案。\n\n—— 露娜",
   "landing.cta": "开始占卜",
-  "landing.free": "第一次不收钱",
+  "landing.free": "第一次算我请",
   "landing.letter.label": "露娜写的几句",
   "landing.letter.p1.lead": "牌",
   "landing.letter.p1.rest":
@@ -672,7 +671,7 @@ const ZH: Dict = {
   "share.button": "分享",
   "share.title": "带走这张牌",
   "share.desc":
-    "一张 9:16 的图，可以存下来或发到任何地方。问题和牌面不会离开我们俩。",
+    "可以存下来，也可以发到任何地方。你问的和她说的，就在我们俩之间。",
   "share.download": "保存图片",
   "share.native": "分享到…",
   "share.close": "关闭",
@@ -696,7 +695,7 @@ const ZH: Dict = {
   "chat.clear.confirm": "清空整段对话？下次打开露娜会是第一句。",
 
   "quota.reading.remaining": "今晚 · 剩 {n}/3",
-  "quota.reading.last": "最后一次。认真想想你要问什么。",
+  "quota.reading.last": "最后一次了。",
   "quota.chat.remaining": "今晚 · {n}/30",
   "quota.exhausted.reading.title": "今晚的三次读完了。",
   "quota.exhausted.chat.title": "今晚聊到这儿了。",
@@ -704,14 +703,14 @@ const ZH: Dict = {
   "quota.exhausted.later": "明天再来",
   "quota.exhausted.unlock": "先解锁 →",
   "waitlist.title": "Noctua Pro 快上线了。",
-  "waitlist.desc": "留个邮箱，上线通知你，第一个月 50% off。",
+  "waitlist.desc": "留个邮箱。好了我会写信告诉你——第一个月五折。",
   "waitlist.email.placeholder": "your@email.com",
   "waitlist.submit": "加入等候名单",
   "waitlist.submitting": "提交中……",
   "waitlist.submitted": "好了。上线我会写信告诉你。",
   "waitlist.error": "出了点问题。再试一次。",
 
-  "readers.section.label": "读心人",
+  "readers.section.label": "塔罗师",
   "readers.luna.name": "露娜",
   "readers.luna.tagline": "夜的陪伴者 · 塔罗是镜子",
   "readers.luna.bio.p1":
@@ -724,16 +723,16 @@ const ZH: Dict = {
   "readers.luna.doesnt.label": "她不会",
   "readers.luna.doesnt.body": "预测 · 评判 · 催你",
   "readers.kai.name": "凯",
-  "readers.kai.tagline": "敬请期待",
-  "readers.kai.teaser.label": "敬请期待",
+  "readers.kai.tagline": "正在入职",
+  "readers.kai.teaser.label": "正在入职",
   "readers.kai.teaser.body":
-    "另一个声音。另一种陪你读牌的方式。敬请期待。",
-  "readers.drawer.label": "读心人",
+    "另一个声音。另一种陪你读牌的方式。",
+  "readers.drawer.label": "塔罗师",
   "readers.drawer.close": "关闭",
 
   "meta.title": "Noctua · 三张牌。一个问题。天黑以后。",
   "meta.description":
-    "一间安静的房间，聊那些对谁都开不了口的事。遇见露娜，你的 AI 塔罗师。",
+    "一间安静的房间，和露娜聊聊那些你对谁都开不了口的事。",
 };
 
 export const DICTS: Record<Locale, Dict> = { en: EN, zh: ZH };
