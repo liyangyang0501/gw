@@ -220,25 +220,25 @@ type Dict = {
 };
 
 const EN: Dict = {
-  "landing.kicker": "an ai tarot reader · for the questions that keep you up",
+  "landing.kicker": "an ai tarot reader",
   "landing.h1.line1": "Three cards.",
   "landing.h1.line2": "One question.",
   "landing.h1.line3": "Right now.",
   "landing.intro":
-    "Tarot isn't here to predict the future. It's here to help you see the answer you already know but won't admit.\n\n— Luna",
+    "Tarot isn't fortune-telling. Tell me what's going on, I'll pull three cards, and I'll tell you what they say.\n\n— Luna",
   "landing.cta": "Begin your reading",
   "landing.free": "first one's on the house",
   "landing.letter.label": "a note from luna",
   "landing.letter.p1.lead": "T",
   "landing.letter.p1.rest":
-    "he cards aren't here to predict the future. They're here so you can stop pretending you don't already know what you know.",
+    "ell me what's sitting with you tonight. One sentence is enough — you don't have to polish it.",
   "landing.letter.p2":
-    "I won't rush you. I won't hand you a horoscope. We'll sit a minute, I'll pull three cards, and we'll talk about whatever they stir up.",
+    "I pull three cards and tell you what they say. No mysticism.",
   "landing.letter.sig": "— Luna",
   "landing.tonight.label": "tonight's card",
   "landing.final.q": "What have you been circling?",
   "landing.final.cta": "Ask Luna",
-  "landing.footer": "noctua · a quiet room · tarot as mirror, not fortune",
+  "landing.footer": "noctua · tarot after dark",
   "footer.privacy": "privacy",
   "footer.terms": "terms",
 
@@ -472,25 +472,25 @@ const EN: Dict = {
 };
 
 const ZH: Dict = {
-  "landing.kicker": "AI 塔罗师 · 接住你深夜的问题",
+  "landing.kicker": "AI 塔罗师",
   "landing.h1.line1": "三张牌。",
   "landing.h1.line2": "一个问题。",
   "landing.h1.line3": "就现在。",
   "landing.intro":
-    "塔罗不是用来预测未来的。它只是让你看清那个你早就知道却不愿承认的答案。\n\n—— 露娜",
+    "塔罗不是算命。你跟我说事，我抽三张牌，直接告诉你牌在讲什么。\n\n—— 露娜",
   "landing.cta": "开始占卜",
   "landing.free": "第一次算我请",
   "landing.letter.label": "露娜写的几句",
-  "landing.letter.p1.lead": "牌",
+  "landing.letter.p1.lead": "你",
   "landing.letter.p1.rest":
-    "不是用来预测未来的。它只是让你别再装作不知道——你其实早就知道答案了。",
+    "跟我说今晚心里那件事。一句话就行，不用组织语言。",
   "landing.letter.p2":
-    "我不催你。也不会给你一份星座运势。我们先安静坐一会儿。我抽三张牌，剩下的，就聊聊它们让你想到了什么。",
+    "我抽三张牌，直接告诉你牌在说什么。不扯玄学。",
   "landing.letter.sig": "—— 露娜",
   "landing.tonight.label": "今夜的牌",
   "landing.final.q": "最近心里绕不开的，是什么？",
   "landing.final.cta": "问问露娜",
-  "landing.footer": "noctua · 一间安静的房间 · 塔罗是镜子，不是预言",
+  "landing.footer": "noctua · 深夜的塔罗",
   "footer.privacy": "隐私",
   "footer.terms": "使用条款",
 
