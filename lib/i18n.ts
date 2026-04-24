@@ -494,7 +494,7 @@ const ZH: Dict = {
   "landing.letter.p2":
     "我抽三张牌，直接告诉你牌在说什么。不扯玄学。",
   "landing.letter.sig": "—— 露娜",
-  "landing.tonight.label": "今夜的牌",
+  "landing.tonight.label": "今日的牌",
   "landing.final.q": "最近心里绕不开的，是什么？",
   "landing.final.cta": "问问露娜",
   "landing.footer": "noctua · 深夜的塔罗",
@@ -643,8 +643,8 @@ const ZH: Dict = {
   "readings.detail.back": "← 全部占卜",
   "readings.detail.continue": "继续这次占卜 →",
 
-  "daily.kicker": "今夜的牌",
-  "daily.title": "今天一张牌",
+  "daily.kicker": "今日的牌",
+  "daily.title": "今日的牌",
   "daily.empty.title": "露娜还没抽牌。",
   "daily.empty.desc": "过几分钟再来看看——或者直接让她给你抽三张。",
   "daily.cta": "让她为我抽三张 →",
