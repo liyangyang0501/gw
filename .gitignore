@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local-only archive of superseded portrait / card assets. Kept on disk
+# as a rollback safety net when a立绘 is replaced; not worth bloating
+# git history with old binaries.
+/art/readers-archive/
