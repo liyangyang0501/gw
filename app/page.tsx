@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Wordmark } from "@/components/Wordmark";
 import { TarotCard } from "@/components/TarotCard";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
@@ -11,18 +11,45 @@ import { useLocale } from "@/components/LocaleProvider";
 import { CARDS, cardName } from "@/lib/tarot";
 import type { TKey } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
+import { createClient } from "@/lib/supabase/client";
+import { getLatestDailyCard } from "@/lib/db/daily";
 
-// Deterministic "tonight's card" — same card all day, rotates daily.
-function tonightsCard() {
+// Client-side fallback "tonight's card" used while the daily_cards row
+// is loading, or if the DB is empty. /daily reads from the same table,
+// so once the cron row arrives both pages agree on card + orientation.
+function fallbackCard() {
   const dayOfYear = Math.floor(
-    (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000,
+    (Date.now() - new Date(new Date().getUTCFullYear(), 0, 0).getTime()) /
+      86400000,
   );
   return CARDS[dayOfYear % CARDS.length];
 }
 
 export default function Home() {
   const { t, locale } = useLocale();
-  const nightly = useMemo(() => tonightsCard(), []);
+  const supabase = useMemo(() => createClient(), []);
+  const fallback = useMemo(() => fallbackCard(), []);
+  const [daily, setDaily] = useState<{
+    card: (typeof CARDS)[number];
+    reversed: boolean;
+  }>({ card: fallback, reversed: false });
+
+  // Sync with daily_cards so this teaser matches /daily. Swaps the
+  // fallback out once the row arrives; if the row is missing we just
+  // keep the fallback showing.
+  useEffect(() => {
+    let cancelled = false;
+    getLatestDailyCard(supabase).then((row) => {
+      if (cancelled || !row) return;
+      const match = CARDS.find((c) => c.id === row.card_id);
+      if (match) setDaily({ card: match, reversed: row.reversed });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [supabase]);
+
+  const nightly = daily.card;
   const quoteKey = (`quote.${nightly.id}` as TKey);
   const quote =
     t(quoteKey) === quoteKey ? t("quote.default") : t(quoteKey);
@@ -129,8 +156,9 @@ export default function Home() {
             <div className="shrink-0">
               <TarotCard
                 size="md"
-                drawn={{ card: nightly, reversed: false, position: "present" }}
+                drawn={{ card: nightly, reversed: daily.reversed, position: "present" }}
                 flipped
+                staticFace
               />
             </div>
             <div className="flex-1 pt-1">
