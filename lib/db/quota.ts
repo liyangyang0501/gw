@@ -46,9 +46,15 @@ export async function getTodayReadings(
   userId: string,
   characterId: string,
 ): Promise<number> {
-  const { count, error } = await supabase
+  // Plain row fetch + client-side length, mirroring the pattern in
+  // lib/db/chat.ts:hasCompletedReading — some PostgREST/RLS combinations
+  // reject head-only counts while happily returning the same rows, and
+  // the failure mode here (fail-closed) means a false RLS error would
+  // strand a user at the limit. Daily readings cap at 3 rows per user
+  // per character, so fetching ids is negligible.
+  const { data, error } = await supabase
     .from("readings")
-    .select("id", { count: "exact", head: true })
+    .select("id")
     .eq("user_id", userId)
     .eq("character_id", characterId)
     .gte("created_at", startOfTodayUtcIso());
@@ -62,7 +68,7 @@ export async function getTodayReadings(
     // here is safer).
     return READING_DAILY_LIMIT;
   }
-  return count ?? 0;
+  return data?.length ?? 0;
 }
 
 /** User turns today in the free-chat thread for this character. We count
@@ -73,9 +79,11 @@ export async function getTodayChatUserTurns(
   userId: string,
   characterId: string,
 ): Promise<number> {
-  const { count, error } = await supabase
+  // Same count-via-rows pattern as getTodayReadings above. Chat cap is
+  // 30 rows/day so the fetch stays tiny.
+  const { data, error } = await supabase
     .from("chat_messages")
-    .select("id", { count: "exact", head: true })
+    .select("id")
     .eq("user_id", userId)
     .eq("character_id", characterId)
     .eq("role", "user")
@@ -86,7 +94,7 @@ export async function getTodayChatUserTurns(
     );
     return CHAT_DAILY_LIMIT;
   }
-  return count ?? 0;
+  return data?.length ?? 0;
 }
 
 export async function hasReadingQuota(
