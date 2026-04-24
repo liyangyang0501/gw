@@ -30,6 +30,11 @@ type Props = {
    *  which scans the filesystem at request time). Production surfaces
    *  leave this undefined and rely on hasCardArt(). */
   forceArt?: boolean;
+  /** Skip the back→front flip animation and render the front face
+   *  immediately. For "recap" surfaces like the chat SpreadStrip where
+   *  the user already watched the flip on the reading page and doesn't
+   *  need to see it again. Only meaningful when flipped=true. */
+  staticFace?: boolean;
 };
 
 export function TarotCard({
@@ -40,9 +45,11 @@ export function TarotCard({
   showPositionLabel = false,
   artPack = "luna",
   forceArt,
+  staticFace = false,
 }: Props) {
   const { w, h, nameSize, numeralSize, glyphSize } = SIZES[size];
   const showFace = flipped && drawn;
+  const skipFlipAnim = staticFace && showFace;
   const reversed = drawn?.reversed ?? false;
   const { locale, t } = useLocale();
   // Use painted art if available for this (pack, card). Otherwise fall
@@ -61,11 +68,11 @@ export function TarotCard({
           height: h,
           transformStyle: "preserve-3d",
         }}
-        initial={{ rotateY: 0 }}
+        initial={skipFlipAnim ? false : { rotateY: 0 }}
         animate={{ rotateY: showFace ? 180 : 0 }}
         transition={{
           delay,
-          duration: 0.9,
+          duration: skipFlipAnim ? 0 : 0.9,
           ease: [0.22, 1, 0.36, 1],
         }}
       >
@@ -285,6 +292,14 @@ function CardFace({
 // (top) + card name (bottom). One illustration serves both en + zh by
 // keeping the text in code. The double-border is kept for visual
 // consistency with the code-drawn CardFace.
+//
+// Label readability: several paintings (Fool, Empress, High Priestess)
+// have focal content running all the way to the bottom edge, so the
+// card name used to collide with figures in the art. Two gradient
+// vignettes — a light cream wash at the top and a dark dusk wash at
+// the bottom — give the text a readable backdrop without hiding the
+// painting. The bottom name flips to cream on top of the dark wash;
+// the top numeral stays in its reddish-brown ink on the light wash.
 function PaintedFace({
   drawn,
   artPack,
@@ -310,6 +325,30 @@ function PaintedFace({
         draggable={false}
       />
 
+      {/* Top vignette — light cream wash that lifts the numeral off
+          busy skies or treelines. Fades to transparent over ~25% of
+          the card height so the painting's composition is preserved. */}
+      <div
+        className="absolute inset-x-0 top-0 pointer-events-none"
+        style={{
+          height: "26%",
+          background:
+            "linear-gradient(to bottom, oklch(92% 0.04 75 / 0.85) 0%, oklch(92% 0.04 75 / 0) 100%)",
+        }}
+      />
+
+      {/* Bottom vignette — dark dusk wash behind the card name. This is
+          the load-bearing fix for cards where figures or ground detail
+          run to the bottom edge (Fool's dog, Empress's robe hem, etc.). */}
+      <div
+        className="absolute inset-x-0 bottom-0 pointer-events-none"
+        style={{
+          height: "30%",
+          background:
+            "linear-gradient(to top, oklch(22% 0.04 35 / 0.72) 0%, oklch(22% 0.04 35 / 0) 100%)",
+        }}
+      />
+
       {/* Decorative double border, drawn on top of the painting. */}
       <div
         className="absolute inset-[5px] pointer-events-none"
@@ -321,20 +360,21 @@ function PaintedFace({
       />
 
       {/* Numeral — pinned just inside the inner border at the very top,
-          centered. Sits on the painting's "sky" area which is usually
-          the clearest part by composition design (§1.2: focal content
-          lives in the middle, not at edges). */}
+          centered. Sits on the light vignette above, which keeps the
+          reddish ink legible even when the sky is detailed. */}
       <div
         className={`absolute top-[12px] left-0 right-0 text-center font-label ${numeralSize} pointer-events-none`}
-        style={{ color: "oklch(38% 0.09 55)" }}
+        style={{ color: "oklch(30% 0.09 55)" }}
       >
         {card.numeral}
       </div>
 
-      {/* Card name — symmetrically pinned near the bottom edge. */}
+      {/* Card name — symmetrically pinned near the bottom edge. Cream
+          on the dark bottom vignette; the color inverts from the old
+          dark-on-light because the wash behind it is now dusk-tinted. */}
       <div
         className={`absolute bottom-[12px] left-0 right-0 text-center font-display ${nameSize} leading-tight px-1 pointer-events-none`}
-        style={{ color: "oklch(22% 0.04 35)" }}
+        style={{ color: "oklch(95% 0.02 75)" }}
       >
         {displayName || card.name}
       </div>

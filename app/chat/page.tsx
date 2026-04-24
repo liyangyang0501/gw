@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { Wordmark } from "@/components/Wordmark";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { UserMenu } from "@/components/UserMenu";
+import { TarotCard } from "@/components/TarotCard";
 import { useAuth } from "@/components/AuthProvider";
 import { useLocale } from "@/components/LocaleProvider";
 import { createClient } from "@/lib/supabase/client";
@@ -16,6 +17,7 @@ import {
   clearChatHistory,
   type ChatMessageRow,
 } from "@/lib/db/chat";
+import { getLatestReading, type ReadingRow } from "@/lib/db/readings";
 import {
   CHAT_DAILY_LIMIT,
   isOwnerEmail,
@@ -36,7 +38,7 @@ const CHARACTER_ID = DEFAULT_CHARACTER_ID;
 type UiState =
   | { kind: "loading" }
   | { kind: "gate" } // no reading yet
-  | { kind: "ready"; history: ChatMessageRow[] };
+  | { kind: "ready"; history: ChatMessageRow[]; spread: ReadingRow | null };
 
 export default function ChatPage() {
   const { t, locale } = useLocale();
@@ -70,11 +72,13 @@ export default function ChatPage() {
         track("chat_gated", { locale });
         return;
       }
-      const rows = await listChatMessages(supabase, user.id, CHARACTER_ID);
+      const [rows, latest, used] = await Promise.all([
+        listChatMessages(supabase, user.id, CHARACTER_ID),
+        getLatestReading(supabase, user.id, CHARACTER_ID),
+        getTodayChatUserTurns(supabase, user.id, CHARACTER_ID),
+      ]);
       if (cancelled) return;
-      setUi({ kind: "ready", history: rows });
-      const used = await getTodayChatUserTurns(supabase, user.id, CHARACTER_ID);
-      if (cancelled) return;
+      setUi({ kind: "ready", history: rows, spread: latest });
       setTurnsUsed(used);
       track("chat_opened", { locale, had_history: rows.length > 0 });
     })();
@@ -167,7 +171,11 @@ export default function ChatPage() {
 
     // Reload history so ids and timestamps come from the DB.
     const rows = await listChatMessages(supabase, user.id, CHARACTER_ID);
-    setUi({ kind: "ready", history: rows });
+    setUi((prev) => ({
+      kind: "ready",
+      history: rows,
+      spread: prev.kind === "ready" ? prev.spread : null,
+    }));
 
     const duration = Date.now() - startedAt;
     const userTurns = rows.filter((r) => r.role === "user").length;
@@ -183,7 +191,11 @@ export default function ChatPage() {
     if (!user || ui.kind !== "ready" || streaming) return;
     if (!window.confirm(t("chat.clear.confirm"))) return;
     await clearChatHistory(supabase, user.id, CHARACTER_ID);
-    setUi({ kind: "ready", history: [] });
+    setUi((prev) => ({
+      kind: "ready",
+      history: [],
+      spread: prev.kind === "ready" ? prev.spread : null,
+    }));
   }
 
   async function onSend() {
@@ -214,7 +226,11 @@ export default function ChatPage() {
       content,
     });
     const rows = await listChatMessages(supabase, user.id, CHARACTER_ID);
-    setUi({ kind: "ready", history: rows });
+    setUi((prev) => ({
+      kind: "ready",
+      history: rows,
+      spread: prev.kind === "ready" ? prev.spread : null,
+    }));
     setTurnsUsed((n) => (n ?? 0) + 1);
 
     const userTurns = rows.filter((r) => r.role === "user").length;
@@ -256,6 +272,7 @@ export default function ChatPage() {
         {ui.kind === "gate" && <GateScreen />}
         {ui.kind === "ready" && (
           <>
+            {ui.spread && <SpreadStrip reading={ui.spread} />}
             {/* Bottom padding leaves room for the sticky composer so the
                 last message isn't hidden under it. */}
             <div ref={threadRef} className="space-y-5 pb-40">
@@ -442,6 +459,54 @@ function LoadingSkeleton() {
         className="h-4 w-1/2 animate-pulse"
         style={{ background: "var(--color-line)" }}
       />
+    </div>
+  );
+}
+
+// Compact recap of the user's most recent reading, shown above the chat
+// thread. Mirrors what the server already injects into Luna's context so
+// the user sees the same bridge she's reading from. Collapsible because
+// the thread grows long; once the user is mid-conversation they may not
+// need the cards on screen any more.
+function SpreadStrip({ reading }: { reading: ReadingRow }) {
+  const { t } = useLocale();
+  const [open, setOpen] = useState(true);
+  return (
+    <div className="mb-5 border-y border-[var(--color-line)] py-4 -mx-5 px-5 bg-[var(--color-paper)]/[0.02]">
+      <div className="flex items-center justify-between gap-3 mb-3">
+        <p className="font-label text-[10px] tracking-[0.12em] uppercase text-[var(--color-amber)]">
+          {t("chat.spread.label")}
+        </p>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors"
+        >
+          {open ? t("chat.spread.collapse") : t("chat.spread.expand")}
+        </button>
+      </div>
+      {open && (
+        <>
+          <p
+            className="font-display italic text-[var(--color-paper-dim)] mb-4"
+            style={{ fontSize: "0.95rem", lineHeight: 1.5 }}
+          >
+            &ldquo;{reading.question}&rdquo;
+          </p>
+          <div className="flex justify-center sm:justify-start items-start gap-3 flex-wrap">
+            {reading.spread.map((d, i) => (
+              <TarotCard
+                key={i}
+                drawn={d}
+                flipped
+                staticFace
+                size="sm"
+                showPositionLabel
+              />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }

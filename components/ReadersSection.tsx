@@ -177,29 +177,10 @@ function LunaPanel() {
         </div>
 
         <div
-          className="space-y-4 text-[var(--color-paper-dim)] max-w-[55ch]"
+          className="text-[var(--color-paper-dim)] max-w-[55ch]"
           style={{ fontSize: "1rem", lineHeight: 1.75 }}
         >
-          <p>{t("readers.luna.bio.p1")}</p>
-          <p>{t("readers.luna.bio.p2")}</p>
-          <p
-            className="font-display italic text-[var(--color-paper)] pt-1"
-            style={{ fontSize: "1.05rem" }}
-          >
-            {t("readers.luna.sig")}
-          </p>
-        </div>
-
-        <div className="pt-5 mt-auto border-t border-[var(--color-line)] flex flex-col gap-3">
-          <TraitRow
-            label={t("readers.luna.does.label")}
-            body={t("readers.luna.does.body")}
-            accent
-          />
-          <TraitRow
-            label={t("readers.luna.doesnt.label")}
-            body={t("readers.luna.doesnt.body")}
-          />
+          <p>{t("readers.luna.bio")}</p>
         </div>
       </div>
 
@@ -367,33 +348,3 @@ function KaiSilhouette() {
   );
 }
 
-function TraitRow({
-  label,
-  body,
-  accent,
-}: {
-  label: string;
-  body: string;
-  accent?: boolean;
-}) {
-  return (
-    <div className="flex gap-5 items-start">
-      <span
-        className="font-label text-[10px] tracking-[0.2em] uppercase shrink-0 w-16 pt-1"
-        style={{
-          color: accent
-            ? "var(--color-amber)"
-            : "var(--color-paper-faint)",
-        }}
-      >
-        {label}
-      </span>
-      <span
-        className="text-[var(--color-paper-dim)]"
-        style={{ fontSize: "0.95rem", lineHeight: 1.5 }}
-      >
-        {body}
-      </span>
-    </div>
-  );
-}

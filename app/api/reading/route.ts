@@ -19,7 +19,13 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const MAX_QUESTION_CHARS = 1000;
-const READING_MAX_OUTPUT_TOKENS = 800;
+// Luna's reading prompt asks for ~180-260 words (EN) / ~300-400 chars (ZH).
+// 800 was chronically too tight: a normal three-card walk-through hit the
+// length cap mid-final-card and the stream ended without a stop token, so
+// the user just saw the prose stop mid-sentence (e.g. "教皇正位落在未来。
+// 它在说"). 1400 fits the longest legitimate ZH reading with headroom and
+// still keeps a single response well below the per-day token budget.
+const READING_MAX_OUTPUT_TOKENS = 1400;
 
 type Body = {
   question: string;
@@ -101,6 +107,7 @@ export async function POST(req: Request) {
       let acc = "";
       let usagePrompt = 0;
       let usageCompletion = 0;
+      let finishReason: string | null = null;
       try {
         for await (const chunk of stream) {
           const delta = chunk.choices?.[0]?.delta?.content ?? "";
@@ -108,12 +115,30 @@ export async function POST(req: Request) {
             acc += delta;
             controller.enqueue(encoder.encode(delta));
           }
+          const fr = chunk.choices?.[0]?.finish_reason;
+          if (fr) finishReason = fr;
           const u = (chunk as { usage?: { prompt_tokens?: number; completion_tokens?: number } })
             .usage;
           if (u) {
             usagePrompt = u.prompt_tokens ?? 0;
             usageCompletion = u.completion_tokens ?? 0;
           }
+        }
+        // finish_reason="length" means the model hit max_tokens mid-thought.
+        // The stream ends without punctuation and the user is left staring
+        // at half a sentence. Append a soft truncation marker so the cut
+        // is at least legible, and log it so we can tell whether the cap
+        // needs another bump.
+        if (finishReason === "length") {
+          const truncationNote =
+            locale === "zh"
+              ? "……\n\n（话有点长，露娜先停在这里。想接着听就跟她说。）"
+              : "…\n\n(Luna paused — there was more she wanted to say. Ask her to continue if you'd like to hear it.)";
+          controller.enqueue(encoder.encode(truncationNote));
+          acc += truncationNote;
+          console.warn(
+            `[reading] truncated by length cap user=${user.id} completion_tokens=${usageCompletion}`,
+          );
         }
       } catch (err) {
         const fallback =

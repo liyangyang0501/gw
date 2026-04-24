@@ -128,6 +128,32 @@ export async function listReadings(
   return (data ?? []) as ReadingRow[];
 }
 
+/** Most recent completed reading for (user, character), or null if none.
+ *  Used by /chat to render a small "from your last reading" strip at the
+ *  top of the thread so Luna's chat replies don't feel disconnected from
+ *  the spread the user just drew. Mirrors the server-side bridge query
+ *  in /api/chat/free/route.ts. */
+export async function getLatestReading(
+  supabase: SupabaseClient,
+  userId: string,
+  characterId: string,
+): Promise<ReadingRow | null> {
+  const { data, error } = await supabase
+    .from("readings")
+    .select("*")
+    .eq("user_id", userId)
+    .eq("character_id", characterId)
+    .eq("status", "complete")
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) {
+    console.error("[db] getLatestReading failed:", error);
+    return null;
+  }
+  return (data as ReadingRow) ?? null;
+}
+
 export async function getReading(
   supabase: SupabaseClient,
   id: string,
