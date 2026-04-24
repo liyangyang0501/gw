@@ -207,6 +207,7 @@ type Dict = {
   "share.error": string;
   "share.native.title": string;
   "share.native.text": string;
+  "share.og.kicker": string; // small label at the top of the PNG
   // Readers (Luna + Kai character intro on landing)
   "readers.section.label": string;
   "readers.luna.name": string;
@@ -424,6 +425,7 @@ const EN: Dict = {
   "share.native.title": "A reading from Noctua",
   "share.native.text":
     "Luna pulled three cards for me tonight. Here's what she said.",
+  "share.og.kicker": "a reading",
 
   "chat.title": "with Luna",
   "chat.gate.title": "Luna hasn't read for you yet.",
@@ -673,6 +675,7 @@ const ZH: Dict = {
   "share.error": "生成失败，再试一次。",
   "share.native.title": "露娜的一次占卜",
   "share.native.text": "今晚露娜给我抽了三张牌。她是这样说的。",
+  "share.og.kicker": "一次占卜",
 
   "chat.title": "和露娜聊聊",
   "chat.gate.title": "露娜还没给你读过牌。",

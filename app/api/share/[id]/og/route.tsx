@@ -4,7 +4,7 @@ import { extractShareQuote, fitQuoteForCard } from "@/lib/share";
 import { loadShareFonts } from "@/lib/share-fonts";
 import type { DrawnCard } from "@/lib/tarot";
 import { cardName } from "@/lib/tarot";
-import type { Locale } from "@/lib/i18n";
+import { DICTS, type Locale } from "@/lib/i18n";
 
 export const runtime = "nodejs";
 
@@ -15,9 +15,12 @@ const HEIGHT = 1920;
 // ─────────────────────────────────────────────────────────────
 // GET /api/share/[id]/og  →  PNG
 //
-// Generates the shareable 9:16 card for a single reading. RLS enforces
-// that only the reading's owner can fetch it, so this URL is safe to
-// hand out — if someone else pastes it they get a 404.
+// Generates the shareable 9:16 card for a single reading. RLS is the
+// primary gate (only the owner's session can read their own readings),
+// but we also add an explicit user_id match below so a misconfigured
+// RLS policy can't accidentally leak one user's card to another. An
+// unauthenticated request — or a request for someone else's reading —
+// gets a 404 so attackers can't tell "missing" apart from "not yours".
 // ─────────────────────────────────────────────────────────────
 export async function GET(
   _req: Request,
@@ -26,10 +29,18 @@ export async function GET(
   const { id } = await params;
 
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return new Response("reading not found", { status: 404 });
+  }
+
   const { data: reading, error } = await supabase
     .from("readings")
     .select("question, spread, interpretation, locale, created_at")
     .eq("id", id)
+    .eq("user_id", user.id)
     .single();
 
   if (error || !reading) {
@@ -79,7 +90,7 @@ export async function GET(
           }}
         >
           <AmberStar size={22} />
-          <span>{isZh ? "一次占卜" : "a reading"}</span>
+          <span>{DICTS[locale]["share.og.kicker"]}</span>
           <span style={{ color: "#4e4438" }}>·</span>
           <span>{date}</span>
         </div>
