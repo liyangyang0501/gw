@@ -69,6 +69,10 @@ type Dict = {
   "chat.back": string;
   "chat.clear": string;
   "chat.clear.confirm": string;
+  // Strip at the top of /chat that recalls the latest reading's spread
+  "chat.spread.label": string; // "from your last reading"
+  "chat.spread.collapse": string; // "hide"
+  "chat.spread.expand": string; // "show"
   // Quota counters (shown above input boxes)
   "quota.reading.remaining": string; // "今晚 · 剩 {n}/3"
   "quota.reading.last": string;      // "最后一次。认真想。"
@@ -433,6 +437,9 @@ const EN: Dict = {
   "chat.error.generic": "something went quiet on our end. try again in a minute.",
   "chat.back": "← back",
   "chat.clear": "clear",
+  "chat.spread.label": "from your last reading",
+  "chat.spread.collapse": "hide",
+  "chat.spread.expand": "show",
   "chat.clear.confirm":
     "Clear this whole conversation? Luna will start fresh next time.",
 
@@ -679,6 +686,9 @@ const ZH: Dict = {
   "chat.error.generic": "线路那边安静了一下。过一会儿再试试。",
   "chat.back": "← 返回",
   "chat.clear": "清空",
+  "chat.spread.label": "刚刚那次占卜",
+  "chat.spread.collapse": "收起",
+  "chat.spread.expand": "展开",
   "chat.clear.confirm": "清空整段对话？下次打开露娜会是第一句。",
 
   "quota.reading.remaining": "今晚 · 剩 {n}/3",
