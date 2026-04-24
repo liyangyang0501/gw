@@ -7,8 +7,9 @@
 // patterns (e.g. the 剑网3 clan page) where the current character
 // lives on the page, not behind a popup.
 //
-// Portrait wiring when real立绘 PNGs land:
-//   - Drop at public/readers/luna.png (or kai.png)
+// Portrait wiring when real立绘 lands:
+//   - Drop at public/readers/luna.jpg (or kai.jpg) — JPG for painted
+//     portraits, PNG only if the file needs transparency
 //   - Replace the nulls in LUNA_PORTRAIT_SRC / KAI_PORTRAIT_SRC below
 //   - The placeholder visuals fall away automatically
 // Kai's silhouette stays rendered during his "coming soon" phase even
@@ -19,7 +20,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { useLocale } from "./LocaleProvider";
 import { track } from "@/lib/analytics";
 
-const LUNA_PORTRAIT_SRC: string | null = "/readers/luna.png";
+const LUNA_PORTRAIT_SRC: string | null = "/readers/luna.jpg";
 // Kai stays silhouette until his rollout.
 const KAI_PORTRAIT_SRC: string | null = null;
 
