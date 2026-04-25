@@ -56,6 +56,9 @@ type Dict = {
   "reading.followup.chat": string;
   "reading.retell.notice": string;
   "reading.retell.cta": string;
+  // Shown when a reading hit max_tokens and was paused mid-thought
+  "reading.continue.cta": string;
+  "reading.continue.streaming": string;
   // Chat surface (free-form companion)
   "chat.title": string;
   "chat.gate.title": string;
@@ -175,10 +178,13 @@ type Dict = {
   "install.later": string;
   // Readings (history) pages
   "readings.title": string;
+  "readings.subtitle": string;
   "readings.empty.title": string;
   "readings.empty.cta": string;
   "readings.detail.back": string;
   "readings.detail.continue": string;
+  // Section heading shown above the follow-up transcript on the detail page
+  "readings.detail.followup": string;
   // Daily card page
   "daily.kicker": string;
   "daily.title": string;
@@ -277,6 +283,8 @@ const EN: Dict = {
   "reading.followup.chat": "stay with Luna →",
   "reading.retell.notice": "this reading is in chinese.",
   "reading.retell.cta": "have luna tell it in english →",
+  "reading.continue.cta": "let luna keep going →",
+  "reading.continue.streaming": "luna is picking it back up…",
 
   "pos.past": "past",
   "pos.present": "present",
@@ -384,9 +392,11 @@ const EN: Dict = {
   "install.dismiss": "not now",
   "install.later": "maybe later",
 
-  "readings.title": "Past readings",
+  "readings.title": "Journal",
+  "readings.subtitle": "Every reading you've drawn, kept like notes from a quiet evening.",
   "readings.empty.title": "Nothing here yet.",
   "readings.empty.cta": "Start a reading",
+  "readings.detail.followup": "Follow-up",
   "readings.detail.back": "← all readings",
   "readings.detail.continue": "continue this reading →",
 
@@ -533,6 +543,8 @@ const ZH: Dict = {
   "reading.followup.chat": "和露娜继续聊 →",
   "reading.retell.notice": "这次是用英文写的。",
   "reading.retell.cta": "让露娜用中文重讲一遍 →",
+  "reading.continue.cta": "让露娜接着说 →",
+  "reading.continue.streaming": "露娜正在接着说……",
 
   "pos.past": "过去",
   "pos.present": "当下",
@@ -639,11 +651,13 @@ const ZH: Dict = {
   "install.dismiss": "先不了",
   "install.later": "下次再说",
 
-  "readings.title": "过往的占卜",
+  "readings.title": "占卜日记",
+  "readings.subtitle": "你做过的每一次占卜，都像夜里写下的一段笔记。",
   "readings.empty.title": "还是空的。做过占卜之后，都会出现在这里。",
   "readings.empty.cta": "开始一次占卜",
   "readings.detail.back": "← 全部占卜",
   "readings.detail.continue": "继续这次占卜 →",
+  "readings.detail.followup": "后续",
 
   "daily.kicker": "今日的牌",
   "daily.title": "今日的牌",

@@ -43,6 +43,11 @@ export type EventMap = {
     locale: Locale;
     reason: "network" | "interrupted";
   };
+  reading_continued: {
+    locale: Locale | null;
+    added_length: number;
+    stream_duration_ms: number;
+  };
   retell_used: { from_locale: Locale; to_locale: Locale };
   followup_sent: {
     locale: Locale;

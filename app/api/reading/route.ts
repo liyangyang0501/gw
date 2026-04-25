@@ -10,6 +10,7 @@ import {
   recordUsage,
 } from "@/lib/db/usage";
 import { hasReadingQuota, isOwnerEmail } from "@/lib/db/quota";
+import { TRUNCATION_NOTE } from "@/lib/reading/truncation";
 
 export const runtime = "nodejs";
 // Vercel's default serverless timeout is 10s — too tight for LiteLLM's
@@ -130,10 +131,7 @@ export async function POST(req: Request) {
         // is at least legible, and log it so we can tell whether the cap
         // needs another bump.
         if (finishReason === "length") {
-          const truncationNote =
-            locale === "zh"
-              ? "……\n\n（话有点长，露娜先停在这里。想接着听就跟她说。）"
-              : "…\n\n(Luna paused — there was more she wanted to say. Ask her to continue if you'd like to hear it.)";
+          const truncationNote = TRUNCATION_NOTE[locale];
           controller.enqueue(encoder.encode(truncationNote));
           acc += truncationNote;
           console.warn(
