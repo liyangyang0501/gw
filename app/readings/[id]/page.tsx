@@ -15,9 +15,11 @@ import { createClient } from "@/lib/supabase/client";
 import {
   getReading,
   listMessages,
+  finalizeReading,
   type ReadingRow,
   type MessageRow,
 } from "@/lib/db/readings";
+import { isTruncated, stripTruncationNote } from "@/lib/reading/truncation";
 
 export default function ReadingDetailPage() {
   const params = useParams<{ id: string }>();
@@ -30,6 +32,7 @@ export default function ReadingDetailPage() {
   const [messages, setMessages] = useState<MessageRow[]>([]);
   const [notFound, setNotFound] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [continuing, setContinuing] = useState(false);
 
   useEffect(() => {
     if (authLoading || !user || !id) return;
@@ -58,6 +61,49 @@ export default function ReadingDetailPage() {
     const first = reading.interpretation[0] ?? "";
     return { leadChar: first, rest: reading.interpretation.slice(1) };
   }, [reading?.interpretation]);
+
+  const canContinue =
+    !!reading?.interpretation &&
+    !continuing &&
+    isTruncated(reading.interpretation);
+
+  // Same continuation flow as the active reading flow — strip the pause
+  // note, stream onto the end, persist the merged text. Updates local
+  // state in place so the user sees the rest of the reading without a
+  // page reload.
+  async function onContinue() {
+    if (!reading || continuing) return;
+    const base = stripTruncationNote(reading.interpretation ?? "");
+    setContinuing(true);
+    setReading({ ...reading, interpretation: base });
+
+    try {
+      const res = await fetch("/api/reading/continue", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reading_id: reading.id }),
+      });
+      if (!res.ok || !res.body) {
+        // Restore so the button reappears.
+        setReading((prev) =>
+          prev ? { ...prev, interpretation: prev.interpretation } : prev,
+        );
+        return;
+      }
+      const r = res.body.getReader();
+      const decoder = new TextDecoder();
+      let acc = base;
+      for (;;) {
+        const { value, done } = await r.read();
+        if (done) break;
+        acc += decoder.decode(value, { stream: true });
+        setReading((prev) => (prev ? { ...prev, interpretation: acc } : prev));
+      }
+      finalizeReading(supabase, reading.id, acc);
+    } finally {
+      setContinuing(false);
+    }
+  }
 
   return (
     <>
@@ -163,11 +209,52 @@ export default function ReadingDetailPage() {
                 >
                   {leadChar && <span className="dropcap">{leadChar}</span>}
                   {rest}
+                  {continuing && (
+                    <span className="inline-block w-[0.45em] h-[1.1em] ml-[0.1em] align-[-0.2em] bg-[var(--color-amber)] animate-pulse" />
+                  )}
                 </div>
 
-                {/* Follow-up transcript */}
+                {canContinue && (
+                  <div className="mt-6">
+                    <button
+                      type="button"
+                      onClick={() => void onContinue()}
+                      className="font-label text-[10px] tracking-[0.12em] text-[var(--color-amber)] hover:text-[var(--color-paper)] transition-colors"
+                    >
+                      {t("reading.continue.cta")}
+                    </button>
+                  </div>
+                )}
+                {continuing && (
+                  <p className="mt-4 font-label text-[10px] text-[var(--color-paper-faint)]">
+                    {t("reading.continue.streaming")}
+                  </p>
+                )}
+
+                {/* Follow-up transcript — ornamented break so the
+                    journal's "opening reading" page closes before the
+                    chat picks up. Avoids the old hairline-divider feel
+                    where transcripts ran straight into the body. */}
                 {messages.length > 0 && (
-                  <div className="space-y-8 mt-12 border-t border-[var(--color-line)] pt-10">
+                  <div className="mt-16">
+                    <div className="flex items-center gap-4 mb-10">
+                      <div
+                        className="h-[1px] flex-1"
+                        style={{ background: "var(--color-line)" }}
+                        aria-hidden
+                      />
+                      <p
+                        className="font-label text-[10px] tracking-[0.2em] uppercase text-[var(--color-paper-faint)]"
+                      >
+                        {t("readings.detail.followup")}
+                      </p>
+                      <div
+                        className="h-[1px] flex-1"
+                        style={{ background: "var(--color-line)" }}
+                        aria-hidden
+                      />
+                    </div>
+                  <div className="space-y-8">
                     {messages.map((m) => (
                       <div key={m.id}>
                         <p
@@ -210,6 +297,7 @@ export default function ReadingDetailPage() {
                         )}
                       </div>
                     ))}
+                  </div>
                   </div>
                 )}
               </div>

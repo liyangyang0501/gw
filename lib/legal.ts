@@ -6,5 +6,5 @@
 // should stay in sync with what the app actually does — if we add a new
 // third-party service or start collecting new data, this copy has to move.
 
-export const LAST_UPDATED = "2026-04-18";
-export const CONTACT_EMAIL = "hello@noctua.app";
+export const LAST_UPDATED = "2026-04-25";
+export const CONTACT_EMAIL = "hello@mynoctua.com";

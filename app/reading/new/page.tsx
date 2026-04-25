@@ -20,6 +20,7 @@ import {
   finalizeReading,
   retellReading,
 } from "@/lib/db/readings";
+import { isTruncated, stripTruncationNote } from "@/lib/reading/truncation";
 import {
   READING_DAILY_LIMIT,
   isOwnerEmail,
@@ -45,6 +46,9 @@ export default function NewReading() {
   const [flipped, setFlipped] = useState<boolean[]>([false, false, false]);
   const [interpText, setInterpText] = useState("");
   const [textComplete, setTextComplete] = useState(false);
+  // True while /api/reading/continue is streaming. Disables the
+  // "let Luna keep going" button so it can't fire twice.
+  const [continuing, setContinuing] = useState(false);
   // Locale the current reading was generated in (null until first fetch kicks off).
   // Diverges from `locale` when the user switches language after the reading is done,
   // which is how we know whether to offer a re-tell.
@@ -257,6 +261,64 @@ export default function NewReading() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, spread, question, readingLocale]);
 
+  // Truncated reading recovery — request a continuation from
+  // /api/reading/continue. Strips the soft pause note from the current
+  // interpretation, then streams the continuation onto the end. On
+  // completion we finalize the row again so the merged text is what
+  // future visits to /readings/{id} see.
+  async function onContinue() {
+    const rid = readingIdRef.current;
+    if (!rid || continuing || !textComplete) return;
+
+    const base = stripTruncationNote(interpText);
+    setContinuing(true);
+    setInterpText(base);
+    setTextComplete(false);
+
+    const startedAt = Date.now();
+    try {
+      const res = await fetch("/api/reading/continue", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reading_id: rid }),
+      });
+      if (res.status === 429) {
+        track("quota_reached", { surface: "reading" });
+        setQuotaModalOpen(true);
+        // Restore the original (with pause note) so the button reappears.
+        setInterpText((prev) => prev || interpText);
+        setTextComplete(true);
+        return;
+      }
+      if (!res.ok || !res.body) {
+        setInterpText(base + "\n\n" + t("reading.error.network"));
+        setTextComplete(true);
+        return;
+      }
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let acc = base;
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        acc += decoder.decode(value, { stream: true });
+        setInterpText(acc);
+      }
+      setTextComplete(true);
+      finalizeReading(supabase, rid, acc);
+      track("reading_continued", {
+        locale: readingLocale,
+        added_length: acc.length - base.length,
+        stream_duration_ms: Date.now() - startedAt,
+      });
+    } catch {
+      setInterpText(base + "\n\n" + t("reading.error.interrupted"));
+      setTextComplete(true);
+    } finally {
+      setContinuing(false);
+    }
+  }
+
   return (
     <>
       <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
@@ -294,9 +356,11 @@ export default function NewReading() {
               interpText={interpText}
               streaming={phase === "reading" && !textComplete}
               complete={textComplete}
+              continuing={continuing}
               locale={locale}
               readingLocale={readingLocale}
               onRetell={handleRetell}
+              onContinue={onContinue}
               onShare={() => setShareOpen(true)}
             />
           )}
@@ -525,9 +589,11 @@ function ReadingView({
   interpText,
   streaming,
   complete,
+  continuing,
   locale,
   readingLocale,
   onRetell,
+  onContinue,
   onShare,
 }: {
   phase: Phase;
@@ -537,14 +603,20 @@ function ReadingView({
   interpText: string;
   streaming: boolean;
   complete: boolean;
+  continuing: boolean;
   locale: Locale;
   readingLocale: Locale | null;
   onRetell: () => void;
+  onContinue: () => void;
   onShare: () => void;
 }) {
   const { t } = useLocale();
   const canRetell =
     complete && readingLocale !== null && readingLocale !== locale;
+  // Show the "let Luna keep going" button only when she stopped on the
+  // soft pause note. Hidden during the continue stream so it can't fire
+  // twice mid-flight.
+  const canContinue = complete && !continuing && isTruncated(interpText);
   // Waiting = in reading phase but the stream hasn't returned a single token yet
   const waiting = phase === "reading" && !interpText;
 
@@ -638,10 +710,35 @@ function ReadingView({
             >
               {leadChar && <span className="dropcap">{leadChar}</span>}
               {rest}
-              {streaming && (
+              {(streaming || continuing) && (
                 <span className="inline-block w-[0.45em] h-[1.1em] ml-[0.1em] align-[-0.2em] bg-[var(--color-amber)] animate-pulse" />
               )}
             </div>
+          )}
+
+          {/* Continuation button — appears under the letter body when
+              Luna paused on the soft truncation note. Lets the user pull
+              the rest of the reading without leaving the page. */}
+          {canContinue && (
+            <motion.div
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="mt-6"
+            >
+              <button
+                type="button"
+                onClick={onContinue}
+                className="font-label text-[10px] tracking-[0.12em] text-[var(--color-amber)] hover:text-[var(--color-paper)] transition-colors"
+              >
+                {t("reading.continue.cta")}
+              </button>
+            </motion.div>
+          )}
+          {continuing && (
+            <p className="mt-4 font-label text-[10px] text-[var(--color-paper-faint)]">
+              {t("reading.continue.streaming")}
+            </p>
           )}
 
           {canRetell && (

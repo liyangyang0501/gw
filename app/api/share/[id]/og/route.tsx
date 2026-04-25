@@ -1,9 +1,12 @@
 import { ImageResponse } from "next/og";
+import { promises as fs } from "node:fs";
+import { join } from "node:path";
 import { createClient } from "@/lib/supabase/server";
 import { extractShareQuote, fitQuoteForCard } from "@/lib/share";
 import { loadShareFonts } from "@/lib/share-fonts";
 import type { DrawnCard } from "@/lib/tarot";
 import { cardName } from "@/lib/tarot";
+import { hasCardArt } from "@/lib/card-art";
 import { DICTS, type Locale } from "@/lib/i18n";
 
 export const runtime = "nodejs";
@@ -59,6 +62,27 @@ export async function GET(
   const isZh = locale === "zh";
   const bodyFont = isZh ? "NotoSerifSC" : "Alegreya";
 
+  // Inline the painted Luna PNGs as base64 data URIs. Satori can fetch
+  // <img src="https://…"> from a URL, but Vercel functions calling back
+  // into themselves over HTTPS is fragile during cold starts; reading
+  // from the public/ folder on disk is deterministic and cacheable.
+  const cardArt = await Promise.all(
+    spread.map(async (d) => {
+      if (!hasCardArt("luna", d.card.id)) return null;
+      try {
+        const buf = await fs.readFile(
+          join(process.cwd(), "public", "cards", "luna", `${d.card.id}.png`),
+        );
+        return `data:image/png;base64,${buf.toString("base64")}`;
+      } catch {
+        return null;
+      }
+    }),
+  );
+
+  // Question excerpt for the "asked → answered" pairing under the cards.
+  const askedQuote = trimQuestionForCard(reading.question as string, locale);
+
   return new ImageResponse(
     (
       <div
@@ -100,14 +124,61 @@ export async function GET(
           style={{
             display: "flex",
             justifyContent: "center",
-            gap: 40,
-            marginTop: 100,
+            gap: 32,
+            marginTop: 70,
           }}
         >
           {spread.map((d, i) => (
-            <ShareCard key={i} drawn={d} locale={locale} />
+            <ShareCard
+              key={i}
+              drawn={d}
+              locale={locale}
+              artDataUri={cardArt[i]}
+            />
           ))}
         </div>
+
+        {/* Asked-question excerpt — italic dim, sits like a journal heading
+            above Luna's pull-quote so the card reads as "they asked X /
+            she said Y" instead of a free-floating wisdom panel. */}
+        {askedQuote && (
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              marginTop: 60,
+              paddingLeft: 60,
+              paddingRight: 60,
+            }}
+          >
+            <div
+              style={{
+                fontSize: 22,
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "#8a8070",
+                marginBottom: 16,
+              }}
+            >
+              {DICTS[locale]["share.og.asked"]}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                fontFamily: bodyFont,
+                fontStyle: isZh ? "normal" : "italic",
+                fontSize: isZh ? 32 : 32,
+                lineHeight: 1.45,
+                color: "#a69a84",
+                textAlign: "center",
+                maxWidth: 860,
+              }}
+            >
+              &ldquo;{askedQuote}&rdquo;
+            </div>
+          </div>
+        )}
 
         {/* Spacer */}
         <div style={{ flex: 1, display: "flex" }} />
@@ -129,49 +200,67 @@ export async function GET(
               height: 2,
               backgroundColor: "#f0a53a",
               opacity: 0.5,
-              marginBottom: 50,
+              marginBottom: 40,
             }}
           />
           <div
             style={{
               display: "flex",
               fontStyle: isZh ? "normal" : "italic",
-              fontSize: isZh ? 54 : 58,
+              fontSize: isZh ? 50 : 54,
               lineHeight: 1.45,
               color: "#ebdfca",
               textAlign: "center",
-              maxWidth: 880,
+              maxWidth: 900,
               whiteSpace: "pre-wrap",
             }}
           >
-            {quote}
+            {quote || (isZh ? "三张牌。今晚的问题。" : "Three cards. Tonight's question.")}
           </div>
         </div>
 
         {/* Spacer */}
         <div style={{ flex: 1, display: "flex" }} />
 
-        {/* Wordmark */}
+        {/* Wordmark + URL */}
         <div
           style={{
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
-            justifyContent: "center",
-            gap: 18,
-            marginTop: 40,
+            gap: 12,
+            marginTop: 30,
           }}
         >
-          <AmberStar size={30} />
-          <span
+          <div
             style={{
-              fontFamily: "Alegreya",
-              fontStyle: "italic",
-              fontSize: 44,
-              letterSpacing: "0.02em",
-              color: "#ebdfca",
+              display: "flex",
+              alignItems: "center",
+              gap: 18,
             }}
           >
-            noctua
+            <AmberStar size={28} />
+            <span
+              style={{
+                fontFamily: "Alegreya",
+                fontStyle: "italic",
+                fontSize: 42,
+                letterSpacing: "0.02em",
+                color: "#ebdfca",
+              }}
+            >
+              noctua
+            </span>
+          </div>
+          <span
+            style={{
+              fontSize: 18,
+              letterSpacing: "0.3em",
+              textTransform: "uppercase",
+              color: "#6e6452",
+            }}
+          >
+            mynoctua.com
           </span>
         </div>
       </div>
@@ -193,75 +282,130 @@ export async function GET(
 }
 
 // ─────────────────────────────────────────────────────────────
-// Mini card — echoes TarotCard.tsx but stripped of animation, the
-// double-border SVG, and font dependencies. Uses only inline CSS boxes
-// and a tiny glyph.
+// Mini card — mirrors TarotCard.tsx PaintedFace anatomy: edge-to-edge
+// ink-wash painting, cream wash at the top behind the numeral, dusk
+// wash at the bottom behind the name. The painting is the brand's most
+// recognizable visual; the placeholder-box version of this component
+// (one star glyph on cream paper) was a wasted impression.
+//
+// Reversed cards: the in-app card flips 180° to show orientation. Doing
+// the same in the share image would put 倒过来的牌名 on the card and
+// look broken in a thumbnail; we keep the painting upright and surface
+// the orientation in the position label below.
 // ─────────────────────────────────────────────────────────────
-function ShareCard({ drawn, locale }: { drawn: DrawnCard; locale: Locale }) {
+function ShareCard({
+  drawn,
+  locale,
+  artDataUri,
+}: {
+  drawn: DrawnCard;
+  locale: Locale;
+  artDataUri: string | null;
+}) {
   const isZh = locale === "zh";
   const name = cardName(drawn.card, locale);
   const reversed = drawn.reversed;
+  const W = 280;
+  const H = 448;
   return (
     <div
       style={{
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: 18,
+        gap: 16,
       }}
     >
       <div
         style={{
+          position: "relative",
           display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "space-between",
-          width: 220,
-          height: 330,
+          width: W,
+          height: H,
           borderRadius: 4,
+          overflow: "hidden",
           background: "linear-gradient(180deg, #eae1cc 0%, #ddd1b6 100%)",
           border: "1px solid rgba(140, 95, 45, 0.5)",
-          boxShadow: "0 0 0 1px rgba(240, 165, 58, 0.2), 0 18px 40px -18px rgba(0,0,0,0.7)",
-          padding: "24px 18px",
-          color: "#2a1a0e",
-          // Unlike the in-app TarotCard, we don't rotate reversed cards
-          // here — the share image is one static frame, so flipping the
-          // text just makes the card name unreadable. Instead, a small
-          // "reversed" badge sits under the card.
+          boxShadow:
+            "0 0 0 1px rgba(240, 165, 58, 0.2), 0 18px 40px -18px rgba(0,0,0,0.7)",
         }}
       >
-        {/* Numeral */}
+        {artDataUri && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={artDataUri}
+            alt=""
+            width={W}
+            height={H}
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: W,
+              height: H,
+              objectFit: "cover",
+            }}
+          />
+        )}
+
+        {/* Top cream vignette — lifts the numeral off busy skies. */}
         <div
           style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: 0,
+            height: 110,
+            display: "flex",
+            background:
+              "linear-gradient(to bottom, rgba(234, 225, 204, 0.85) 0%, rgba(234, 225, 204, 0) 100%)",
+          }}
+        />
+        {/* Bottom dusk vignette — paints a readable backdrop for the name. */}
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 130,
+            display: "flex",
+            background:
+              "linear-gradient(to top, rgba(28, 22, 18, 0.78) 0%, rgba(28, 22, 18, 0) 100%)",
+          }}
+        />
+
+        {/* Numeral — top center on the cream wash. */}
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: 22,
+            display: "flex",
+            justifyContent: "center",
             fontFamily: "Alegreya",
-            fontSize: 20,
-            letterSpacing: "0.15em",
+            fontSize: 22,
+            letterSpacing: "0.18em",
             color: "#5b3d20",
           }}
         >
           {drawn.card.numeral}
         </div>
-        {/* Small star motif — skipping the unicode tarot glyph because
-            neither Alegreya nor Noto Serif SC cover U+2600+ symbols. */}
-        <svg
-          width="56"
-          height="56"
-          viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M12 2 L13.5 10.5 L22 12 L13.5 13.5 L12 22 L10.5 13.5 L2 12 L10.5 10.5 Z"
-            fill="#6a4524"
-            opacity="0.5"
-          />
-        </svg>
-        {/* Card name */}
+
+        {/* Card name — bottom center on the dusk wash, cream text. */}
         <div
           style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            bottom: 22,
+            display: "flex",
+            justifyContent: "center",
             fontFamily: isZh ? "NotoSerifSC" : "Alegreya",
             fontStyle: isZh ? "normal" : "italic",
-            fontSize: isZh ? 28 : 26,
-            color: "#2a1a0e",
+            fontSize: isZh ? 32 : 30,
+            color: "#f3e9d2",
             textAlign: "center",
             lineHeight: 1.1,
           }}
@@ -269,6 +413,7 @@ function ShareCard({ drawn, locale }: { drawn: DrawnCard; locale: Locale }) {
           {name}
         </div>
       </div>
+
       <div
         style={{
           display: "flex",
@@ -303,6 +448,26 @@ function ShareCard({ drawn, locale }: { drawn: DrawnCard; locale: Locale }) {
       </div>
     </div>
   );
+}
+
+// Question excerpt for the share card — keep it short so it doesn't
+// compete with Luna's pull-quote below. Different cap from the
+// interpretation quote because the question is usually a single
+// concrete sentence, not Luna's prose paragraph.
+function trimQuestionForCard(q: string | null | undefined, locale: Locale): string {
+  if (!q) return "";
+  const cleaned = q.replace(/\s+/g, " ").trim();
+  if (!cleaned) return "";
+  const max = locale === "zh" ? 50 : 90;
+  if (cleaned.length <= max) return cleaned;
+  // Break on the last natural punctuation before the cap.
+  const slice = cleaned.slice(0, max);
+  const breakRe = locale === "zh" ? /[，。、；？！]/g : /[\s,;?!]/g;
+  let lastBreak = -1;
+  let m: RegExpExecArray | null;
+  while ((m = breakRe.exec(slice)) !== null) lastBreak = m.index;
+  const cut = lastBreak > max * 0.5 ? slice.slice(0, lastBreak) : slice;
+  return cut.trim() + "…";
 }
 
 function positionLabel(

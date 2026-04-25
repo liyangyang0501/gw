@@ -1,21 +1,30 @@
 import type { Locale } from "./i18n";
+import { stripTruncationNote } from "./reading/truncation";
 
-// Pulls a single quotable line out of Luna's full interpretation for the
-// share card. Preference order:
-//   1. "Tonight's nudge: …" / "今晚的一点建议：…" — the closing line Luna
-//      writes is the most quotable and most brand-defining piece.
-//   2. First sentence of the interpretation — a calm fallback if Luna
-//      deviated from format.
-// We trim the leading label so the card reads like advice, not a mailer.
+// Pulls a quotable opener out of Luna's full interpretation for the share
+// card. Strategy:
+//   1. Strip the soft "Luna paused" note in case the reading was truncated
+//      — quoting that line on a share card would be embarrassing.
+//   2. Honor the legacy "Tonight's nudge: …" / "今晚的一点建议：…" closing
+//      label if Luna wrote one. Older readings still have these.
+//   3. Otherwise, build the quote from the first 1–2 full sentences. Stops
+//      as soon as we've gathered a comfortable length, so the card never
+//      becomes a wall of text. Critically, the splitter no longer requires
+//      whitespace after the terminal punctuation — Chinese prose runs
+//      sentences together with 。 and 0 spaces, so the previous
+//      `(?<=[.。!?])\s+` regex matched nothing and silently fell through
+//      to a hard 140-char slice.
 export function extractShareQuote(
   interpretation: string | null | undefined,
   locale: Locale,
 ): string {
   if (!interpretation) return "";
 
-  const text = interpretation.trim();
+  const text = stripTruncationNote(interpretation).trim();
+  if (!text) return "";
 
-  // Match both English and Chinese nudge labels. Case-insensitive on EN.
+  // Legacy nudge-line preference (kept for older readings that still close
+  // with that label).
   const enNudge = text.match(/tonight['’]s nudge\s*[:：]\s*([^\n]+)/i);
   const zhNudge = text.match(/今晚的一点建议\s*[:：]\s*([^\n]+)/);
   const picked = (locale === "zh" ? zhNudge : enNudge) ?? zhNudge ?? enNudge;
@@ -23,10 +32,23 @@ export function extractShareQuote(
     return cleanUp(picked[1]);
   }
 
-  // Fallback: first sentence — take up to the first terminal punctuation.
-  const firstSentence =
-    text.split(/(?<=[.。！!？?])\s+/)[0] ?? text.slice(0, 140);
-  return cleanUp(firstSentence);
+  // Default: gather first sentences up to a comfortable length.
+  const target = locale === "zh" ? 90 : 160;
+  // Split *after* terminal punctuation, no whitespace required. Works for
+  // both ZH ("…松掉吧。星星正位…") and EN ("…be honest. The Tower…").
+  const sentences = text
+    .split(/(?<=[。！？\.!?])/g)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  let acc = "";
+  for (const s of sentences) {
+    const next = acc ? `${acc}${locale === "zh" ? "" : " "}${s}` : s;
+    if (next.length > target && acc) break;
+    acc = next;
+    if (acc.length >= target * 0.6) break;
+  }
+  return cleanUp(acc || text.slice(0, target));
 }
 
 function cleanUp(s: string): string {
@@ -36,9 +58,7 @@ function cleanUp(s: string): string {
     .trim();
 }
 
-// How many chars we're comfortable fitting on the card. Not a hard cutoff —
-// the image renderer does its own line wrapping — but we truncate overly
-// long fallbacks so the card doesn't become a wall of text.
+// Hard ceiling so a runaway opener can't overflow the card.
 const MAX_QUOTE_CHARS_EN = 200;
 const MAX_QUOTE_CHARS_ZH = 110;
 
