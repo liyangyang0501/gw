@@ -24,12 +24,17 @@ export function UserMenu() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  if (loading || !user) {
-    // Loading: render a sized-but-empty slot so the header doesn't jump
+  if (loading) {
+    // Initial bootstrap: render a sized-but-empty slot so the header
+    // doesn't jump as the auth provider resolves who's logged in.
     return <span className="inline-block w-6 h-6" aria-hidden />;
   }
 
-  if (isAnonymous) {
+  // No user (just signed out, no anon yet) OR anonymous: same affordance
+  // — a sign-in link. The old code shortcircuited on `!user` and rendered
+  // the empty placeholder, which left users staring at a blank header
+  // until they refreshed.
+  if (!user || isAnonymous) {
     return (
       <Link
         href="/auth/signin"
