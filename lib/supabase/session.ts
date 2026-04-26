@@ -29,7 +29,25 @@ export async function updateSession(request: NextRequest) {
   );
 
   // Do NOT remove — this call is what actually refreshes the token.
-  await supabase.auth.getUser();
+  const { error } = await supabase.auth.getUser();
+
+  // If the cookie carries a JWT whose `sub` no longer maps to a real user
+  // (deleted account, wiped dev DB, project switch) every subsequent
+  // request would fail with `user_not_found`. Clear the dead cookie via
+  // signOut(local) — the setAll callback above writes the cleared cookies
+  // onto `response`, so the next request starts fresh.
+  if (error && isStaleSessionError(error.code)) {
+    await supabase.auth.signOut({ scope: "local" });
+  }
 
   return response;
+}
+
+function isStaleSessionError(code: string | undefined): boolean {
+  return (
+    code === "user_not_found" ||
+    code === "session_not_found" ||
+    code === "bad_jwt" ||
+    code === "refresh_token_not_found"
+  );
 }
