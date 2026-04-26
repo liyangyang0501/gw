@@ -62,37 +62,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (cancelled) return;
 
       if (data.session) {
-        // Session exists in storage — but if the tab sat idle long enough
-        // for access_token to expire AND the refresh timer didn't catch
-        // the wake-up, Supabase won't auto-refresh on demand. Verify the
-        // session is still alive; if refresh fails (refresh_token also
-        // stale) drop it and re-anon.
-        const expiresAtMs = (data.session.expires_at ?? 0) * 1000;
-        const stillFresh = expiresAtMs > Date.now() + 60_000; // 1-min buffer
-
-        if (stillFresh) {
-          setSession(data.session);
-          setLoading(false);
-          return;
-        }
-
-        const { data: refreshed, error: refreshErr } =
-          await supabase.auth.refreshSession();
+        // Validate the session against Supabase. getUser() refreshes the
+        // access_token automatically when it's near expiry, and surfaces
+        // user_not_found / session_not_found / bad_jwt when the JWT's
+        // `sub` no longer maps to a real user (deleted account, wiped dev
+        // DB, project switch). On any failure, drop the dead session and
+        // fall through to anonymous re-signup so the app stays usable.
+        const { error: validateErr } = await supabase.auth.getUser();
         if (cancelled) return;
 
-        if (!refreshErr && refreshed.session) {
-          setSession(refreshed.session);
+        if (!validateErr) {
+          // Re-read in case getUser refreshed the token under the hood.
+          const { data: fresh } = await supabase.auth.getSession();
+          if (cancelled) return;
+          setSession(fresh.session ?? data.session);
           setLoading(false);
           return;
         }
 
-        // Refresh failed — the whole session is dead. Fall through to
-        // anonymous re-signup below so the app stays usable.
         console.warn(
-          "[auth] stale session refresh failed, starting fresh anonymous:",
-          refreshErr?.message,
+          "[auth] dropping stale session, starting fresh anonymous:",
+          validateErr.code ?? validateErr.message,
         );
-        await supabase.auth.signOut();
+        await supabase.auth.signOut({ scope: "local" });
       }
 
       // No session (or we just cleared a dead one) — sign in anonymously
