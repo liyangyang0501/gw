@@ -8,6 +8,7 @@ import type { DrawnCard } from "@/lib/tarot";
 import { cardName } from "@/lib/tarot";
 import { hasCardArt } from "@/lib/card-art";
 import { DICTS, type Locale } from "@/lib/i18n";
+import { siteUrl } from "@/lib/site";
 
 export const runtime = "nodejs";
 
@@ -260,7 +261,7 @@ export async function GET(
               color: "#6e6452",
             }}
           >
-            mynoctua.com
+            {new URL(siteUrl()).hostname}
           </span>
         </div>
       </div>
