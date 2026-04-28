@@ -153,10 +153,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // the register page can tell them to sign in instead.
       const isAnon = session?.user?.is_anonymous === true;
       if (isAnon) {
-        const { error } = await supabase.auth.updateUser({
-          email: trimmed,
-          password,
-        });
+        const { error } = await supabase.auth.updateUser(
+          { email: trimmed, password },
+          { emailRedirectTo },
+        );
         if (error) return { error: error.message, needsVerification: false };
         // Supabase still requires email confirmation for the newly linked
         // email before password sign-in works.
