@@ -32,7 +32,7 @@ function fallbackCard() {
 // motion/react automatically — those users get the final state instantly.
 const REVEAL_INITIAL = { opacity: 0, y: 24 };
 const REVEAL_VIEW = { opacity: 1, y: 0 };
-const REVEAL_VP = { once: true, margin: "0px 0px -10% 0px" };
+const REVEAL_VP = { once: false, margin: "0px 0px -10% 0px" };
 const REVEAL_T = { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const };
 
 export default function Home() {

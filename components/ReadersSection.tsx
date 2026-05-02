@@ -66,7 +66,7 @@ const LAMP_VARIANTS: Variants = {
 };
 
 // Once-only viewport gate, fires when the section is ~10% into view.
-const SECTION_VP = { once: true, margin: "0px 0px -10% 0px" };
+const SECTION_VP = { once: false, margin: "0px 0px -10% 0px" };
 
 // ─── component ────────────────────────────────────────────────────────────
 
