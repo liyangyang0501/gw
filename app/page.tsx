@@ -271,7 +271,7 @@ export default function Home() {
             <motion.div
               className="shrink-0"
               initial={{ rotate: -12, y: 10, opacity: 0 }}
-              whileInView={{ rotate: -2, y: 0, opacity: 1 }}
+              whileInView={{ rotate: 0, y: 0, opacity: 1 }}
               viewport={REVEAL_VP}
               transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
               style={{ transformOrigin: "60% 100%" }}
