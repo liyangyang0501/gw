@@ -64,6 +64,25 @@ export default function Home() {
   const quote =
     t(quoteKey) === quoteKey ? t("quote.default") : t(quoteKey);
 
+  // Today's date as a hand-stamp on the tonight's-card section. Mounted
+  // once per render so the value is stable while the user scrolls — we
+  // don't need a midnight rollover effect on a marketing page.
+  const dateStamp = useMemo(() => {
+    const d = new Date();
+    if (locale === "zh") {
+      const wd = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][
+        d.getDay()
+      ];
+      return `${d.getMonth() + 1}月${d.getDate()}日 ${wd}`;
+    }
+    const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getDay()];
+    const mo = [
+      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    ][d.getMonth()];
+    return `${wd} ${d.getDate()} ${mo}`;
+  }, [locale]);
+
   // Fire once per session per locale. Reloads count as a new landing view.
   useEffect(() => {
     track("landing_viewed", { locale });
@@ -222,13 +241,15 @@ export default function Home() {
         {/* TONIGHT'S CARD — Luna's daily pull, teasered for /daily.
             Reveals on scroll-into-view; the card itself catches a small
             tilt as it lands so it feels dealt onto the table rather than
-            pasted. */}
+            pasted. The label carries today's date as a hand-stamp ("Luna's
+            card · Wed 30 Apr") and the attribution sits as a closing
+            signature, the way an artist signs a print. */}
         <motion.section
           initial={REVEAL_INITIAL}
           whileInView={REVEAL_VIEW}
           viewport={REVEAL_VP}
           transition={REVEAL_T}
-          className="px-5 py-14 mx-auto max-w-[680px]"
+          className="px-5 pt-14 pb-20 mx-auto max-w-[680px]"
         >
           <div className="flex items-center gap-4 mb-8">
             <div
@@ -238,6 +259,8 @@ export default function Home() {
             />
             <p className="font-label text-[10px] text-[var(--color-paper-faint)]">
               {t("landing.tonight.label")}
+              <span className="opacity-60 mx-2">·</span>
+              {dateStamp}
             </p>
           </div>
 
@@ -268,41 +291,22 @@ export default function Home() {
                 {cardName(nightly, locale)}
               </p>
               <p
-                className="text-[var(--color-paper-dim)]"
+                className="text-[var(--color-paper-dim)] mb-5"
                 style={{ fontSize: "1rem", lineHeight: 1.6 }}
               >
                 {quote}
               </p>
+              <p
+                className="font-label text-[10px] text-[var(--color-paper-faint)] flex items-center gap-3"
+                aria-hidden
+              >
+                <span
+                  className="inline-block h-[1px] w-4"
+                  style={{ background: "var(--color-paper-faint)" }}
+                />
+                {t("landing.tonight.attr")}
+              </p>
             </div>
-          </Link>
-        </motion.section>
-
-        {/* FINAL CTA — the closing question + entrance to chat. A small ✦
-            sits above the question as the closing punctuation of the page;
-            mirrors the threshold ornament between hero and readers and
-            makes the page feel composed end-to-end. */}
-        <motion.section
-          initial={REVEAL_INITIAL}
-          whileInView={REVEAL_VIEW}
-          viewport={REVEAL_VP}
-          transition={REVEAL_T}
-          className="px-5 pt-10 pb-20 mx-auto max-w-[680px] text-center"
-        >
-          <span
-            aria-hidden
-            className="block font-display text-[16px] mb-6"
-            style={{ color: "var(--color-amber)", fontStyle: "normal" }}
-          >
-            ✦
-          </span>
-          <p
-            className="font-display italic text-[var(--color-paper)] mb-7"
-            style={{ fontSize: "clamp(1.5rem, 5vw, 2.2rem)", lineHeight: 1.2 }}
-          >
-            {t("landing.final.q")}
-          </p>
-          <Link href="/chat" className="btn-ink">
-            {t("landing.final.cta")}
           </Link>
         </motion.section>
       </main>

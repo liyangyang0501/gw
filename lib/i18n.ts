@@ -25,8 +25,7 @@ type Dict = {
   "landing.letter.p2": string;
   "landing.letter.sig": string;
   "landing.tonight.label": string;
-  "landing.final.q": string;
-  "landing.final.cta": string;
+  "landing.tonight.attr": string;
   "landing.footer": string;
   // Tiny cue under the hero CTA, fades on scroll
   "landing.scroll_hint": string;
@@ -254,9 +253,8 @@ const EN: Dict = {
   "landing.letter.p2":
     "I pull three cards and tell you what they say. No mysticism.",
   "landing.letter.sig": "— Luna",
-  "landing.tonight.label": "Luna's card for tonight",
-  "landing.final.q": "What have you been circling?",
-  "landing.final.cta": "Ask Luna",
+  "landing.tonight.label": "Luna's card",
+  "landing.tonight.attr": "Drawn at midnight, Edinburgh",
   "landing.footer": "noctua · tarot after dark",
   "landing.scroll_hint": "scroll to step inside",
   "footer.privacy": "privacy",
@@ -521,9 +519,8 @@ const ZH: Dict = {
   "landing.letter.p2":
     "我抽三张牌，直接告诉你牌在说什么。不扯玄学。",
   "landing.letter.sig": "—— 露娜",
-  "landing.tonight.label": "露娜今晚的牌",
-  "landing.final.q": "最近心里绕不开的，是什么？",
-  "landing.final.cta": "问问露娜",
+  "landing.tonight.label": "露娜的牌",
+  "landing.tonight.attr": "深夜抽于爱丁堡",
   "landing.footer": "noctua · 深夜的塔罗",
   "landing.scroll_hint": "向下走 · 进店",
   "footer.privacy": "隐私",

@@ -217,7 +217,7 @@ function LunaStation({ onSit }: { onSit: () => void }) {
           The amber outline reads as the warm rim-light of the lamp above. */}
       <motion.div
         variants={STATION_ITEM}
-        className="relative rounded-[3px] overflow-hidden mb-8"
+        className="relative rounded-[3px] overflow-hidden mb-5"
         style={{
           width: "min(280px, 80%)",
           aspectRatio: "4 / 5",
@@ -234,6 +234,77 @@ function LunaStation({ onSit }: { onSit: () => void }) {
           sizes="(max-width: 768px) 80vw, 280px"
           priority={false}
         />
+      </motion.div>
+
+      {/* Desk objects — the four things her bio names (cat Fowl, books,
+          tarot deck, oil lamp), drawn as small painted-icon glyphs on a
+          thin baseline. Decorative; the strip reads as "things on the
+          table," not navigation. */}
+      <motion.div
+        variants={STATION_ITEM}
+        aria-hidden
+        className="relative flex items-end justify-center gap-5 h-9 mb-6"
+        style={{ color: "var(--color-paper-faint)" }}
+      >
+        <span
+          className="absolute left-0 right-0 bottom-0 h-px"
+          style={{
+            background:
+              "linear-gradient(to right, transparent, var(--color-line), transparent)",
+          }}
+        />
+        {/* Fowl, the cat — minimal silhouette */}
+        <svg width="22" height="14" viewBox="0 0 22 14" fill="currentColor">
+          <path d="M0 13 C0 7 2 4 5 3 L6 0 L7 3 L10 0 L11 3 C16 4 22 6 22 13 Z" />
+        </svg>
+        {/* Stacked books */}
+        <svg
+          width="18"
+          height="14"
+          viewBox="0 0 18 14"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1"
+        >
+          <rect x="1.5" y="3" width="14" height="3.5" />
+          <rect x="0.5" y="6.5" width="16" height="3.5" />
+          <rect x="2.5" y="10" width="13" height="3" />
+        </svg>
+        {/* Tarot deck — two stacked cards with a small star on the top one */}
+        <svg
+          width="14"
+          height="20"
+          viewBox="0 0 14 20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1"
+        >
+          <rect x="1" y="1" width="9" height="14" />
+          <rect x="3" y="3" width="9" height="14" />
+          <path
+            d="M5.5 7 L6 10 L9 10.5 L6 11 L5.5 14 L5 11 L2 10.5 L5 10 Z"
+            fill="currentColor"
+            stroke="none"
+            opacity="0.6"
+          />
+        </svg>
+        {/* Oil lamp — flame above a small base */}
+        <svg
+          width="10"
+          height="20"
+          viewBox="0 0 10 20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1"
+        >
+          <path
+            d="M5 2 C2 7 2 12 5 14 C8 12 8 7 5 2 Z"
+            fill="currentColor"
+            opacity="0.4"
+          />
+          <line x1="3" y1="14" x2="7" y2="14" />
+          <rect x="3.5" y="14" width="3" height="5" />
+        </svg>
       </motion.div>
 
       <motion.p
@@ -314,7 +385,7 @@ function KaiStation() {
           spell it out. */}
       <motion.div
         variants={STATION_ITEM}
-        className="relative rounded-[3px] overflow-hidden mb-8"
+        className="relative rounded-[3px] overflow-hidden mb-5"
         style={{
           width: "min(280px, 80%)",
           aspectRatio: "4 / 5",
@@ -323,6 +394,36 @@ function KaiStation() {
         }}
       >
         <EmptyChair />
+      </motion.div>
+
+      {/* Empty desk — single unlit candle sits on the same baseline as
+          Luna's strip, so the two columns feel like two tables in the
+          same room. The wick has a dashed flame above it: the candle
+          hasn't been lit yet. */}
+      <motion.div
+        variants={STATION_ITEM}
+        aria-hidden
+        className="relative flex items-end justify-center h-9 mb-6 opacity-50"
+        style={{ color: "var(--color-paper-faint)" }}
+      >
+        <span
+          className="absolute left-0 right-0 bottom-0 h-px"
+          style={{
+            background:
+              "linear-gradient(to right, transparent, var(--color-line), transparent)",
+          }}
+        />
+        <svg
+          width="10"
+          height="20"
+          viewBox="0 0 10 20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1"
+        >
+          <line x1="5" y1="2" x2="5" y2="6" strokeDasharray="1 1" />
+          <rect x="3.5" y="6" width="3" height="13" />
+        </svg>
       </motion.div>
 
       <motion.p
