@@ -25,9 +25,10 @@ type Dict = {
   "landing.letter.p2": string;
   "landing.letter.sig": string;
   "landing.tonight.label": string;
-  "landing.final.q": string;
-  "landing.final.cta": string;
+  "landing.tonight.attr": string;
   "landing.footer": string;
+  // Tiny cue under the hero CTA, fades on scroll
+  "landing.scroll_hint": string;
   "footer.privacy": string;
   "footer.terms": string;
   // Compose
@@ -217,13 +218,19 @@ type Dict = {
   "share.og.asked": string; // small label above the original question on the share PNG
   // Readers (Luna + Kai character intro on landing)
   "readers.section.label": string;
+  "readers.section.heading": string;
   "readers.luna.name": string;
   "readers.luna.tagline": string;
   "readers.luna.bio": string;
+  "readers.luna.status": string; // "Reading tonight"
+  "readers.luna.cta": string; // "Sit with Luna"
   "readers.kai.name": string;
   "readers.kai.tagline": string;
   "readers.kai.teaser.label": string;
   "readers.kai.teaser.body": string;
+  "readers.kai.status": string; // "The seat is being warmed"
+  "readers.kai.cta_disabled": string; // "Soon"
+  "readers.house_note": string; // "First one's on the house"
   "readers.drawer.label": string;
   "readers.drawer.close": string;
   // Metadata
@@ -232,12 +239,11 @@ type Dict = {
 };
 
 const EN: Dict = {
-  "landing.kicker": "an ai tarot reader",
+  "landing.kicker": "tarot, after dark",
   "landing.h1.line1": "Three cards.",
   "landing.h1.line2": "One question.",
   "landing.h1.line3": "Right now.",
-  "landing.intro":
-    "Tarot isn't fortune-telling. Tell me what's going on, I'll pull three cards, and I'll tell you what they say.\n\n— Luna",
+  "landing.intro": "For the question you keep coming back to.",
   "landing.cta": "Begin your reading",
   "landing.free": "first one's on the house",
   "landing.letter.label": "a note from luna",
@@ -247,10 +253,10 @@ const EN: Dict = {
   "landing.letter.p2":
     "I pull three cards and tell you what they say. No mysticism.",
   "landing.letter.sig": "— Luna",
-  "landing.tonight.label": "tonight's card",
-  "landing.final.q": "What have you been circling?",
-  "landing.final.cta": "Ask Luna",
+  "landing.tonight.label": "Luna's card",
+  "landing.tonight.attr": "Drawn at midnight, Edinburgh",
   "landing.footer": "noctua · tarot after dark",
+  "landing.scroll_hint": "scroll to step inside",
   "footer.privacy": "privacy",
   "footer.terms": "terms",
 
@@ -474,16 +480,22 @@ const EN: Dict = {
   "waitlist.submitted": "You're in. I'll write when it's ready.",
   "waitlist.error": "Something went wrong. Try again.",
 
-  "readers.section.label": "readers",
+  "readers.section.label": "Inside the shop",
+  "readers.section.heading": "Tonight's readers",
   "readers.luna.name": "Luna",
   "readers.luna.tagline": "after dark in the old town",
   "readers.luna.bio":
     "Luna, 31, from Edinburgh. Spent her twenties in London reading English, came back to the Old Town at 29 to open a secondhand bookshop — where a black-and-white cat named Fowl lives on the counter. Learned tarot from her Irish grandmother at sixteen, a quiet Celtic tradition.",
+  "readers.luna.status": "Reading tonight",
+  "readers.luna.cta": "Sit with Luna",
   "readers.kai.name": "Kai",
   "readers.kai.tagline": "arriving soon",
   "readers.kai.teaser.label": "coming soon",
   "readers.kai.teaser.body":
     "A different voice. A different way of sitting with the cards.",
+  "readers.kai.status": "The seat is being warmed",
+  "readers.kai.cta_disabled": "Soon",
+  "readers.house_note": "First one's on the house",
   "readers.drawer.label": "reader",
   "readers.drawer.close": "close",
 
@@ -493,12 +505,11 @@ const EN: Dict = {
 };
 
 const ZH: Dict = {
-  "landing.kicker": "AI 塔罗师",
+  "landing.kicker": "深夜塔罗",
   "landing.h1.line1": "三张牌。",
   "landing.h1.line2": "一个问题。",
   "landing.h1.line3": "就现在。",
-  "landing.intro":
-    "塔罗不是算命。你跟我说事，我抽三张牌，直接告诉你牌在讲什么。\n\n—— 露娜",
+  "landing.intro": "心里那件绕不开的事。",
   "landing.cta": "开始占卜",
   "landing.free": "第一次算我请",
   "landing.letter.label": "露娜写的几句",
@@ -508,10 +519,10 @@ const ZH: Dict = {
   "landing.letter.p2":
     "我抽三张牌，直接告诉你牌在说什么。不扯玄学。",
   "landing.letter.sig": "—— 露娜",
-  "landing.tonight.label": "今日的牌",
-  "landing.final.q": "最近心里绕不开的，是什么？",
-  "landing.final.cta": "问问露娜",
+  "landing.tonight.label": "露娜的牌",
+  "landing.tonight.attr": "深夜抽于爱丁堡",
   "landing.footer": "noctua · 深夜的塔罗",
+  "landing.scroll_hint": "向下走 · 进店",
   "footer.privacy": "隐私",
   "footer.terms": "使用条款",
 
@@ -727,16 +738,22 @@ const ZH: Dict = {
   "waitlist.submitted": "好了。上线我会写信告诉你。",
   "waitlist.error": "出了点问题。再试一次。",
 
-  "readers.section.label": "塔罗师",
+  "readers.section.label": "店里",
+  "readers.section.heading": "今晚的塔罗师",
   "readers.luna.name": "露娜",
   "readers.luna.tagline": "在老城的夜里",
   "readers.luna.bio":
     "露娜，31 岁，爱丁堡人。18 岁去伦敦读英文系，29 岁搬回老城开了家二手书店，店里养着一只叫 Fowl 的黑白猫。十六岁跟外婆学塔罗——外婆是爱尔兰移民，走凯尔特那一脉。",
+  "readers.luna.status": "今晚开张",
+  "readers.luna.cta": "和露娜坐下",
   "readers.kai.name": "凯",
   "readers.kai.tagline": "正在入职",
   "readers.kai.teaser.label": "正在入职",
   "readers.kai.teaser.body":
     "另一个声音。另一种陪你读牌的方式。",
+  "readers.kai.status": "座位还在暖着",
+  "readers.kai.cta_disabled": "暂未开张",
+  "readers.house_note": "第一次算我请",
   "readers.drawer.label": "塔罗师",
   "readers.drawer.close": "关闭",
 

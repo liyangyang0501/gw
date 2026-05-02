@@ -291,6 +291,45 @@ html[lang="zh"] .letter-body .dropcap {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Reader-station lamp: a slow, irregular flicker at the brightness end
+   of the cycle plus a softer dip mid-cycle. Subtle on purpose — the eye
+   should catch it only on the second look. ~7 second period so it never
+   competes with the user's reading rhythm. */
+.lamp-lit {
+  animation: lamp-flicker 7s ease-in-out infinite;
+}
+@keyframes lamp-flicker {
+  0%, 100%   { opacity: 1; filter: brightness(1); }
+  18%        { opacity: 0.94; filter: brightness(0.96); }
+  19%        { opacity: 0.86; filter: brightness(0.9); }
+  21%        { opacity: 0.96; filter: brightness(0.98); }
+  46%        { opacity: 1; filter: brightness(1.04); }
+  47%        { opacity: 0.92; filter: brightness(0.95); }
+  49%        { opacity: 1; filter: brightness(1); }
+  72%        { opacity: 0.97; filter: brightness(0.97); }
+}
+
+/* Soft pulse on the small "reading tonight" indicator dot — a subtle
+   heartbeat for the active station's status badge. */
+.lamp-pulse {
+  animation: lamp-pulse 2.6s ease-in-out infinite;
+}
+@keyframes lamp-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+
+/* The wash of warm light on Luna's column: very gentle breathing in
+   sync with the lamp flicker, so the radial-gradient halo feels alive. */
+.lamp-wash-lit {
+  animation: lamp-wash 7s ease-in-out infinite;
+}
+@keyframes lamp-wash {
+  0%, 100% { opacity: 1; }
+  19%      { opacity: 0.88; }
+  47%      { opacity: 0.94; }
+}
+
 ::selection {
   background: var(--color-amber);
   color: var(--color-ink-0);
