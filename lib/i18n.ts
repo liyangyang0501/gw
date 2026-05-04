@@ -743,7 +743,7 @@ const ZH: Dict = {
   "readers.luna.name": "露娜",
   "readers.luna.tagline": "在老城的夜里",
   "readers.luna.bio":
-    "露娜，31 岁，爱丁堡人。18 岁去伦敦读英文系，29 岁搬回老城开了家二手书店，店里养着一只叫 Fowl 的黑白猫。十六岁跟外婆学塔罗——外婆是爱尔兰移民，走凯尔特那一脉。",
+    "露娜，31 岁，爱丁堡人。18 岁去伦敦读英文系，29 岁搬回老城开了家二手书店，店里养着一只叫 Fowl 的黑白猫。十六岁跟外婆学塔罗——外婆是爱尔兰移民。",
   "readers.luna.status": "今晚开张",
   "readers.luna.cta": "和露娜坐下",
   "readers.kai.name": "凯",
