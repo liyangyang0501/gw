@@ -5,14 +5,21 @@ import { useEffect, useState } from "react";
 import { useAuth } from "./AuthProvider";
 import { useLocale } from "./LocaleProvider";
 
-// Header user widget.
-// - Anonymous: shows a small "sign in" link.
-// - Signed in (email linked): shows a dropdown with email, history, sign out.
-// - Loading: renders nothing (avoid flicker).
 export function UserMenu() {
   const { t } = useLocale();
   const { user, isAnonymous, loading, signOut } = useAuth();
   const [open, setOpen] = useState(false);
+  const [isPro, setIsPro] = useState(false);
+  const [portalLoading, setPortalLoading] = useState(false);
+
+  // Fetch subscription status once user is known.
+  useEffect(() => {
+    if (!user || isAnonymous) return;
+    fetch("/api/stripe/status")
+      .then((r) => r.json())
+      .then((d: { isPro: boolean }) => setIsPro(d.isPro))
+      .catch(() => {});
+  }, [user, isAnonymous]);
 
   // Close menu on Escape
   useEffect(() => {
@@ -24,16 +31,31 @@ export function UserMenu() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
+  async function handleManage() {
+    setPortalLoading(true);
+    setOpen(false);
+    try {
+      const res = await fetch("/api/stripe/portal", { method: "POST" });
+      const { url } = await res.json() as { url: string };
+      window.location.href = url;
+    } catch {
+      setPortalLoading(false);
+    }
+  }
+
+  async function handleUpgrade() {
+    setOpen(false);
+    try {
+      const res = await fetch("/api/stripe/checkout", { method: "POST" });
+      const { url } = await res.json() as { url: string };
+      window.location.href = url;
+    } catch {}
+  }
+
   if (loading) {
-    // Initial bootstrap: render a sized-but-empty slot so the header
-    // doesn't jump as the auth provider resolves who's logged in.
     return <span className="inline-block w-6 h-6" aria-hidden />;
   }
 
-  // No user (just signed out, no anon yet) OR anonymous: same affordance
-  // — a sign-in link. The old code shortcircuited on `!user` and rendered
-  // the empty placeholder, which left users staring at a blank header
-  // until they refreshed.
   if (!user || isAnonymous) {
     return (
       <Link
@@ -67,7 +89,7 @@ export function UserMenu() {
           }}
           title={user.email ?? undefined}
         >
-          {label}
+          {portalLoading ? "…" : label}
         </button>
 
         {open && (
@@ -78,7 +100,7 @@ export function UserMenu() {
           >
             {user.email && (
               <li
-                className="px-3 py-2 border-b border-[var(--color-line)] mb-1"
+                className="px-3 py-2 border-b border-[var(--color-line)] mb-1 flex items-center gap-2"
                 style={{
                   fontFamily: "var(--font-body)",
                   fontSize: "12px",
@@ -86,7 +108,19 @@ export function UserMenu() {
                   wordBreak: "break-all",
                 }}
               >
-                {user.email}
+                <span>{user.email}</span>
+                {isPro && (
+                  <span
+                    className="ml-auto shrink-0 px-1.5 py-0.5 rounded-sm font-label"
+                    style={{
+                      fontSize: "9px",
+                      background: "var(--color-amber-deep)",
+                      color: "var(--color-bg)",
+                    }}
+                  >
+                    {t("pro.badge")}
+                  </span>
+                )}
               </li>
             )}
             <li>
@@ -101,6 +135,33 @@ export function UserMenu() {
               >
                 {t("header.readings")}
               </Link>
+            </li>
+            <li>
+              {isPro ? (
+                <button
+                  type="button"
+                  onClick={() => void handleManage()}
+                  className="w-full text-left px-3 py-2 rounded-[2px] text-[13px] transition-colors hover:bg-[oklch(26%_0.022_54/0.6)] cursor-pointer"
+                  style={{
+                    fontFamily: "var(--font-body)",
+                    color: "var(--color-paper-dim)",
+                  }}
+                >
+                  {t("pro.manage")}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => void handleUpgrade()}
+                  className="w-full text-left px-3 py-2 rounded-[2px] text-[13px] transition-colors hover:bg-[oklch(26%_0.022_54/0.6)] cursor-pointer"
+                  style={{
+                    fontFamily: "var(--font-body)",
+                    color: "var(--color-amber-deep)",
+                  }}
+                >
+                  {t("pro.upgrade.cta")}
+                </button>
+              )}
             </li>
             <li>
               <button
@@ -122,7 +183,6 @@ export function UserMenu() {
         )}
       </div>
 
-      {/* Outside-click backdrop */}
       {open && (
         <button
           type="button"

@@ -13,48 +13,29 @@ type Props = {
   onClose: () => void;
 };
 
-// Shown when a user hits a daily quota (3 readings or 30 chat turns).
-// Two-stage: the wall message first, then a waitlist email capture if
-// they click "unlock". This is lead-gen for whenever we actually ship
-// paid — and click-through measures willingness to pay without us
-// building any of it yet.
 export function QuotaModal({ open, surface, onClose }: Props) {
   const { t } = useLocale();
-  const [stage, setStage] = useState<"wall" | "waitlist" | "done">("wall");
-  const [email, setEmail] = useState("");
-  const [submitting, setSubmitting] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  function reset() {
-    setStage("wall");
-    setEmail("");
-    setSubmitting(false);
-    setError(null);
-  }
-
   function handleClose() {
-    reset();
+    setLoading(false);
+    setError(null);
     onClose();
   }
 
-  async function submitEmail() {
-    const trimmed = email.trim();
-    if (!trimmed) return;
-    setSubmitting(true);
+  async function handleUpgrade() {
+    setLoading(true);
     setError(null);
+    track("pro_upgrade_clicked", { surface });
     try {
-      const res = await fetch("/api/waitlist/pro", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: trimmed, surface }),
-      });
+      const res = await fetch("/api/stripe/checkout", { method: "POST" });
       if (!res.ok) throw new Error(String(res.status));
-      track("waitlist_pro_submitted", { surface });
-      setStage("done");
+      const { url } = await res.json() as { url: string };
+      window.location.href = url;
     } catch {
-      setError(t("waitlist.error"));
-    } finally {
-      setSubmitting(false);
+      setError(t("pro.upgrade.error"));
+      setLoading(false);
     }
   }
 
@@ -82,112 +63,40 @@ export function QuotaModal({ open, surface, onClose }: Props) {
             className="relative w-full max-w-[420px] bg-[var(--color-bg)] border border-[var(--color-line)] rounded-[4px] p-6 sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
-            {stage === "wall" && (
-              <div>
-                <h2
-                  className="font-display italic text-[var(--color-paper)] mb-3"
-                  style={{ fontSize: "clamp(1.3rem, 5vw, 1.7rem)" }}
-                >
-                  {title}
-                </h2>
-                <p
-                  className="text-[var(--color-paper-dim)] mb-8"
-                  style={{ fontSize: "1rem", lineHeight: 1.65 }}
-                >
-                  {t("quota.exhausted.body")}
-                </p>
-                <div className="flex items-center gap-4 flex-wrap">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      track("waitlist_pro_opened", { surface });
-                      setStage("waitlist");
-                    }}
-                    className="btn-ink"
-                  >
-                    {t("quota.exhausted.unlock")}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleClose}
-                    className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors"
-                  >
-                    {t("quota.exhausted.later")}
-                  </button>
-                </div>
-              </div>
+            <h2
+              className="font-display italic text-[var(--color-paper)] mb-3"
+              style={{ fontSize: "clamp(1.3rem, 5vw, 1.7rem)" }}
+            >
+              {title}
+            </h2>
+            <p
+              className="text-[var(--color-paper-dim)] mb-8"
+              style={{ fontSize: "1rem", lineHeight: 1.65 }}
+            >
+              {t("pro.upgrade.body")}
+            </p>
+            {error && (
+              <p className="font-label text-[10px] text-[var(--color-wine)] mb-4">
+                {error}
+              </p>
             )}
-
-            {stage === "waitlist" && (
-              <div>
-                <h2
-                  className="font-display italic text-[var(--color-paper)] mb-3"
-                  style={{ fontSize: "clamp(1.3rem, 5vw, 1.7rem)" }}
-                >
-                  {t("waitlist.title")}
-                </h2>
-                <p
-                  className="text-[var(--color-paper-dim)] mb-6"
-                  style={{ fontSize: "1rem", lineHeight: 1.65 }}
-                >
-                  {t("waitlist.desc")}
-                </p>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      void submitEmail();
-                    }
-                  }}
-                  placeholder={t("waitlist.email.placeholder")}
-                  disabled={submitting}
-                  className="journal-input"
-                />
-                {error && (
-                  <p className="font-label text-[10px] text-[var(--color-wine)] mt-2">
-                    {error}
-                  </p>
-                )}
-                <div className="mt-5 flex items-center gap-4 flex-wrap">
-                  <button
-                    type="button"
-                    onClick={() => void submitEmail()}
-                    disabled={!email.trim() || submitting}
-                    className="btn-ink disabled:opacity-40 disabled:cursor-not-allowed"
-                  >
-                    {submitting ? t("waitlist.submitting") : t("waitlist.submit")}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleClose}
-                    className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors ml-auto"
-                  >
-                    {t("quota.exhausted.later")}
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {stage === "done" && (
-              <div>
-                <p
-                  className="text-[var(--color-paper)] mb-6"
-                  style={{ fontSize: "1.05rem", lineHeight: 1.6 }}
-                >
-                  {t("waitlist.submitted")}
-                </p>
-                <button
-                  type="button"
-                  onClick={handleClose}
-                  className="btn-ghost"
-                >
-                  {t("quota.exhausted.later")}
-                </button>
-              </div>
-            )}
+            <div className="flex items-center gap-4 flex-wrap">
+              <button
+                type="button"
+                onClick={() => void handleUpgrade()}
+                disabled={loading}
+                className="btn-ink disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                {loading ? t("pro.upgrade.loading") : t("pro.upgrade.cta")}
+              </button>
+              <button
+                type="button"
+                onClick={handleClose}
+                className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors"
+              >
+                {t("quota.exhausted.later")}
+              </button>
+            </div>
           </motion.div>
         </motion.div>
       )}

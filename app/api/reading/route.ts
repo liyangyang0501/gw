@@ -10,6 +10,7 @@ import {
   recordUsage,
 } from "@/lib/db/usage";
 import { hasReadingQuota, isOwnerEmail } from "@/lib/db/quota";
+import { isProUser } from "@/lib/db/subscriptions";
 import { TRUNCATION_NOTE } from "@/lib/reading/truncation";
 
 export const runtime = "nodejs";
@@ -65,8 +66,8 @@ export async function POST(req: Request) {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return new Response("unauthorized", { status: 401 });
-  const ownerBypass = isOwnerEmail(user.email);
-  if (!ownerBypass) {
+  const bypass = isOwnerEmail(user.email) || (await isProUser(supabase, user.id));
+  if (!bypass) {
     if (!(await hasReadingQuota(supabase, user.id, characterId))) {
       return new Response("quota-exceeded", { status: 429 });
     }

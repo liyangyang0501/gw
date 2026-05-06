@@ -14,6 +14,7 @@ import {
   recordUsage,
 } from "@/lib/db/usage";
 import { hasChatQuota, isOwnerEmail } from "@/lib/db/quota";
+import { isProUser } from "@/lib/db/subscriptions";
 
 const MAX_USER_MESSAGE_CHARS = 2000;
 // Cap is generous on purpose. Luna's chat system prompt already tells
@@ -98,8 +99,8 @@ export async function POST(req: Request) {
   // so the user-legible error fires first on normal usage.
   // Owner emails in NEXT_PUBLIC_NOCTUA_OWNER_EMAILS skip both gates so
   // the product owner can iterate without hitting their own paywall.
-  const ownerBypass = isOwnerEmail(user.email);
-  if (!ownerBypass) {
+  const bypass = isOwnerEmail(user.email) || (await isProUser(supabase, user.id));
+  if (!bypass) {
     if (!(await hasChatQuota(supabase, user.id, characterId))) {
       return new Response("quota-exceeded", { status: 429 });
     }

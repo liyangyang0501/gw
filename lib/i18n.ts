@@ -95,6 +95,13 @@ type Dict = {
   "waitlist.submitting": string;
   "waitlist.submitted": string;
   "waitlist.error": string;
+  // Pro upgrade
+  "pro.badge": string;
+  "pro.upgrade.cta": string;
+  "pro.upgrade.body": string;
+  "pro.upgrade.loading": string;
+  "pro.upgrade.error": string;
+  "pro.manage": string;
   // Positions
   "pos.past": string;
   "pos.present": string;
@@ -348,6 +355,13 @@ const EN: Dict = {
   "header.readings": "readings",
   "header.account": "account",
   "header.signout": "sign out",
+  "pro.badge": "Pro",
+  "pro.upgrade.cta": "Go Pro · $8 / month",
+  "pro.upgrade.body":
+    "Pro members get unlimited readings and chats with Luna — and early access to Kai when he opens.",
+  "pro.upgrade.loading": "Opening checkout…",
+  "pro.upgrade.error": "Something went wrong. Try again.",
+  "pro.manage": "Manage subscription",
   "auth.signin.title": "Sign in",
   "auth.signin.desc": "Welcome back. Sign in with the email and password you registered with.",
   "auth.signin.email_placeholder": "you@example.com",
@@ -614,6 +628,12 @@ const ZH: Dict = {
   "header.readings": "历史",
   "header.account": "账号",
   "header.signout": "退出",
+  "pro.badge": "Pro",
+  "pro.upgrade.cta": "升级 Pro · $8/月",
+  "pro.upgrade.body": "Pro 会员无限次解读和与露娜的对话——凯开门时也优先体验。",
+  "pro.upgrade.loading": "跳转中…",
+  "pro.upgrade.error": "出了点问题，请重试。",
+  "pro.manage": "管理订阅",
   "auth.signin.title": "登录",
   "auth.signin.desc": "用你注册时的邮箱和密码登录。",
   "auth.signin.email_placeholder": "your@email.com",
