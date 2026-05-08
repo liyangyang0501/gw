@@ -34,6 +34,7 @@ export async function POST() {
     customer: customerId,
     mode: "subscription",
     line_items: [{ price: process.env.STRIPE_PRICE_ID!, quantity: 1 }],
+    automatic_payment_methods: { enabled: true },
     success_url: `${siteUrl()}/?checkout=success`,
     cancel_url: `${siteUrl()}/?checkout=canceled`,
     metadata: { supabase_user_id: user.id },
