@@ -1,0 +1,1819 @@
+# Luna Deck · MJ Prompts · 56 张小阿卡纳
+
+> 使用方法、Style block、负向 prompt、参数与 `prompts-luna.md` 完全一致。
+> 先上传 `public/cards/luna/hermit.png` 作为 style reference anchor，再跑每张牌的 prompt。
+> 完成后保存到 `public/cards/luna/<card-id>.png`，刷新 `/art-preview` 验证。
+
+---
+
+## 共用 Style block（每张 prompt 都已嵌入）
+
+```
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (for the single focal
+light source only), faint warm brown, cream paper tone. No digital
+gloss, no gradient backgrounds, no particle effects, no glowing auras
+beyond the intended amber focal point. 19th-century book plate
+engraving feel, not modern digital art. Generous negative space,
+at least 40% background breathing room. NO text, NO Roman numerals,
+NO borders — the card frame is added separately in code.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+```
+
+## 共用负向 prompt
+
+```
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, Instagram aesthetic, busy backgrounds,
+multiple focal points, color saturation, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, aged paper border, irregular
+frame, uneven edges
+```
+
+## 共用参数
+
+```
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+# 权杖 Wands（14 张）
+
+## wands_ace · Ace of Wands 权杖王牌
+
+**原型**：创造力的第一道火花，意志的礼物。
+
+```
+A quiet illustration for a tarot card: a single wooden staff emerging
+from a hand reaching down from clouds, held upright against a plain
+cream background. The staff is rough-hewn with small sprouting leaves
+along its length — signs of new life growing from raw wood. A single
+amber glow emanates from the tip of the staff, the only warm light in
+the composition. The hand is strong and certain. Composition centered
+and vertical, the staff occupying the full height of the frame with
+generous negative space around it.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (tip glow only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## wands_2 · Two of Wands 权杖二
+
+**原型**：站在高处，握着世界，眺望还未去的地方。
+
+```
+A quiet illustration for a tarot card: a cloaked figure standing on
+a stone parapet or castle wall, facing away, looking out over a vast
+landscape of hills and distant water. One hand grips a wooden staff
+planted beside them; the other hand holds a small globe. The figure
+is still, contemplative, at the edge of something. A single amber
+lantern hangs from the staff — the only warm light source. Background:
+ink-wash hills and sea fading to cream paper at the horizon.
+Composition: figure in upper-center third, landscape in lower two-thirds.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (lantern only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## wands_3 · Three of Wands 权杖三
+
+**原型**：等待从远处归来的船，事情已经出发了。
+
+```
+A quiet illustration for a tarot card: a solitary figure in a long
+cloak standing on a rocky coastal cliff, three wooden staffs planted
+around them. The figure faces away, watching three small sailing ships
+on the distant sea below. The posture is patient, expectant — someone
+who has already sent something out and is watching for its return.
+A single amber lantern glows near one of the staffs. Background: vast
+ink-wash water and horizon fading to cream paper.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (lantern only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## wands_4 · Four of Wands 权杖四
+
+**原型**：庆典，一个安全落脚的时刻。
+
+```
+A quiet illustration for a tarot card: four tall wooden staffs planted
+in the earth forming a simple gateway arch, hung with garlands of
+leaves and flowers. Through the arch, two small figures approach in
+celebration, arms slightly raised. The scene is warm, settled, a
+moment of arrival and rest. A single amber lantern hangs at the apex
+of the arch — the only warm light. Background: a soft ink-wash manor
+or country house in the distance, trees framing the sides.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (lantern only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## wands_5 · Five of Wands 权杖五
+
+**原型**：混战，每个人都在推，摩擦中有能量。
+
+```
+A quiet illustration for a tarot card: five figures in plain tunics
+and cloaks, each holding a long wooden staff, mid-motion in a loosely
+chaotic group — staves crossing, figures jostling, no clear victor.
+The scene reads as spirited friction rather than violence: a training
+bout, a debate made physical. No blood, no anger — just competing
+forces. Background: open ink-wash field, spare. No single amber light;
+the whole scene is rendered in even ink tones.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 35% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## wands_6 · Six of Wands 权杖六
+
+**原型**：归来的胜利者，被认可的时刻。
+
+```
+A quiet illustration for a tarot card: a rider on horseback moving
+through a crowd, head crowned with a simple laurel wreath, holding
+a tall staff upright with a small wreath at its tip. Five figures
+on foot line the path, each raising their own staff in salute. The
+rider's posture is proud but not arrogant — earned recognition. A
+single amber torch burns at the front of the procession. Background:
+spare ink-wash buildings, crowd fading to cream paper.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (torch only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## wands_7 · Seven of Wands 权杖七
+
+**原型**：孤身守住高地，六根杖从下方逼来。
+
+```
+A quiet illustration for a tarot card: a lone figure standing on
+a raised rocky outcrop, gripping a long staff defensively, feet
+planted wide. From below the frame's edge, six staves press upward
+toward the figure — unseen hands holding them. The figure is
+battle-worn but resolute, still standing. Expression: determined,
+not desperate. A single amber glow from a torch behind the figure
+— the only warm light. Background: dark ink-wash sky fading to cream.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (torch only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## wands_8 · Eight of Wands 权杖八
+
+**原型**：八根杖在空中飞驰，速度和方向感。
+
+```
+A quiet illustration for a tarot card: eight wooden staffs in
+diagonal flight across the frame, all moving in the same direction
+with strong forward momentum — like arrows shot from the same bow.
+No figures. The staffs are detailed with small leaf buds. Background:
+open ink-wash landscape below, clear sky above, fading to cream paper.
+The composition is all motion and directionality. No amber light needed
+— this card is about speed, not warmth.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 40% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## wands_9 · Nine of Wands 权杖九
+
+**原型**：受伤但还站着，最后一关。
+
+```
+A quiet illustration for a tarot card: a lone figure leaning on a
+tall staff, head bandaged, posture weary but upright. Behind the
+figure, eight staves are planted in a row like a fence — obstacles
+already passed. The figure looks over their shoulder, still watchful,
+still in it. A single amber lantern at the top of the staff the
+figure grips — the only warm light. Background: ink-wash open ground,
+sparse, fading to cream.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (lantern only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## wands_10 · Ten of Wands 权杖十
+
+**原型**：扛着太多，但快到了。
+
+```
+A quiet illustration for a tarot card: a figure bent forward under
+the weight of ten long wooden staffs bundled in their arms, obscuring
+their face and torso. Only the legs are clearly visible — still
+walking, still moving forward. In the far distance, the ink-wash
+outline of a small village or house. The figure is close to the
+destination but the burden is enormous. No amber light — the weight
+of the card is in the ink and body language.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 35% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## wands_page · Page of Wands 权杖侍从
+
+**原型**：年轻、热切、一根杖在手，满是可能性。
+
+```
+A quiet illustration for a tarot card: a young figure in a plain
+tunic and boots, standing in an open landscape, holding a tall
+wooden staff upright with both hands, gazing up at it with excited
+curiosity. A small lizard or salamander rests on a nearby stone,
+watching. The figure's posture is energetic, poised on the edge
+of movement. A single amber flame flickers at the top of the staff.
+Background: spare ink-wash desert hills, cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (flame only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## wands_knight · Knight of Wands 权杖骑士
+
+**原型**：全速冲锋，激情先于理智。
+
+```
+A quiet illustration for a tarot card: a knight on a rearing horse,
+charging forward with fierce momentum, a long staff raised high in
+one hand. The horse's mane and the knight's cloak stream back with
+speed. The landscape is arid, sparse — no obstacles, just open
+ground. A single amber torch burns at the tip of the staff. The
+overall feeling is of unstoppable forward motion. Background: ink-wash
+desert dunes and pale cream sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (torch only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## wands_queen · Queen of Wands 权杖王后
+
+**原型**：磁性与自信，让人靠近的火。
+
+```
+A quiet illustration for a tarot card: a queen seated on a simple
+stone throne, upright and confident, holding a tall wooden staff in
+one hand and a large sunflower in the other. A black cat sits at
+her feet, looking out from the composition. The queen's expression
+is warm and direct — commanding without demanding. A single amber
+torch behind the throne illuminates her from behind. Background:
+ink-wash archway and simple stone chamber, open at the sides.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (torch only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## wands_king · King of Wands 权杖国王
+
+**原型**：愿景的持有者，让事情发生的人。
+
+```
+A quiet illustration for a tarot card: a mature king seated on a
+throne carved with lions and small salamanders, holding a tall staff
+upright, crown simple and unadorned. His posture is commanding but
+relaxed — someone who has earned authority through action, not
+inheritance. He looks slightly to the side, thinking ahead. A single
+amber flame burns at the staff's tip. Background: dark ink-wash
+throne room fading to cream paper at the edges.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (flame only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+# 圣杯 Cups（14 张）
+
+## cups_ace · Ace of Cups 圣杯王牌
+
+**原型**：情感的礼物，从云端递来。
+
+```
+A quiet illustration for a tarot card: a large ornate cup held by
+a hand reaching down from clouds, overflowing gently with water that
+falls in calm streams. A white dove descends toward the cup, carrying
+a small wafer. The cup is simple in form — a chalice, not ornate.
+Below, a still pool reflects the offering. A single amber glow from
+within the cup — the only warm light. Background: cream paper, soft
+ink-wash cloud forms above.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (cup glow only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## cups_2 · Two of Cups 圣杯二
+
+**原型**：彼此认出，平等的连接。
+
+```
+A quiet illustration for a tarot card: two figures facing each other,
+each holding a plain cup extended toward the other in a quiet toast
+or exchange. Between them at mid-height, a small winged staff or
+caduceus symbol floats — a mark of the covenant between them. Both
+figures are in three-quarter view, expressions open and genuine.
+A single amber candle burns on a low table between them. Background:
+simple ink-wash interior, arched doorway fading to cream paper.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (candle only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## cups_3 · Three of Cups 圣杯三
+
+**原型**：友情、庆祝、归属感。
+
+```
+A quiet illustration for a tarot card: three women in simple dresses
+standing together in a garden, each holding a cup raised overhead in
+celebration. They face each other in a loose circle, expression joyful
+and easy. Flowers and harvest fruit at their feet. A single amber
+lantern hangs above the group — the only warm light. Background:
+ink-wash garden, vine archway, cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (lantern only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## cups_4 · Four of Cups 圣杯四
+
+**原型**：坐在那里，有什么被给予而没被看见。
+
+```
+A quiet illustration for a tarot card: a figure seated cross-legged
+beneath a gnarled tree, arms folded, eyes downcast or closed. Three
+plain cups sit on the ground in front of them. From the upper right,
+a hand emerges from a small cloud, offering a fourth cup — but the
+figure does not see it. The mood is inward, absorbed. No amber light;
+the scene is rendered in even ink tones. Background: sparse ink-wash
+hillside, tree trunk, cream paper.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 40% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## cups_5 · Five of Cups 圣杯五
+
+**原型**：真实的悲伤，但不是全部都失去了。
+
+```
+A quiet illustration for a tarot card: a cloaked figure standing
+with head bowed, facing three spilled cups on the ground before
+them — the liquid pooled and gone. Behind the figure, slightly to
+the side, two cups remain upright and full — unseen. In the far
+background, a stone bridge over a narrow river leads toward a small
+distant settlement. No amber light; the scene is muted and sorrowful.
+Background: ink-wash river bank, grey sky fading to cream.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 40% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## cups_6 · Six of Cups 圣杯六
+
+**原型**：往昔的温柔，被记住的善意。
+
+```
+A quiet illustration for a tarot card: a small child offering a cup
+filled with white flowers to a slightly older child in a quiet
+courtyard of an old house. Six cups arranged around the scene, each
+containing simple flowers. The light is gentle, the setting old and
+familiar. A single amber lantern glows in a window above — the only
+warm light. The scene has the quality of a memory: soft, slightly
+simplified, unhurried. Background: ink-wash stone courtyard, arched
+doorway, cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (window glow only),
+faint warm brown, cream paper tone. 19th-century book plate engraving
+feel. At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## cups_7 · Seven of Cups 圣杯七
+
+**原型**：太多条路，每个杯里装着不同的幻象。
+
+```
+A quiet illustration for a tarot card: a silhouetted figure standing
+before a cloud bank from which seven cups emerge, each containing a
+different vision: a castle, a wreath of laurel, a snake, a pile of
+coins, a draped figure, a skull, a glowing face. The figure's arms
+are slightly raised, overwhelmed by choice. The cups and their
+contents are rendered in loose ink-wash, dreamlike. A single amber
+glow lights the central cup — the most tempting vision. Background:
+dark ink-wash cloud bank, cream paper beneath.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (one cup only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## cups_8 · Eight of Cups 圣杯八
+
+**原型**：离开那个勉强够用的，向黑暗中走去。
+
+```
+A quiet illustration for a tarot card: a cloaked figure walking away
+up a rocky mountain path by night, back to the viewer, using a staff
+to climb. Eight plain cups are arranged in two rows in the foreground
+— carefully stacked, not abandoned carelessly, but left behind. A
+thin crescent moon lights the scene from above. The figure moves with
+purpose, not desperation. Background: ink-wash mountain silhouette,
+dark sky, cream paper horizon.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 40% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## cups_9 · Nine of Cups 圣杯九
+
+**原型**：许愿得偿，心满意足。
+
+```
+A quiet illustration for a tarot card: a well-fed figure seated on
+a wooden bench, arms crossed with quiet satisfaction, a small smile.
+Behind them on a curved shelf or table, nine cups are arranged in a
+neat proud display — like trophies. The figure is comfortable, content
+in their own world. A single amber candle on the shelf illuminates the
+cups from behind. Background: simple ink-wash interior, cloth backdrop,
+cream paper.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (candle only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## cups_10 · Ten of Cups 圣杯十
+
+**原型**：情感的圆满，真实的和谐。
+
+```
+A quiet illustration for a tarot card: two adult figures stand with
+arms around each other, looking toward a small house on a hill. Two
+children play nearby in the grass. Above in the sky, ten cups are
+arranged in an arc — not floating magically, but present like a
+vision or a blessing. The scene is warm and grounded. A single amber
+light glows from the cottage window in the distance. Background:
+ink-wash green hillside, simple home, cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (window glow only),
+faint warm brown, cream paper tone. 19th-century book plate engraving
+feel. At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## cups_page · Page of Cups 圣杯侍从
+
+**原型**：向感受敞开的年轻人，意外的访客。
+
+```
+A quiet illustration for a tarot card: a young figure in a patterned
+tunic standing at a calm shoreline, holding up a plain cup in one
+hand, gazing at it with surprised delight. From within the cup, a
+small fish peeks out — unexpected, alive. The figure's posture is
+open and gentle. A single amber glow from within the cup. Background:
+ink-wash sea and sky, soft horizon fading to cream paper.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (cup glow only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## cups_knight · Knight of Cups 圣杯骑士
+
+**原型**：骑马而来的追求者，跟着感觉走。
+
+```
+A quiet illustration for a tarot card: a knight on a calm white horse,
+moving at a slow walk through a quiet landscape. The knight holds a
+cup carefully in one gauntleted hand, extended forward as an offering
+— the posture is romantic, deliberate. The horse is unhurried. A
+single amber glow from within the cup. Background: ink-wash river and
+mountains, sparse, fading to cream paper.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (cup glow only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## cups_queen · Queen of Cups 圣杯王后
+
+**原型**：深度共情，为人托住空间的人。
+
+```
+A quiet illustration for a tarot card: a queen seated on a stone
+throne at the water's edge, the sea lapping at the base. She holds
+an ornate covered cup in both hands, gazing into it with deep
+contemplation — as if reading the water within. Her posture is still,
+inward, profoundly present. A single amber candle burns on the throne's
+armrest. Background: ink-wash sea and sky, horizon fading to cream.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (candle only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## cups_king · King of Cups 圣杯国王
+
+**原型**：在浪里稳着，驾驭感情而不被淹没。
+
+```
+A quiet illustration for a tarot card: a king seated on a stone
+throne in the middle of a rough sea — waves around the throne base,
+the king unmoved. He holds a cup in one hand and a short scepter in
+the other, posture calm and commanding. A small fish amulet hangs
+from his neck. A single amber lantern at the corner of the throne.
+Background: ink-wash turbulent sea, a distant ship barely visible,
+cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (lantern only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+# 宝剑 Swords（14 张）
+
+## swords_ace · Ace of Swords 宝剑王牌
+
+**原型**：一刀切清，真相落地。
+
+```
+A quiet illustration for a tarot card: a single upright sword held
+by a hand reaching from clouds, the blade clean and straight. A crown
+rests at the tip of the sword, with a small wreath of olive and palm
+hanging from it. The sword is the focal point — simple, unadorned,
+certain. A single amber glow from the crown. Background: cream paper,
+soft ink-wash clouds parting around the hand.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (crown only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## swords_2 · Two of Swords 宝剑二
+
+**原型**：蒙眼，两把剑交叉，回避的选择。
+
+```
+A quiet illustration for a tarot card: a figure seated on a stone
+bench, eyes blindfolded with a simple cloth, holding two swords
+crossed at the chest — arms crossed, swords pointing upward and
+outward. The posture is guarded, still, neither moving forward nor
+back. Behind, a calm sea with a small crescent moon reflected in it.
+No amber light — the scene is deliberately muted. Background: ink-wash
+sea and rocks, cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 40% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## swords_3 · Three of Swords 宝剑三
+
+**原型**：三把剑穿过一颗心，真实的痛。
+
+```
+A quiet illustration for a tarot card: a large stylized heart, simply
+drawn, with three swords piercing through it cleanly — two from the
+sides, one from above. Storm clouds and rain lines rendered in ink
+behind it. The image is direct and unsparing, but not grotesque —
+symbolic rather than violent. No figures, no amber. The heart is the
+center of the composition, occupying the middle third. Background:
+ink-wash rain and cloud, cream paper.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 40% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## swords_4 · Four of Swords 宝剑四
+
+**原型**：休养，静止，让身体和心沉下去。
+
+```
+A quiet illustration for a tarot card: a figure lying in effigy on
+a stone tomb or narrow bed, hands folded on chest in the pose of
+quiet rest — not death, but deep stillness. Three swords hang on the
+wall behind them; one sword lies beneath the figure, along the tomb.
+A stained-glass window above filters soft light — the only warmth, an
+amber tint. The scene is hushed, monastic. Background: ink-wash stone
+chapel interior, arched ceiling.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (window light only),
+faint warm brown, cream paper tone. 19th-century book plate engraving
+feel. At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## swords_5 · Five of Swords 宝剑五
+
+**原型**：空洞的胜利，别人已经离开了。
+
+```
+A quiet illustration for a tarot card: a figure in the foreground
+gathering three swords, looking back with a slight smirk — the winner.
+In the background, two other figures walk away, heads bowed, defeated.
+Two swords remain on the ground behind the retreating figures. The
+sky is troubled, ink-wash clouds. The "winner" holds no amber torch
+— the victory is hollow. Background: ink-wash coastal landscape,
+grey sky, cream paper horizon.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 35% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## swords_6 · Six of Swords 宝剑六
+
+**原型**：渡口，驶向更平静的水域。
+
+```
+A quiet illustration for a tarot card: a ferryman standing at the
+back of a shallow wooden boat, using a long pole to push across
+calm water. In the prow, a hooded figure sits with a small child,
+both huddled and still — moving away from something. Six swords are
+planted upright in the boat, their tips rising above the gunwale.
+Water ahead is calm; water behind is barely disturbed. A single amber
+lantern hangs from the ferryman's pole. Background: ink-wash river,
+distant far bank, cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (lantern only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## swords_7 · Seven of Swords 宝剑七
+
+**原型**：悄悄拿走需要的，暗中进行。
+
+```
+A quiet illustration for a tarot card: a figure in a plain cloak
+tiptoeing away from a camp of tents, carrying five swords bundled
+under one arm, looking back over their shoulder with a slightly
+cautious expression. Two swords remain planted in the ground behind
+them. The movement is stealthy but not cruel — strategic, pragmatic.
+No amber light — the scene is lit only by diffuse ink-wash daylight.
+Background: ink-wash camp, distant hills, cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 35% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## swords_8 · Eight of Swords 宝剑八
+
+**原型**：那个一部分在你脑里的困境。
+
+```
+A quiet illustration for a tarot card: a figure standing blindfolded
+and loosely bound, surrounded by eight swords planted in the ground
+around them in a loose circle — the points in the earth, handles up.
+The figure is not in danger from the swords; they are a fence of
+perception. Shallow water at the figure's feet. The binding is loose
+— they could leave if they could see. No amber light. Background:
+ink-wash open cliff or field, cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 40% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## swords_9 · Nine of Swords 宝剑九
+
+**原型**：凌晨三点，焦虑惊醒。
+
+```
+A quiet illustration for a tarot card: a figure sitting up suddenly
+in a narrow bed, head buried in both hands, elbows on knees — woken
+by dread. Nine swords hang on the wall behind them in a horizontal
+row, their blades catching no light. A small amber candle on a bedside
+table is the only warm light — barely enough to see. The scene is
+spare, dark, the bedroom barely suggested. Background: dark ink-wash
+wall, simple bed frame, cream paper at edges.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (candle only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## swords_10 · Ten of Swords 宝剑十
+
+**原型**：触底，那个必须发生的结局。
+
+```
+A quiet illustration for a tarot card: a figure lying face-down on
+flat ground, ten swords planted in their back in a row — rendered
+symbolically, not graphically. The sky above is completely dark ink;
+at the horizon a narrow strip of pale amber light begins to appear
+— dawn, just starting. The figure is still. The composition is
+horizontal, spare, heavy. Background: flat earth, ink-black sky,
+thin amber horizon line.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (horizon only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## swords_page · Page of Swords 宝剑侍从
+
+**原型**：敏锐、警觉、随时准备好。
+
+```
+A quiet illustration for a tarot card: a young figure in a plain
+tunic standing on a windy hilltop, sword raised overhead in both
+hands, feet planted apart — watchful, ready, scanning the horizon.
+Their hair and cloak move in the wind. The posture is alert, not
+aggressive. Background: ink-wash windswept hills, turbulent sky,
+birds in the distance, cream paper horizon.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 40% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## swords_knight · Knight of Swords 宝剑骑士
+
+**原型**：风驰电掣，一往无前。
+
+```
+A quiet illustration for a tarot card: a knight charging forward on
+a dark horse at full gallop, sword raised and pointed forward, cloak
+and horse's mane streaming behind in the rush of speed. Trees in the
+background bend in the wind. The knight's gaze is fixed ahead — no
+hesitation, no looking back. Background: ink-wash storm sky, windswept
+trees, cream paper at edges.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 35% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## swords_queen · Queen of Swords 宝剑王后
+
+**原型**：清醒，经历过一些，目光锐利。
+
+```
+A quiet illustration for a tarot card: a queen seated on a high stone
+throne on an open hilltop, one hand raised palm-outward in a gesture
+of both greeting and command, the other holding a sword upright at
+her side. Her expression is composed and direct — not cold, but clear.
+A single bird flies in the open sky above her. Background: ink-wash
+open sky with a single cloud, hilltop, cream paper at edges.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 40% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## swords_king · King of Swords 宝剑国王
+
+**原型**：思想的权威，公正而精准。
+
+```
+A quiet illustration for a tarot card: a stern king seated on a stone
+throne in the open air, holding a long sword upright before him, point
+to the sky, both hands on the hilt. His posture is rigidly upright,
+expression impartial and serious — a judge, not a warrior. Clouds
+move behind him but he is still. Background: ink-wash open sky,
+moving clouds, a distant landscape below the throne, cream paper.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 35% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+# 星币 Pentacles（14 张）
+
+## pentacles_ace · Ace of Pentacles 星币王牌
+
+**原型**：真实的机会，落进手里的种子。
+
+```
+A quiet illustration for a tarot card: a hand reaching down from
+clouds holding a single large golden coin or pentacle disk — a plain
+circle with a simple five-pointed star engraved on it. Below the
+hand, a lush garden path leads through an archway of flowering hedges
+toward open countryside. A single amber glow emanates from the coin.
+Background: ink-wash garden and path, cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (coin glow only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## pentacles_2 · Two of Pentacles 星币二
+
+**原型**：在动荡中保持平衡，同时管好几件事。
+
+```
+A quiet illustration for a tarot card: a young figure in a simple
+tunic dancing or stepping lightly, juggling two large coin discs
+connected by a looping ribbon that forms a figure-eight between them.
+The figure is nimble, focused, almost playful. In the background, two
+ships on rough waves — tiny in the ink-wash sea. A single amber
+lantern beside the figure on the ground. Background: ink-wash port
+town, choppy sea, cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (lantern only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## pentacles_3 · Three of Pentacles 星币三
+
+**原型**：三人协作，技艺在被认可。
+
+```
+A quiet illustration for a tarot card: a craftsman or stonemason
+at work on a carved archway in a cathedral or abbey, chisel in hand,
+three pentacle symbols visible in the carved stonework above. Two
+figures — one holding a scroll or plan, one observing — stand nearby
+consulting, acknowledging the craftsman's work. The craftsman is on
+a low scaffold. A single amber torch on the wall. Background: ink-wash
+cathedral interior, stone arches, cream paper.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (torch only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## pentacles_4 · Four of Pentacles 星币四
+
+**原型**：守住你有的，紧握的安全感。
+
+```
+A quiet illustration for a tarot card: a figure seated on a plain
+wooden stool at the edge of a town, clutching one large coin to their
+chest, another balanced on their head, two more pinned beneath their
+feet. The posture is hunched, protective, slightly anxious — holding
+on. In the background, a distant town with people moving freely.
+No amber light — this card is about contraction. Background: ink-wash
+town gates, cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 35% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## pentacles_5 · Five of Pentacles 星币五
+
+**原型**：在寒冷里，帮助就在旁边没被看见。
+
+```
+A quiet illustration for a tarot card: two figures trudging through
+snow past the illuminated stained-glass window of a church or chapel.
+One figure is injured, using a crutch; the other is thin and cold.
+Five pentacle symbols glow faintly in the stained glass above them —
+warm amber light from within the building, the only warmth in the
+scene. The figures do not look up at the door. Background: dark
+ink-wash snowstorm, stone building wall, cream paper at edges.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (window light only),
+faint warm brown, cream paper tone. 19th-century book plate engraving
+feel. At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## pentacles_6 · Six of Pentacles 星币六
+
+**原型**：给予与接受，交换的平衡。
+
+```
+A quiet illustration for a tarot card: a robed figure standing,
+holding a pair of scales balanced in one hand, using the other to
+give coins to two kneeling figures at their feet. Six pentacle discs
+hover in the air between all figures, distributed in the composition.
+The giver's posture is generous but deliberate. The scene is not
+humiliating — it is exchange. A single amber lantern overhead.
+Background: ink-wash open market or plaza, cream paper.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (lantern only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## pentacles_7 · Seven of Pentacles 星币七
+
+**原型**：等你种下的东西，长远的视角。
+
+```
+A quiet illustration for a tarot card: a farmer or gardener leaning
+on a long-handled hoe, pausing to look at seven large pentacle discs
+growing on vines like ripe fruit. The figure's posture is patient,
+evaluative — not impatient, but genuinely uncertain. The vines are
+heavy with growth. A single amber lantern beside the figure. Background:
+ink-wash open field, distant hills, cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (lantern only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 40% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## pentacles_8 · Eight of Pentacles 星币八
+
+**原型**：工作本身，通过重复达到精通。
+
+```
+A quiet illustration for a tarot card: a craftsman seated on a low
+stool at a workbench, carefully engraving or carving a pentacle disc,
+fully absorbed. Seven completed discs hang on the wall or are arranged
+on the bench around them; the eighth is in their hands. Their posture
+is focused, methodical. A single amber candle burns on the workbench.
+Background: ink-wash workshop interior, stone wall, cream paper.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (candle only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## pentacles_9 · Nine of Pentacles 星币九
+
+**原型**：你建起来的生活，自给自足的安静。
+
+```
+A quiet illustration for a tarot card: a woman in a fine robe standing
+in a lush garden of vines laden with pentacle discs, a hooded falcon
+perched on her gloved hand. Her posture is relaxed, self-possessed —
+comfortable in her own abundance. Grape vines and flowering plants
+around her. A single amber lantern on a garden post nearby. Background:
+ink-wash garden, manor house visible in the far distance, cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (lantern only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## pentacles_10 · Ten of Pentacles 星币十
+
+**原型**：传承，留下来的东西，家族的财富。
+
+```
+A quiet illustration for a tarot card: an elderly figure seated near
+the entrance of an old stone house, two dogs at their feet, watching
+a younger couple and small child in the courtyard. Ten pentacle discs
+are arranged in a pattern across the composition — distributed through
+the scene like a constellation of belonging. Everything is settled,
+generational. A single amber lantern by the gate. Background: ink-wash
+stone courtyard, old family home, garden beyond, cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (lantern only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## pentacles_page · Page of Pentacles 星币侍从
+
+**原型**：实际的好奇心，机会在靠近。
+
+```
+A quiet illustration for a tarot card: a young figure in a plain
+tunic standing in an open meadow, holding a large pentacle disc up
+in both hands before their face, studying it with focused curiosity —
+as if reading a map or learning a new skill. Their posture is patient
+and grounded. Background: ink-wash open field, trees in the distance,
+cream paper sky. No amber needed — natural diffuse light.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 40% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## pentacles_knight · Knight of Pentacles 星币骑士
+
+**原型**：慢而稳，可靠的执行。
+
+```
+A quiet illustration for a tarot card: a knight on a heavy, still
+draft horse — neither galloping nor resting, but paused in the middle
+of a plowed field. The knight looks down at a single pentacle disc
+held carefully in both gauntleted hands, contemplating, methodical.
+The horse is patient. Everything about the scene is deliberate and
+unhurried. Background: ink-wash plowed field, distant tree line,
+cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, faint warm brown, cream paper tone.
+19th-century book plate engraving feel. At least 40% negative space.
+NO text, NO borders. Clean rectangular bleed to edge.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## pentacles_queen · Queen of Pentacles 星币王后
+
+**原型**：落地的丰盛，照料真正重要的。
+
+```
+A quiet illustration for a tarot card: a queen seated on a low stone
+throne surrounded by flowering plants and dense foliage, a large
+pentacle disc resting in her lap, held with both hands. A small
+rabbit sits at the base of the throne among the plants. Her expression
+is warm, grounded, deeply at home. A single amber lantern on a post
+nearby. Background: ink-wash garden, arching trees, cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (lantern only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## pentacles_king · King of Pentacles 星币国王
+
+**原型**：物质的掌控，以稳定带领。
+
+```
+A quiet illustration for a tarot card: a mature king seated on a
+massive stone throne decorated with carved bulls and vines, a large
+pentacle disc resting on one knee, held with casual authority. He
+wears a robe patterned with vines and grapes. In the background, a
+castle and fertile lands. His posture is settled, utterly secure —
+someone who built this. A single amber torch at the throne corner.
+Background: ink-wash castle walls, fertile estate, cream paper sky.
+
+Style: ink wash illustration on aged cream paper, in the tradition of
+Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
+simplified Art Nouveau. Confident hand-drawn lines with varying weight.
+Limited palette of deep ink black, warm amber (torch only), faint
+warm brown, cream paper tone. 19th-century book plate engraving feel.
+At least 35% negative space. NO text, NO borders.
+Clean rectangular bleed to edge, no decorative border or torn paper frame.
+
+--no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
+anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
+galaxy, starry sky, lens flare, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame, uneven edges
+
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+```
+
+---
+
+## 文件命名对照表
+
+| 牌名 | 文件 ID |
+|---|---|
+| Ace of Wands | `wands_ace` |
+| Two of Wands | `wands_2` |
+| Three of Wands | `wands_3` |
+| Four of Wands | `wands_4` |
+| Five of Wands | `wands_5` |
+| Six of Wands | `wands_6` |
+| Seven of Wands | `wands_7` |
+| Eight of Wands | `wands_8` |
+| Nine of Wands | `wands_9` |
+| Ten of Wands | `wands_10` |
+| Page of Wands | `wands_page` |
+| Knight of Wands | `wands_knight` |
+| Queen of Wands | `wands_queen` |
+| King of Wands | `wands_king` |
+| Ace of Cups | `cups_ace` |
+| Two of Cups | `cups_2` |
+| Three of Cups | `cups_3` |
+| Four of Cups | `cups_4` |
+| Five of Cups | `cups_5` |
+| Six of Cups | `cups_6` |
+| Seven of Cups | `cups_7` |
+| Eight of Cups | `cups_8` |
+| Nine of Cups | `cups_9` |
+| Ten of Cups | `cups_10` |
+| Page of Cups | `cups_page` |
+| Knight of Cups | `cups_knight` |
+| Queen of Cups | `cups_queen` |
+| King of Cups | `cups_king` |
+| Ace of Swords | `swords_ace` |
+| Two of Swords | `swords_2` |
+| Three of Swords | `swords_3` |
+| Four of Swords | `swords_4` |
+| Five of Swords | `swords_5` |
+| Six of Swords | `swords_6` |
+| Seven of Swords | `swords_7` |
+| Eight of Swords | `swords_8` |
+| Nine of Swords | `swords_9` |
+| Ten of Swords | `swords_10` |
+| Page of Swords | `swords_page` |
+| Knight of Swords | `swords_knight` |
+| Queen of Swords | `swords_queen` |
+| King of Swords | `swords_king` |
+| Ace of Pentacles | `pentacles_ace` |
+| Two of Pentacles | `pentacles_2` |
+| Three of Pentacles | `pentacles_3` |
+| Four of Pentacles | `pentacles_4` |
+| Five of Pentacles | `pentacles_5` |
+| Six of Pentacles | `pentacles_6` |
+| Seven of Pentacles | `pentacles_7` |
+| Eight of Pentacles | `pentacles_8` |
+| Nine of Pentacles | `pentacles_9` |
+| Ten of Pentacles | `pentacles_10` |
+| Page of Pentacles | `pentacles_page` |
+| Knight of Pentacles | `pentacles_knight` |
+| Queen of Pentacles | `pentacles_queen` |
+| King of Pentacles | `pentacles_king` |
