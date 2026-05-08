@@ -26,11 +26,12 @@ Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 ```
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, Instagram aesthetic, busy backgrounds,
-multiple focal points, color saturation, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, aged paper border, irregular
-frame, uneven edges
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge,
+torn paper border, rough paper edges, vintage paper frame, aged paper
+border, irregular frame, uneven edges
 ```
 
 ## 共用参数
@@ -65,8 +66,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -96,8 +98,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -126,8 +129,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -141,11 +145,11 @@ rough paper edges, vintage paper frame, irregular frame, uneven edges
 ```
 A quiet illustration for a tarot card: four tall wooden staffs planted
 in the earth forming a simple gateway arch, hung with garlands of
-leaves and flowers. Through the arch, two small figures approach in
-celebration, arms slightly raised. The scene is warm, settled, a
-moment of arrival and rest. A single amber lantern hangs at the apex
-of the arch — the only warm light. Background: a soft ink-wash manor
-or country house in the distance, trees framing the sides.
+leaves. Through the arch, two small figures approach in celebration,
+arms slightly raised. The scene is warm, settled, a moment of arrival
+and rest. A single amber lantern rests at the base of the right staff,
+near the ground — the only warm light, well below figure heads.
+Background: spare ink-wash open ground, cream paper sky.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -156,8 +160,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -185,8 +190,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -215,8 +221,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -245,8 +252,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -274,8 +282,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -304,8 +313,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -333,8 +343,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -363,8 +374,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -393,8 +405,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -410,8 +423,9 @@ A quiet illustration for a tarot card: a queen seated on a simple
 stone throne, upright and confident, holding a tall wooden staff in
 one hand and a large sunflower in the other. A black cat sits at
 her feet, looking out from the composition. The queen's expression
-is warm and direct — commanding without demanding. A single amber
-torch behind the throne illuminates her from behind. Background:
+is warm and direct — commanding without demanding. A single small
+amber brazier rests on the floor beside the throne, well below her
+shoulders — the only warm light, kept low and to the side. Background:
 ink-wash archway and simple stone chamber, open at the sides.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
@@ -423,8 +437,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -453,8 +468,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -485,8 +501,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -500,11 +517,11 @@ rough paper edges, vintage paper frame, irregular frame, uneven edges
 ```
 A quiet illustration for a tarot card: two figures facing each other,
 each holding a plain cup extended toward the other in a quiet toast
-or exchange. Between them at mid-height, a small winged staff or
-caduceus symbol floats — a mark of the covenant between them. Both
-figures are in three-quarter view, expressions open and genuine.
-A single amber candle burns on a low table between them. Background:
-simple ink-wash interior, arched doorway fading to cream paper.
+or exchange. Between them on a low wooden table, a single tall amber
+candle burns — the still center of their meeting, well below their
+faces. Both figures are in three-quarter view, expressions open and
+genuine. Background: simple ink-wash interior, arched doorway fading
+to cream paper.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -515,8 +532,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -529,10 +547,11 @@ rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 ```
 A quiet illustration for a tarot card: three women in simple dresses
-standing together in a garden, each holding a cup raised overhead in
-celebration. They face each other in a loose circle, expression joyful
-and easy. Flowers and harvest fruit at their feet. A single amber
-lantern hangs above the group — the only warm light. Background:
+standing together in a garden, each holding a cup raised toward each
+other in celebration. They face each other in a loose circle, expression
+joyful and easy. Flowers and harvest fruit at their feet. A single
+amber lantern rests on a low garden wall to the side, at hip height
+— the only warm light, kept well below their faces. Background:
 ink-wash garden, vine archway, cream paper sky.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
@@ -544,8 +563,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -573,8 +593,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -602,8 +623,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -633,8 +655,9 @@ feel. At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -647,13 +670,14 @@ rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 ```
 A quiet illustration for a tarot card: a silhouetted figure standing
-before a cloud bank from which seven cups emerge, each containing a
-different vision: a castle, a wreath of laurel, a snake, a pile of
-coins, a draped figure, a skull, a glowing face. The figure's arms
-are slightly raised, overwhelmed by choice. The cups and their
-contents are rendered in loose ink-wash, dreamlike. A single amber
-glow lights the central cup — the most tempting vision. Background:
-dark ink-wash cloud bank, cream paper beneath.
+before a soft cloud bank from which seven cups emerge at different
+heights. Three of the cups hold faintly suggested visions — a small
+castle, a laurel wreath, and a coiled rope — rendered very loosely in
+ink wash, almost dissolving into mist. The other four cups remain
+empty or shrouded in cloud, hinting at unseen possibilities. The
+figure's arms are slightly raised, hesitant. A single amber glow lights
+the central cup — the most tempting one. Background: dreamy ink-wash
+cloud bank, cream paper beneath.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -664,8 +688,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -693,8 +718,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -723,8 +749,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -736,13 +763,13 @@ rough paper edges, vintage paper frame, irregular frame, uneven edges
 **原型**：情感的圆满，真实的和谐。
 
 ```
-A quiet illustration for a tarot card: two adult figures stand with
-arms around each other, looking toward a small house on a hill. Two
-children play nearby in the grass. Above in the sky, ten cups are
-arranged in an arc — not floating magically, but present like a
-vision or a blessing. The scene is warm and grounded. A single amber
-light glows from the cottage window in the distance. Background:
-ink-wash green hillside, simple home, cream paper sky.
+A quiet illustration for a tarot card: two adult figures seen from
+behind, standing arm in arm, looking toward a small cottage on a
+distant hillside. Above them in the sky, ten cups are arranged in a
+soft arc — not floating magically, but suggested like a quiet blessing
+in the clouds. The scene is warm and grounded. A single amber light
+glows from the cottage window in the distance. Background: ink-wash
+green hillside, simple home, cream paper sky.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -753,8 +780,9 @@ feel. At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -782,8 +810,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -811,8 +840,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -840,8 +870,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -870,8 +901,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -901,8 +933,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -930,8 +963,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -943,13 +977,14 @@ rough paper edges, vintage paper frame, irregular frame, uneven edges
 **原型**：三把剑穿过一颗心，真实的痛。
 
 ```
-A quiet illustration for a tarot card: a large stylized heart, simply
-drawn, with three swords piercing through it cleanly — two from the
-sides, one from above. Storm clouds and rain lines rendered in ink
-behind it. The image is direct and unsparing, but not grotesque —
-symbolic rather than violent. No figures, no amber. The heart is the
-center of the composition, occupying the middle third. Background:
-ink-wash rain and cloud, cream paper.
+A quiet illustration for a tarot card: a large stylized heart symbol,
+simply drawn in clean ink lines, with three slim swords poised across
+it diagonally — two crossing from the sides, one resting from above,
+their tips touching the heart's surface but not breaking it. Rendered
+as flat heraldic symbol, like an emblem on a flag — symbolic, not
+anatomical. Storm clouds and rain lines rendered in ink behind it. No
+figures, no amber. The heart is the center of the composition, occupying
+the middle third. Background: ink-wash rain and cloud, cream paper.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -959,8 +994,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -972,13 +1008,14 @@ rough paper edges, vintage paper frame, irregular frame, uneven edges
 **原型**：休养，静止，让身体和心沉下去。
 
 ```
-A quiet illustration for a tarot card: a figure lying in effigy on
-a stone tomb or narrow bed, hands folded on chest in the pose of
-quiet rest — not death, but deep stillness. Three swords hang on the
-wall behind them; one sword lies beneath the figure, along the tomb.
-A stained-glass window above filters soft light — the only warmth, an
-amber tint. The scene is hushed, monastic. Background: ink-wash stone
-chapel interior, arched ceiling.
+A quiet illustration for a tarot card: a figure resting on a low
+stone bench in a quiet chapel niche, hands folded on chest in the pose
+of deep rest — recovering, gathering strength. Three swords hang on
+the wall behind them; one sword lies horizontally beneath the bench.
+A small stained-glass window high on the side wall filters faint light
+to the floor beside the figure — the only warmth, an amber tint, kept
+well away from the sleeper's head. The scene is hushed, monastic.
+Background: ink-wash stone chapel interior, arched ceiling.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -989,8 +1026,9 @@ feel. At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1018,8 +1056,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1049,8 +1088,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1078,8 +1118,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1091,13 +1132,14 @@ rough paper edges, vintage paper frame, irregular frame, uneven edges
 **原型**：那个一部分在你脑里的困境。
 
 ```
-A quiet illustration for a tarot card: a figure standing blindfolded
-and loosely bound, surrounded by eight swords planted in the ground
-around them in a loose circle — the points in the earth, handles up.
-The figure is not in danger from the swords; they are a fence of
-perception. Shallow water at the figure's feet. The binding is loose
-— they could leave if they could see. No amber light. Background:
-ink-wash open cliff or field, cream paper sky.
+A quiet illustration for a tarot card: a figure standing very still
+within a loose circle of eight swords planted in the ground around
+them — the points in the earth, handles up, forming a fence. The
+figure's eyes are closed, head softly wrapped in a long pale cloth
+that drapes over their shoulders. Hands rest at their sides, free.
+Shallow water at the figure's feet. The circle of swords is wide
+enough to walk out of. No amber light. Background: ink-wash open
+cliff or field, cream paper sky.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -1107,8 +1149,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1137,8 +1180,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1150,13 +1194,14 @@ rough paper edges, vintage paper frame, irregular frame, uneven edges
 **原型**：触底，那个必须发生的结局。
 
 ```
-A quiet illustration for a tarot card: a figure lying face-down on
-flat ground, ten swords planted in their back in a row — rendered
-symbolically, not graphically. The sky above is completely dark ink;
-at the horizon a narrow strip of pale amber light begins to appear
-— dawn, just starting. The figure is still. The composition is
-horizontal, spare, heavy. Background: flat earth, ink-black sky,
-thin amber horizon line.
+A quiet illustration for a tarot card: a discarded long traveler's
+cloak lying crumpled in a row across flat ground, with ten slender
+swords planted upright through the cloak in a straight line — like
+a fence marking the end of a road. No figure, no body. The sky above
+is completely dark ink; at the horizon a narrow strip of pale amber
+light begins to appear — dawn, just starting. The composition is
+horizontal, spare, heavy with finality but quiet. Background: flat
+earth, ink-black sky, thin amber horizon line.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -1167,8 +1212,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1195,8 +1241,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1223,8 +1270,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1251,8 +1299,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1279,8 +1328,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1310,8 +1360,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1340,8 +1391,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1370,8 +1422,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1399,8 +1452,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1413,12 +1467,14 @@ rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 ```
 A quiet illustration for a tarot card: two figures trudging through
-snow past the illuminated stained-glass window of a church or chapel.
-One figure is injured, using a crutch; the other is thin and cold.
-Five pentacle symbols glow faintly in the stained glass above them —
-warm amber light from within the building, the only warmth in the
-scene. The figures do not look up at the door. Background: dark
-ink-wash snowstorm, stone building wall, cream paper at edges.
+snow past the wall of a small chapel or stone church. One figure is
+injured, using a crutch; the other is thin and cold, head bowed against
+the wind. Above them, a tall lancet window glows softly amber from
+within — warm light spilling onto the snow at their feet. Five small
+round carved stone medallions are set into the wall around the window,
+faintly visible beneath the snow. The figures do not look up at the
+warmth. Background: dark ink-wash snowstorm, stone building wall,
+cream paper at edges.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -1429,8 +1485,9 @@ feel. At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1444,11 +1501,13 @@ rough paper edges, vintage paper frame, irregular frame, uneven edges
 ```
 A quiet illustration for a tarot card: a robed figure standing,
 holding a pair of scales balanced in one hand, using the other to
-give coins to two kneeling figures at their feet. Six pentacle discs
-hover in the air between all figures, distributed in the composition.
-The giver's posture is generous but deliberate. The scene is not
-humiliating — it is exchange. A single amber lantern overhead.
-Background: ink-wash open market or plaza, cream paper.
+hand coins to two figures kneeling on one knee at their feet. Six
+pentacle discs are arranged on a low stone ledge to the side of the
+scene — placed, not floating. The giver's posture is generous but
+deliberate. The scene is not humiliating — it is exchange. A single
+amber lantern rests on the corner of the ledge, at hip height,
+to the right side of the composition. Background: ink-wash open
+market or plaza, cream paper.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -1459,8 +1518,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1488,8 +1548,9 @@ At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1517,8 +1578,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1546,8 +1608,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1560,12 +1623,14 @@ rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 ```
 A quiet illustration for a tarot card: an elderly figure seated near
-the entrance of an old stone house, two dogs at their feet, watching
-a younger couple and small child in the courtyard. Ten pentacle discs
-are arranged in a pattern across the composition — distributed through
-the scene like a constellation of belonging. Everything is settled,
-generational. A single amber lantern by the gate. Background: ink-wash
-stone courtyard, old family home, garden beyond, cream paper sky.
+the entrance of an old stone house, a single dog resting at their
+feet. In the far distance through an archway, a younger couple walks
+together, barely sketched in ink wash — suggested rather than detailed.
+Ten pentacle discs are arranged in a soft pattern carved into the
+stone archway above the elder, like a heraldic crest of the family.
+Everything is settled, generational. A single amber lantern hangs by
+the archway base, at ground level. Background: ink-wash stone
+courtyard, old family home, cream paper sky.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -1576,8 +1641,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1604,8 +1670,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1633,8 +1700,9 @@ Limited palette of deep ink black, faint warm brown, cream paper tone.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1662,8 +1730,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
@@ -1692,8 +1761,9 @@ At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
 --no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
-galaxy, starry sky, lens flare, deckle edge, torn paper border,
+anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
+light ring, radiant circle, backlit halo, divine light, occult symbols,
+runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
 --ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
