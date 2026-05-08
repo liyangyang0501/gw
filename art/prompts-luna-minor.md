@@ -36,7 +36,7 @@ frame, uneven edges
 ## 共用参数
 
 ```
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -70,7 +70,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -102,7 +102,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -133,7 +133,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -164,7 +164,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -194,7 +194,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -225,7 +225,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -256,7 +256,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -286,7 +286,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -317,7 +317,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -347,7 +347,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -378,7 +378,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -409,7 +409,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -440,7 +440,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -471,7 +471,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -504,7 +504,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -535,7 +535,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -565,7 +565,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -595,7 +595,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -625,7 +625,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -657,7 +657,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -689,7 +689,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -719,7 +719,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -750,7 +750,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -781,7 +781,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -811,7 +811,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -841,7 +841,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -871,7 +871,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -902,7 +902,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -934,7 +934,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -964,7 +964,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -994,7 +994,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1025,7 +1025,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1055,7 +1055,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1087,7 +1087,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1117,7 +1117,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1147,7 +1147,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1178,7 +1178,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1209,7 +1209,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1238,7 +1238,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1267,7 +1267,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1296,7 +1296,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1325,7 +1325,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1357,7 +1357,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1388,7 +1388,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1419,7 +1419,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1449,7 +1449,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1480,7 +1480,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1511,7 +1511,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1541,7 +1541,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1571,7 +1571,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1601,7 +1601,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1632,7 +1632,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1661,7 +1661,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1691,7 +1691,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1721,7 +1721,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
@@ -1752,7 +1752,7 @@ anime, 3D render, photorealistic, glowing halo, occult symbols, runes,
 galaxy, starry sky, lens flare, deckle edge, torn paper border,
 rough paper edges, vintage paper frame, irregular frame, uneven edges
 
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sref <HERMIT_URL> --sw 500
+--ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500
 ```
 
 ---
