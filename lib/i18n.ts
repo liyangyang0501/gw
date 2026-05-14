@@ -223,6 +223,10 @@ type Dict = {
   "share.native.text": string;
   "share.og.kicker": string; // small label at the top of the PNG
   "share.og.asked": string; // small label above the original question on the share PNG
+  "share.copy_link": string;
+  "share.copied": string;
+  "share.page.cta": string;
+  "share.page.cta_body": string;
   // Readers (Luna + Kai character intro on landing)
   "readers.section.label": string;
   "readers.section.heading": string;
@@ -458,6 +462,11 @@ const EN: Dict = {
     "Luna pulled three cards for me tonight. Here's what she said.",
   "share.og.kicker": "a reading",
   "share.og.asked": "you asked",
+  "share.copy_link": "Copy link",
+  "share.copied": "Copied",
+  "share.page.cta": "Ask your own question",
+  "share.page.cta_body":
+    "This is one reading from Noctua. Luna will draw three cards for you, too — your question, your night.",
 
   "chat.title": "with Luna",
   "chat.gate.title": "Luna hasn't read for you yet.",
@@ -724,6 +733,10 @@ const ZH: Dict = {
   "share.native.text": "今晚露娜给我抽了三张牌。她是这样说的。",
   "share.og.kicker": "一次占卜",
   "share.og.asked": "你问的",
+  "share.copy_link": "复制链接",
+  "share.copied": "已复制",
+  "share.page.cta": "去问你的问题",
+  "share.page.cta_body": "这是 Noctua 的一次占卜。露娜也会为你抽三张牌——你的问题，你的夜晚。",
 
   "chat.title": "和露娜聊聊",
   "chat.gate.title": "露娜还没给你读过牌。",

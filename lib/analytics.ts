@@ -65,6 +65,7 @@ export type EventMap = {
   share_opened: { source: "reading_flow" | "detail_page"; locale: Locale };
   share_downloaded: { locale: Locale };
   share_native: { locale: Locale };
+  share_link_copied: { locale: Locale };
   share_generate_failed: { locale: Locale; status: number };
 
   // Auth

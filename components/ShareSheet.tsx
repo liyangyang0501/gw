@@ -13,30 +13,35 @@ type Props = {
   source: "reading_flow" | "detail_page";
 };
 
-// Bottom-sheet for sharing a reading as a 9:16 image.
-// - Fetches /api/share/[id]/og once per open, caches the resulting blob
-//   URL so reopening doesn't re-hit the server
-// - Revokes the blob URL on unmount to avoid leaking memory
-// - Native share path tries `navigator.share({ files })` first (iOS/Android
-//   where supported), falls back to download
+// Bottom-sheet for sharing a reading.
+// New flow (share-token based):
+//   1. POST /api/reading/[id]/share → returns { token, url, og_url }.
+//      Idempotent so repeat opens reuse the same token.
+//   2. Fetch og_url (public, no auth) and show the preview blob.
+//   3. Surface three actions: copy public link, native share, download.
+// The public URL is the actual viral payload — unlike a downloaded PNG,
+// it unfurls with the OG card on Twitter / Discord / Facebook / 微信.
 export function ShareSheet({ readingId, open, onClose, source }: Props) {
   const { t, locale } = useLocale();
-  // Guard so share_opened fires once per open, not on every re-render
   const openedTrackedFor = useRef<string | null>(null);
   const [state, setState] = useState<
     | { kind: "idle" }
     | { kind: "loading" }
-    | { kind: "ready"; url: string; blob: Blob }
+    | {
+        kind: "ready";
+        url: string;
+        blob: Blob;
+        shareUrl: string;
+      }
     | { kind: "error" }
   >({ kind: "idle" });
-  // Track the reading id whose image is in `state.url` so changes in id
-  // force a re-fetch.
+  const [copied, setCopied] = useState(false);
+  // The reading id whose image/share-url is cached in state.
   const loadedForRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!open) return;
 
-    // Track share_opened once per (readingId, open) pair.
     const openKey = `${readingId}:${source}`;
     if (openedTrackedFor.current !== openKey) {
       openedTrackedFor.current = openKey;
@@ -51,17 +56,36 @@ export function ShareSheet({ readingId, open, onClose, source }: Props) {
 
     (async () => {
       try {
-        const res = await fetch(`/api/share/${readingId}/og`, {
+        // Step 1: mint (or reuse) share token.
+        const tokenRes = await fetch(`/api/reading/${readingId}/share`, {
+          method: "POST",
           signal: ac.signal,
         });
-        if (!res.ok) {
-          track("share_generate_failed", { locale, status: res.status });
-          throw new Error("share image " + res.status);
+        if (!tokenRes.ok) {
+          track("share_generate_failed", {
+            locale,
+            status: tokenRes.status,
+          });
+          throw new Error("share token " + tokenRes.status);
         }
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
+        const { token, url, og_url } = (await tokenRes.json()) as {
+          token: string;
+          url: string;
+          og_url: string;
+        };
+
+        // Step 2: fetch the OG png using the public token URL.
+        const imgRes = await fetch(og_url, { signal: ac.signal });
+        if (!imgRes.ok) {
+          track("share_generate_failed", { locale, status: imgRes.status });
+          throw new Error("share image " + imgRes.status);
+        }
+        const blob = await imgRes.blob();
+        const objectUrl = URL.createObjectURL(blob);
         loadedForRef.current = readingId;
-        setState({ kind: "ready", url, blob });
+        setState({ kind: "ready", url: objectUrl, blob, shareUrl: url });
+        // token is captured in shareUrl; var kept for potential future use.
+        void token;
       } catch (err) {
         if ((err as { name?: string })?.name === "AbortError") return;
         setState({ kind: "error" });
@@ -72,21 +96,20 @@ export function ShareSheet({ readingId, open, onClose, source }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, readingId, source]);
 
-  // Reset the "opened" marker when the sheet closes so reopening fires again.
   useEffect(() => {
-    if (!open) openedTrackedFor.current = null;
+    if (!open) {
+      openedTrackedFor.current = null;
+      setCopied(false);
+    }
   }, [open]);
 
-  // Cleanup object URLs when this component unmounts for good.
   useEffect(() => {
     return () => {
       if (state.kind === "ready") URL.revokeObjectURL(state.url);
     };
-    // Only run on unmount; we intentionally don't re-run if state changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Close on Escape
   useEffect(() => {
     if (!open) return;
     function onKey(e: KeyboardEvent) {
@@ -95,6 +118,18 @@ export function ShareSheet({ readingId, open, onClose, source }: Props) {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open, onClose]);
+
+  async function handleCopyLink() {
+    if (state.kind !== "ready") return;
+    try {
+      await navigator.clipboard.writeText(state.shareUrl);
+      track("share_link_copied", { locale });
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API blocked (rare). No-op; user can long-press the URL.
+    }
+  }
 
   function handleDownload() {
     if (state.kind !== "ready") return;
@@ -112,12 +147,15 @@ export function ShareSheet({ readingId, open, onClose, source }: Props) {
     const file = new File([state.blob], `noctua-reading.png`, {
       type: "image/png",
     });
+    // We send both the file and the public URL so apps that accept the
+    // URL (Twitter / Telegram) can unfurl, while apps that prefer media
+    // (Instagram / WhatsApp) attach the image directly.
     const payload: ShareData = {
       title: t("share.native.title"),
       text: t("share.native.text"),
+      url: state.shareUrl,
       files: [file],
     };
-    // Only some browsers accept files in share(). canShare() tells us.
     const canShareFiles =
       typeof navigator !== "undefined" &&
       "canShare" in navigator &&
@@ -128,17 +166,15 @@ export function ShareSheet({ readingId, open, onClose, source }: Props) {
         await navigator.share(payload);
       } else if (typeof navigator !== "undefined" && "share" in navigator) {
         track("share_native", { locale });
-        // Fallback: share without files (browser may pop up without the image)
         await navigator.share({
           title: payload.title,
           text: payload.text,
+          url: payload.url,
         });
       } else {
-        // No Web Share at all → just download
         handleDownload();
       }
     } catch (err) {
-      // AbortError = user dismissed the share sheet; not an actual failure
       if ((err as { name?: string })?.name === "AbortError") return;
       handleDownload();
     }
@@ -198,7 +234,7 @@ export function ShareSheet({ readingId, open, onClose, source }: Props) {
 
             {/* Preview */}
             <div
-              className="relative rounded-[3px] overflow-hidden mb-5"
+              className="relative rounded-[3px] overflow-hidden mb-4"
               style={{
                 aspectRatio: "9/16",
                 background: "var(--color-ink-1)",
@@ -241,6 +277,32 @@ export function ShareSheet({ readingId, open, onClose, source }: Props) {
                 </div>
               )}
             </div>
+
+            {/* Public share URL — the link itself + copy button. Shown
+                only once we've minted a token. */}
+            {state.kind === "ready" && (
+              <div
+                className="rounded-[3px] mb-4 flex items-center gap-2 px-3 py-2"
+                style={{
+                  background: "oklch(15% 0.012 50)",
+                  border: "1px solid var(--color-line)",
+                }}
+              >
+                <span
+                  className="flex-1 truncate font-label text-[11px] text-[var(--color-paper-dim)]"
+                  title={state.shareUrl}
+                >
+                  {state.shareUrl.replace(/^https?:\/\//, "")}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyLink()}
+                  className="font-label text-[10px] uppercase tracking-[0.18em] text-[var(--color-amber)] hover:text-[var(--color-amber-deep)] transition-colors shrink-0"
+                >
+                  {copied ? t("share.copied") : t("share.copy_link")}
+                </button>
+              </div>
+            )}
 
             {/* Actions */}
             <div className="flex items-center gap-3 flex-wrap">

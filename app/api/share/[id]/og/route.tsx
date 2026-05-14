@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { promises as fs } from "node:fs";
 import { join } from "node:path";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { extractShareQuote, fitQuoteForCard } from "@/lib/share";
 import { loadShareFonts } from "@/lib/share-fonts";
 import type { DrawnCard } from "@/lib/tarot";
@@ -17,34 +17,29 @@ const WIDTH = 1080;
 const HEIGHT = 1920;
 
 // ─────────────────────────────────────────────────────────────
-// GET /api/share/[id]/og  →  PNG
+// GET /api/share/[token]/og  →  PNG
 //
-// Generates the shareable 9:16 card for a single reading. RLS is the
-// primary gate (only the owner's session can read their own readings),
-// but we also add an explicit user_id match below so a misconfigured
-// RLS policy can't accidentally leak one user's card to another. An
-// unauthenticated request — or a request for someone else's reading —
-// gets a 404 so attackers can't tell "missing" apart from "not yours".
+// Public — looked up by share_token (unguessable, base64url ~16 chars)
+// rather than reading_id. The token is only set when the owner clicks
+// "Share" in the app, so private readings remain unreachable. Using the
+// service-role admin client lets social-media scrapers (Twitter, Discord,
+// Facebook, etc.) unfurl the OG card without a session, which is the
+// whole point of an OG image.
+//
+// Reading_id is never accepted here — even an attacker who guesses a
+// UUID can't fetch the card without knowing the token.
 // ─────────────────────────────────────────────────────────────
 export async function GET(
   _req: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const { id } = await params;
+  const { id: token } = await params;
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) {
-    return new Response("reading not found", { status: 404 });
-  }
-
-  const { data: reading, error } = await supabase
+  const admin = createAdminClient();
+  const { data: reading, error } = await admin
     .from("readings")
     .select("question, spread, interpretation, locale, created_at")
-    .eq("id", id)
-    .eq("user_id", user.id)
+    .eq("share_token", token)
     .single();
 
   if (error || !reading) {
