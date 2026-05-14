@@ -102,6 +102,39 @@ type Dict = {
   "pro.upgrade.loading": string;
   "pro.upgrade.error": string;
   "pro.manage": string;
+  // Pricing page
+  "pricing.kicker": string;
+  "pricing.title": string;
+  "pricing.subtitle": string;
+  "pricing.cta.signin": string;
+  "pricing.free.kicker": string;
+  "pricing.free.name": string;
+  "pricing.free.price_suffix": string;
+  "pricing.free.tagline": string;
+  "pricing.free.feat.readings": string;
+  "pricing.free.feat.chats": string;
+  "pricing.free.feat.daily": string;
+  "pricing.free.feat.saved": string;
+  "pricing.free.footer": string;
+  "pricing.pro.kicker": string;
+  "pricing.pro.name": string;
+  "pricing.pro.price_suffix": string;
+  "pricing.pro.tagline": string;
+  "pricing.pro.feat.readings": string;
+  "pricing.pro.feat.chats": string;
+  "pricing.pro.feat.kai": string;
+  "pricing.pro.feat.cancel": string;
+  "pricing.faq.title": string;
+  "pricing.faq.renew.q": string;
+  "pricing.faq.renew.a": string;
+  "pricing.faq.cancel.q": string;
+  "pricing.faq.cancel.a": string;
+  "pricing.faq.data.q": string;
+  "pricing.faq.data.a": string;
+  "pricing.faq.charge.q": string;
+  "pricing.faq.charge.a": string;
+  "pricing.legal.stripe": string;
+  "pricing.legal.privacy": string;
   // Positions
   "pos.past": string;
   "pos.present": string;
@@ -366,6 +399,50 @@ const EN: Dict = {
   "pro.upgrade.loading": "Opening checkout…",
   "pro.upgrade.error": "Something went wrong. Try again.",
   "pro.manage": "Manage subscription",
+
+  "pricing.kicker": "Two ways to sit with Luna",
+  "pricing.title": "Sit longer with Luna.",
+  "pricing.subtitle":
+    "Free is enough for most nights. Pro is for when one isn't.",
+  "pricing.cta.signin": "Sign in to go Pro",
+
+  "pricing.free.kicker": "what you have",
+  "pricing.free.name": "Free",
+  "pricing.free.price_suffix": "forever",
+  "pricing.free.tagline":
+    "Three readings, thirty messages a day. Every day. Quiet, no card needed.",
+  "pricing.free.feat.readings": "3 readings with Luna per day",
+  "pricing.free.feat.chats": "30 chat messages per day",
+  "pricing.free.feat.daily": "A new card waiting for you each morning",
+  "pricing.free.feat.saved": "Every reading stays — yours to revisit",
+  "pricing.free.footer": "no upgrade needed",
+
+  "pricing.pro.kicker": "when one night isn't enough",
+  "pricing.pro.name": "Pro",
+  "pricing.pro.price_suffix": "/ month",
+  "pricing.pro.tagline":
+    "Stay as long as you want. Ask one more thing, then one more.",
+  "pricing.pro.feat.readings": "Unlimited readings with Luna",
+  "pricing.pro.feat.chats": "Unlimited chat — no daily cap",
+  "pricing.pro.feat.kai": "Early access to Kai when he opens",
+  "pricing.pro.feat.cancel": "Cancel anytime, keep everything",
+
+  "pricing.faq.title": "Small print, in plain words",
+  "pricing.faq.renew.q": "When does my subscription renew?",
+  "pricing.faq.renew.a":
+    "Monthly, on the day you started. Stripe sends you a receipt by email each time.",
+  "pricing.faq.cancel.q": "Can I cancel anytime?",
+  "pricing.faq.cancel.a":
+    "Yes. You keep Pro access until the end of the billing period, then it stops. No questions, no email exchange.",
+  "pricing.faq.data.q": "What happens to my readings if I cancel?",
+  "pricing.faq.data.a":
+    "They stay. Everything you've done with Luna is yours forever — you go back to the free limits, but nothing is taken away.",
+  "pricing.faq.charge.q": "Will my card be charged automatically?",
+  "pricing.faq.charge.a":
+    "Yes, until you cancel. You can manage your subscription anytime from \"Manage subscription\" in your account menu.",
+  "pricing.legal.stripe":
+    "Powered by Stripe. Card details never touch Noctua's servers.",
+  "pricing.legal.privacy": "Privacy policy",
   "auth.signin.title": "Sign in",
   "auth.signin.desc": "Welcome back. Sign in with the email and password you registered with.",
   "auth.signin.email_placeholder": "you@example.com",
@@ -643,6 +720,49 @@ const ZH: Dict = {
   "pro.upgrade.loading": "跳转中…",
   "pro.upgrade.error": "出了点问题，请重试。",
   "pro.manage": "管理订阅",
+
+  "pricing.kicker": "和露娜，两种方式",
+  "pricing.title": "和露娜，多坐一会儿。",
+  "pricing.subtitle": "免费够大多数夜晚。Pro 是给——一晚不够的时候。",
+  "pricing.cta.signin": "登录后升级",
+
+  "pricing.free.kicker": "你现在拥有的",
+  "pricing.free.name": "免费",
+  "pricing.free.price_suffix": "永远",
+  "pricing.free.tagline":
+    "每天三次解读，三十句对话。日日如此，不需要卡。",
+  "pricing.free.feat.readings": "每天和露娜做 3 次解读",
+  "pricing.free.feat.chats": "每天 30 句对话",
+  "pricing.free.feat.daily": "每个清晨，一张新的牌在等你",
+  "pricing.free.feat.saved": "每一次解读，永远留在那里",
+  "pricing.free.footer": "无需升级",
+
+  "pricing.pro.kicker": "一晚不够的时候",
+  "pricing.pro.name": "Pro",
+  "pricing.pro.price_suffix": "/月",
+  "pricing.pro.tagline":
+    "想坐多久就坐多久。再问一个，再问一个。",
+  "pricing.pro.feat.readings": "无限次和露娜解读",
+  "pricing.pro.feat.chats": "无限对话，没有每日上限",
+  "pricing.pro.feat.kai": "凯开门时，优先体验",
+  "pricing.pro.feat.cancel": "随时取消，所有都保留",
+
+  "pricing.faq.title": "用大白话说的细节",
+  "pricing.faq.renew.q": "订阅什么时候续费？",
+  "pricing.faq.renew.a":
+    "按月续费，从你开通那天算起。每次续费 Stripe 都会给你发邮件收据。",
+  "pricing.faq.cancel.q": "可以随时取消吗？",
+  "pricing.faq.cancel.a":
+    "可以。取消后，Pro 权益保留到当月结束，然后回到免费版。不需要解释，不需要发邮件给我们。",
+  "pricing.faq.data.q": "取消之后，我以前的解读还在吗？",
+  "pricing.faq.data.a":
+    "都在。你和露娜的每一次对话都永远属于你——你只是回到了免费版的每日限额，没有任何东西被拿走。",
+  "pricing.faq.charge.q": "会自动扣款吗？",
+  "pricing.faq.charge.a":
+    "会的，直到你取消。任何时候都可以在账户菜单的「管理订阅」里操作。",
+  "pricing.legal.stripe":
+    "由 Stripe 提供支付服务。你的卡号永远不会经过 Noctua 的服务器。",
+  "pricing.legal.privacy": "隐私政策",
   "auth.signin.title": "登录",
   "auth.signin.desc": "用你注册时的邮箱和密码登录。",
   "auth.signin.email_placeholder": "your@email.com",
