@@ -29,10 +29,11 @@ export function getLLMClient(): OpenAI {
 }
 
 /** Model name used for all Luna completions. Overridable per environment.
- *  Currently testing deepseek-v4-pro for less default chatbot-flavored
- *  output in chat mode — v3.2 was hitting reflexive-question and
- *  acknowledgment-filler patterns despite the prompt's anti-AI rules.
- *  Prior default was deepseek-v3.2 (kept here as a fallback note in case
- *  we need to revert: it had ~1-3s TTFT vs minimax-m2.7's 50+s).
+ *  Currently testing deepseek-v4-flash — also a reasoning model like
+ *  v4-pro, so the chat-vs-reading TTFT story is the same (silence
+ *  during the reasoning phase, then streamed output), but routed via
+ *  the Novita provider it lands ~700ms faster end-to-end. The 504
+ *  risk on long readings is still live; if it bites in prod, revert
+ *  to "deepseek-v3.2" (no reasoning, 1-3s TTFT).
  *  The LiteLLM proxy handles the actual routing. */
-export const LLM_MODEL = process.env.LITELLM_MODEL ?? "deepseek/deepseek-v4-pro";
+export const LLM_MODEL = process.env.LITELLM_MODEL ?? "deepseek/deepseek-v4-flash";
