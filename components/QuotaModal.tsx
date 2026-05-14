@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import { useLocale } from "./LocaleProvider";
 import { track } from "@/lib/analytics";
@@ -13,31 +13,13 @@ type Props = {
   onClose: () => void;
 };
 
+// Daily-limit wall. Routes users to /pricing rather than punching them
+// straight into Stripe — they hit this in a heated moment ("I want more")
+// and deserve a beat to see what they're actually buying before card
+// details get involved. The pricing page is where the checkout button
+// actually lives.
 export function QuotaModal({ open, surface, onClose }: Props) {
   const { t } = useLocale();
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  function handleClose() {
-    setLoading(false);
-    setError(null);
-    onClose();
-  }
-
-  async function handleUpgrade() {
-    setLoading(true);
-    setError(null);
-    track("pro_upgrade_clicked", { surface });
-    try {
-      const res = await fetch("/api/stripe/checkout", { method: "POST" });
-      if (!res.ok) throw new Error(String(res.status));
-      const { url } = await res.json() as { url: string };
-      window.location.href = url;
-    } catch {
-      setError(t("pro.upgrade.error"));
-      setLoading(false);
-    }
-  }
 
   const title =
     surface === "reading"
@@ -53,7 +35,7 @@ export function QuotaModal({ open, surface, onClose }: Props) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]"
-          onClick={handleClose}
+          onClick={onClose}
         >
           <motion.div
             initial={{ y: 24, opacity: 0 }}
@@ -75,23 +57,17 @@ export function QuotaModal({ open, surface, onClose }: Props) {
             >
               {t("pro.upgrade.body")}
             </p>
-            {error && (
-              <p className="font-label text-[10px] text-[var(--color-wine)] mb-4">
-                {error}
-              </p>
-            )}
             <div className="flex items-center gap-4 flex-wrap">
-              <button
-                type="button"
-                onClick={() => void handleUpgrade()}
-                disabled={loading}
-                className="btn-ink disabled:opacity-40 disabled:cursor-not-allowed"
+              <Link
+                href={`/pricing?from=quota_${surface}`}
+                onClick={() => track("pro_upgrade_clicked", { surface })}
+                className="btn-ink"
               >
-                {loading ? t("pro.upgrade.loading") : t("pro.upgrade.cta")}
-              </button>
+                {t("pro.upgrade.cta")}
+              </Link>
               <button
                 type="button"
-                onClick={handleClose}
+                onClick={onClose}
                 className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors"
               >
                 {t("quota.exhausted.later")}

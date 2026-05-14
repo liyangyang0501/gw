@@ -43,15 +43,6 @@ export function UserMenu() {
     }
   }
 
-  async function handleUpgrade() {
-    setOpen(false);
-    try {
-      const res = await fetch("/api/stripe/checkout", { method: "POST" });
-      const { url } = await res.json() as { url: string };
-      window.location.href = url;
-    } catch {}
-  }
-
   if (loading) {
     return <span className="inline-block w-6 h-6" aria-hidden />;
   }
@@ -150,17 +141,17 @@ export function UserMenu() {
                   {t("pro.manage")}
                 </button>
               ) : (
-                <button
-                  type="button"
-                  onClick={() => void handleUpgrade()}
-                  className="w-full text-left px-3 py-2 rounded-[2px] text-[13px] transition-colors hover:bg-[oklch(26%_0.022_54/0.6)] cursor-pointer"
+                <Link
+                  href="/pricing?from=menu"
+                  onClick={() => setOpen(false)}
+                  className="block w-full px-3 py-2 rounded-[2px] text-[13px] transition-colors hover:bg-[oklch(26%_0.022_54/0.6)]"
                   style={{
                     fontFamily: "var(--font-body)",
                     color: "var(--color-amber-deep)",
                   }}
                 >
                   {t("pro.upgrade.cta")}
-                </button>
+                </Link>
               )}
             </li>
             <li>
