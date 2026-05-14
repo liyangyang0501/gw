@@ -13,6 +13,16 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 export const READING_DAILY_LIMIT = 3;
 export const CHAT_DAILY_LIMIT = 30;
 
+/** Pro-tier ceilings. Readings are effectively unlimited (100/day is well
+ *  above realistic usage; the cap exists to stop scripted scrapers from
+ *  burning a Pro account into token-cost territory). Chat is a real cap:
+ *  each chat turn carries accumulated context, so cost-per-turn is ~3×
+ *  cost-per-reading. 100 turns/day caps worst-case spend at ~$9/user
+ *  on DeepSeek v3.2 — fits inside the $8 subscription margin once
+ *  averaged across users who don't max out. */
+export const PRO_READING_DAILY_LIMIT = 100;
+export const PRO_CHAT_DAILY_LIMIT = 100;
+
 /** Emails that bypass the per-user daily limits (owner / testers).
  *  Configured via `NEXT_PUBLIC_NOCTUA_OWNER_EMAILS` — comma-separated list.
  *  Exposed to the client so the page's client-side gate can also skip,
@@ -101,14 +111,18 @@ export async function hasReadingQuota(
   supabase: SupabaseClient,
   userId: string,
   characterId: string,
+  isPro: boolean = false,
 ): Promise<boolean> {
-  return (await getTodayReadings(supabase, userId, characterId)) < READING_DAILY_LIMIT;
+  const limit = isPro ? PRO_READING_DAILY_LIMIT : READING_DAILY_LIMIT;
+  return (await getTodayReadings(supabase, userId, characterId)) < limit;
 }
 
 export async function hasChatQuota(
   supabase: SupabaseClient,
   userId: string,
   characterId: string,
+  isPro: boolean = false,
 ): Promise<boolean> {
-  return (await getTodayChatUserTurns(supabase, userId, characterId)) < CHAT_DAILY_LIMIT;
+  const limit = isPro ? PRO_CHAT_DAILY_LIMIT : CHAT_DAILY_LIMIT;
+  return (await getTodayChatUserTurns(supabase, userId, characterId)) < limit;
 }

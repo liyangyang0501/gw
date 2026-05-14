@@ -12,6 +12,15 @@ export const DAILY_TOKEN_BUDGET = parseInt(
   10,
 );
 
+/** Pro-tier token ceiling — high enough that the cap never trips in
+ *  realistic use (100 readings + 100 chats fit comfortably inside 1M
+ *  tokens), but still a hard backstop against runaway cost from a
+ *  rogue/automated account. */
+export const PRO_DAILY_TOKEN_BUDGET = parseInt(
+  process.env.PRO_DAILY_TOKEN_BUDGET ?? "1000000",
+  10,
+);
+
 function todayUtc(): string {
   // YYYY-MM-DD in UTC. Matches the table's `date` column default.
   return new Date().toISOString().slice(0, 10);
@@ -37,9 +46,13 @@ export async function getTodayTokens(userId: string): Promise<number> {
 }
 
 /** Returns true if the user still has budget remaining for today. */
-export async function hasBudgetRemaining(userId: string): Promise<boolean> {
+export async function hasBudgetRemaining(
+  userId: string,
+  isPro: boolean = false,
+): Promise<boolean> {
   const used = await getTodayTokens(userId);
-  return used < DAILY_TOKEN_BUDGET;
+  const budget = isPro ? PRO_DAILY_TOKEN_BUDGET : DAILY_TOKEN_BUDGET;
+  return used < budget;
 }
 
 /** Add prompt + completion tokens to today's counter. Upserts on (user, date). */

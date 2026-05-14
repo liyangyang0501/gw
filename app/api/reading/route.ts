@@ -66,12 +66,16 @@ export async function POST(req: Request) {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return new Response("unauthorized", { status: 401 });
-  const bypass = isOwnerEmail(user.email) || (await isProUser(supabase, user.id));
-  if (!bypass) {
-    if (!(await hasReadingQuota(supabase, user.id, characterId))) {
+  // Owner emails fully bypass (dev/testing). Pro gets higher limits, not
+  // a bypass — we still need a ceiling so a rogue Pro account can't burn
+  // unlimited token cost on an $8 subscription.
+  const ownerBypass = isOwnerEmail(user.email);
+  if (!ownerBypass) {
+    const pro = await isProUser(supabase, user.id);
+    if (!(await hasReadingQuota(supabase, user.id, characterId, pro))) {
       return new Response("quota-exceeded", { status: 429 });
     }
-    if (!(await hasBudgetRemaining(user.id))) {
+    if (!(await hasBudgetRemaining(user.id, pro))) {
       return new Response("quota-exceeded", { status: 429 });
     }
   }

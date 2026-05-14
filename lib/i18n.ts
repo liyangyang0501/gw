@@ -395,7 +395,7 @@ const EN: Dict = {
   "pro.badge": "Pro",
   "pro.upgrade.cta": "Go Pro · $8 / month",
   "pro.upgrade.body":
-    "Pro members get unlimited readings and chats with Luna — and early access to Kai when he opens.",
+    "Pro members get unlimited readings and long evenings with Luna — and early access to Kai when he opens.",
   "pro.upgrade.loading": "Opening checkout…",
   "pro.upgrade.error": "Something went wrong. Try again.",
   "pro.manage": "Manage subscription",
@@ -423,7 +423,7 @@ const EN: Dict = {
   "pricing.pro.tagline":
     "Stay as long as you want. Ask one more thing, then one more.",
   "pricing.pro.feat.readings": "Unlimited readings with Luna",
-  "pricing.pro.feat.chats": "Unlimited chat — no daily cap",
+  "pricing.pro.feat.chats": "Long evenings with Luna · 100 messages a day",
   "pricing.pro.feat.kai": "Early access to Kai when he opens",
   "pricing.pro.feat.cancel": "Cancel anytime, keep everything",
 
@@ -716,7 +716,7 @@ const ZH: Dict = {
   "header.signout": "退出",
   "pro.badge": "Pro",
   "pro.upgrade.cta": "升级 Pro · $8/月",
-  "pro.upgrade.body": "Pro 会员无限次解读和与露娜的对话——凯开门时也优先体验。",
+  "pro.upgrade.body": "Pro 会员无限次解读，和露娜聊到深夜——凯开门时也优先体验。",
   "pro.upgrade.loading": "跳转中…",
   "pro.upgrade.error": "出了点问题，请重试。",
   "pro.manage": "管理订阅",
@@ -743,7 +743,7 @@ const ZH: Dict = {
   "pricing.pro.tagline":
     "想坐多久就坐多久。再问一个，再问一个。",
   "pricing.pro.feat.readings": "无限次和露娜解读",
-  "pricing.pro.feat.chats": "无限对话，没有每日上限",
+  "pricing.pro.feat.chats": "和露娜的长夜 · 每天 100 句对话",
   "pricing.pro.feat.kai": "凯开门时，优先体验",
   "pricing.pro.feat.cancel": "随时取消，所有都保留",
 

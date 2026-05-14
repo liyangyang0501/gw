@@ -99,14 +99,19 @@ export async function POST(req: Request) {
   // so the user-legible error fires first on normal usage.
   // Owner emails in NEXT_PUBLIC_NOCTUA_OWNER_EMAILS skip both gates so
   // the product owner can iterate without hitting their own paywall.
-  const bypass = isOwnerEmail(user.email) || (await isProUser(supabase, user.id));
-  if (!bypass) {
-    if (!(await hasChatQuota(supabase, user.id, characterId))) {
+  // Owner emails fully bypass (dev/testing). Pro gets a higher per-day
+  // cap (100 turns vs 30) — chat is the cost-heavy surface because each
+  // turn carries accumulated context, so we keep a real ceiling for Pro
+  // rather than letting it run unlimited.
+  const ownerBypass = isOwnerEmail(user.email);
+  if (!ownerBypass) {
+    const pro = await isProUser(supabase, user.id);
+    if (!(await hasChatQuota(supabase, user.id, characterId, pro))) {
       return new Response("quota-exceeded", { status: 429 });
     }
     // Token budget backstop. Normal users burn turns before tokens, so
     // this only trips for abusive patterns (spamming long messages).
-    if (!(await hasBudgetRemaining(user.id))) {
+    if (!(await hasBudgetRemaining(user.id, pro))) {
       return new Response("quota-exceeded", { status: 429 });
     }
   }
