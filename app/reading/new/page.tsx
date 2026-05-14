@@ -406,11 +406,35 @@ function ComposeView({
   readingsUsed: number | null;
   isOwner: boolean;
 }) {
-  const { t } = useLocale();
-  const examples = useMemo(
+  const { t, locale } = useLocale();
+  const fallback = useMemo(
     () => [t("compose.example.1"), t("compose.example.2"), t("compose.example.3")],
     [t],
   );
+  // Examples are LLM-generated server-side and edge-cached for an hour, so
+  // visitors mostly see slightly different sets across sessions without
+  // paying an LLM call per page view. Fall back to the i18n examples while
+  // the request is in flight or if the API errors out — the page should
+  // never render with empty borrow-cards.
+  const [examples, setExamples] = useState<string[]>(fallback);
+  useEffect(() => {
+    const ac = new AbortController();
+    fetch(`/api/reading/examples?locale=${locale}`, { signal: ac.signal })
+      .then((r) => r.json())
+      .then((d: { examples?: unknown }) => {
+        if (
+          Array.isArray(d.examples) &&
+          d.examples.length >= 3 &&
+          d.examples.every((s) => typeof s === "string" && s.trim().length > 0)
+        ) {
+          setExamples((d.examples as string[]).slice(0, 3));
+        }
+      })
+      .catch(() => {
+        // Stay on the fallback set; nothing to do.
+      });
+    return () => ac.abort();
+  }, [locale]);
   // Derive a friendly "X/3 left" string. On the last one (remaining=1) we
   // swap in a heavier nudge — scarcity makes the single remaining draw
   // feel like it's worth holding. Owners bypass the quota entirely, so
