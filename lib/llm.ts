@@ -29,7 +29,10 @@ export function getLLMClient(): OpenAI {
 }
 
 /** Model name used for all Luna completions. Overridable per environment.
- *  Default is deepseek-v3.2 — picked for fast time-to-first-token
- *  (~1-3s vs minimax-m2.7's 50+s that was killing Vercel functions
- *  mid-stream). The LiteLLM proxy handles the actual routing. */
-export const LLM_MODEL = process.env.LITELLM_MODEL ?? "deepseek-v3.2";
+ *  Currently testing deepseek-v4-pro for less default chatbot-flavored
+ *  output in chat mode — v3.2 was hitting reflexive-question and
+ *  acknowledgment-filler patterns despite the prompt's anti-AI rules.
+ *  Prior default was deepseek-v3.2 (kept here as a fallback note in case
+ *  we need to revert: it had ~1-3s TTFT vs minimax-m2.7's 50+s).
+ *  The LiteLLM proxy handles the actual routing. */
+export const LLM_MODEL = process.env.LITELLM_MODEL ?? "deepseek/deepseek-v4-pro";
