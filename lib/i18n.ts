@@ -323,7 +323,7 @@ const EN: Dict = {
   "reading.asked": "you asked",
   "reading.luna": "Luna",
   "reading.error.network":
-    "Couldn't reach Luna this time. Something went quiet on our end. Give it a minute and try again.",
+    "Couldn't reach Luna just now. Try again in a minute.",
   "reading.error.interrupted":
     "The reading got cut off. Refresh and try again when you're ready.",
   "reading.followup.label": "ask her more",
@@ -554,7 +554,7 @@ const EN: Dict = {
   "chat.send": "send",
   "chat.opening.loading": "Luna is starting a sentence…",
   "chat.signin.required": "sign in to chat with Luna",
-  "chat.error.generic": "something went quiet on our end. try again in a minute.",
+  "chat.error.generic": "lost the connection. try again in a minute.",
   "chat.back": "← back",
   "chat.clear": "clear",
   "chat.spread.label": "from your last reading",
@@ -645,7 +645,7 @@ const ZH: Dict = {
   "reading.asked": "你问的",
   "reading.luna": "露娜",
   "reading.error.network":
-    "这次没接上露娜。线路那边安静了一会儿。过一会儿再试试。",
+    "刚才没接上露娜。过几分钟再试一次。",
   "reading.error.interrupted":
     "占卜中断了。刷新一下，等你准备好再继续。",
   "reading.followup.label": "继续聊",
@@ -867,7 +867,7 @@ const ZH: Dict = {
   "chat.send": "发送",
   "chat.opening.loading": "露娜在想第一句话……",
   "chat.signin.required": "登录之后才能和露娜聊",
-  "chat.error.generic": "线路那边安静了一下。过一会儿再试试。",
+  "chat.error.generic": "刚才断了一下，再发一次。",
   "chat.back": "← 返回",
   "chat.clear": "清空",
   "chat.spread.label": "刚刚那次占卜",
