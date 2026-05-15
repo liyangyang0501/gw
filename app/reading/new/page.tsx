@@ -411,14 +411,16 @@ function ComposeView({
     () => [t("compose.example.1"), t("compose.example.2"), t("compose.example.3")],
     [t],
   );
-  // Examples are LLM-generated server-side and edge-cached for an hour, so
-  // visitors mostly see slightly different sets across sessions without
-  // paying an LLM call per page view. Fall back to the i18n examples while
-  // the request is in flight or if the API errors out — the page should
-  // never render with empty borrow-cards.
-  const [examples, setExamples] = useState<string[]>(fallback);
+  // Examples are LLM-generated server-side and edge-cached for an hour.
+  // `null` = still fetching → show the loading skeleton in render.
+  // Anything else (LLM payload or fallback) renders as real chips.
+  // Showing the i18n fallback up front before the fetch resolves felt
+  // like a bait-and-switch (real human strings, then a flicker to
+  // different ones); a brief loading state is the honest UX.
+  const [examples, setExamples] = useState<string[] | null>(null);
   useEffect(() => {
     const ac = new AbortController();
+    setExamples(null);
     fetch(`/api/reading/examples?locale=${locale}`, { signal: ac.signal })
       .then((r) => r.json())
       .then((d: { examples?: unknown }) => {
@@ -428,13 +430,19 @@ function ComposeView({
           d.examples.every((s) => typeof s === "string" && s.trim().length > 0)
         ) {
           setExamples((d.examples as string[]).slice(0, 3));
+        } else {
+          setExamples(fallback);
         }
       })
-      .catch(() => {
-        // Stay on the fallback set; nothing to do.
+      .catch((err) => {
+        // Abort is expected on locale change / unmount — don't fall back
+        // because the next request will resolve and a fallback flicker
+        // here would look broken.
+        if ((err as { name?: string })?.name === "AbortError") return;
+        setExamples(fallback);
       });
     return () => ac.abort();
-  }, [locale]);
+  }, [locale, fallback]);
   // Derive a friendly "X/3 left" string. On the last one (remaining=1) we
   // swap in a heavier nudge — scarcity makes the single remaining draw
   // feel like it's worth holding. Owners bypass the quota entirely, so
@@ -522,7 +530,38 @@ function ComposeView({
           {t("compose.borrow")}
         </p>
         <div className="flex flex-col sm:flex-row gap-2">
-          {examples.map((ex) => (
+          {examples === null
+            ? // Loading state — three skeleton chips with a staggered
+              // amber dot wave. Same border/padding as the real chips so
+              // layout doesn't jump much when content lands.
+              [0, 1, 2].map((i) => (
+                <div
+                  key={i}
+                  aria-label="loading"
+                  aria-busy="true"
+                  className="flex-1 px-3 border border-[var(--color-line)] rounded-[2px] flex items-center justify-center"
+                  style={{ minHeight: "2.6rem" }}
+                >
+                  <div className="flex gap-1.5">
+                    {[0, 1, 2].map((j) => (
+                      <motion.span
+                        key={j}
+                        className="inline-block w-[4px] h-[4px] rounded-full"
+                        style={{ background: "var(--color-amber)" }}
+                        animate={{ opacity: [0.2, 0.9, 0.2] }}
+                        transition={{
+                          duration: 1.4,
+                          repeat: Infinity,
+                          // Diagonal wave: each chip's dots offset from the
+                          // previous chip's, each dot offset from the prior.
+                          delay: i * 0.18 + j * 0.18,
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))
+            : examples.map((ex) => (
             <button
               key={ex}
               onClick={() => {
