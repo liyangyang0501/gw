@@ -88,11 +88,17 @@ export async function GET(req: Request) {
 
   try {
     const client = getLLMClient();
+    // We pin a non-reasoning model here regardless of LLM_MODEL. Reasoning
+    // models (v4-flash, v4-pro) burn 200-1000+ tokens "thinking" before
+    // emitting the JSON array, which (a) blows past any reasonable
+    // max_tokens budget and silently truncates the response into the
+    // reasoning phase, and (b) adds 10-15s of latency for what should
+    // be a near-instant call. v3.2 is non-reasoning and returns in 1-3s.
     const res = await client.chat.completions.create({
-      model: LLM_MODEL,
+      model: "deepseek-v3.2",
       messages: [{ role: "system", content: system }],
       temperature: 0.95,
-      max_tokens: 400,
+      max_tokens: 600,
     });
     const text = res.choices[0]?.message?.content?.trim() ?? "";
 
