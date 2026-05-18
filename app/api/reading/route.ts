@@ -18,7 +18,10 @@ export const runtime = "nodejs";
 // time-to-first-token on longer prompts. Extend to 60s (the Hobby-plan
 // ceiling; Pro goes up to 300) so a slow first token doesn't kill the
 // stream before Luna has said anything.
-export const maxDuration = 60;
+// 600s to accommodate glm-5.1's long reasoning phase. If your Vercel
+// plan caps below 600 (Pro = 300), drop this; deployment will reject
+// otherwise.
+export const maxDuration = 600;
 
 const MAX_QUESTION_CHARS = 1000;
 // Luna's reading prompt asks for ~180-260 words (EN) / ~300-400 chars (ZH).

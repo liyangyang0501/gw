@@ -29,11 +29,15 @@ export function getLLMClient(): OpenAI {
 }
 
 /** Model name used for all Luna completions. Overridable per environment.
- *  Currently testing deepseek-v4-flash — also a reasoning model like
- *  v4-pro, so the chat-vs-reading TTFT story is the same (silence
- *  during the reasoning phase, then streamed output), but routed via
- *  the Novita provider it lands ~700ms faster end-to-end. The 504
- *  risk on long readings is still live; if it bites in prod, revert
- *  to "deepseek-v3.2" (no reasoning, 1-3s TTFT).
+ *  Currently on glm-5.1 — heavy reasoning model (700-1500 reasoning
+ *  tokens per call, 30-45s end-to-end for a real reading prompt).
+ *  Per-route maxDuration has been raised to 600s to absorb this; if
+ *  Vercel rejects 600 on deploy (Pro plan caps at 300), drop to 300
+ *  in the affected route files. The /api/reading/examples endpoint
+ *  pins deepseek-v3.2 directly because JSON generation doesn't need
+ *  the reasoning overhead.
+ *  Revertable via LITELLM_MODEL env var: deepseek-v3.2 is the proven
+ *  fast/cheap fallback (no reasoning, 1-3s TTFT, listens to the prompt
+ *  much better than glm).
  *  The LiteLLM proxy handles the actual routing. */
-export const LLM_MODEL = process.env.LITELLM_MODEL ?? "deepseek/deepseek-v4-flash";
+export const LLM_MODEL = process.env.LITELLM_MODEL ?? "glm-5.1";
