@@ -28,7 +28,7 @@ import { stripTruncationNote, TRUNCATION_NOTE } from "@/lib/reading/truncation";
 
 export const runtime = "nodejs";
 // Same first-token budget as /api/reading.
-export const maxDuration = 600;
+export const maxDuration = 300;
 
 const CONTINUE_MAX_OUTPUT_TOKENS = 1400;
 

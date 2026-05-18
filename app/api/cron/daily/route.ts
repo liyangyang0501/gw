@@ -28,7 +28,7 @@ import type { Locale } from "@/lib/i18n";
 export const runtime = "nodejs";
 // Generating two completions can easily push past Next's default 10s
 // execution limit on Vercel. Lift it explicitly.
-export const maxDuration = 600;
+export const maxDuration = 300;
 
 export async function GET(request: NextRequest) {
   const secret = process.env.CRON_SECRET;

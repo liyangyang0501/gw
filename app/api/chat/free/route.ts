@@ -30,7 +30,7 @@ export const runtime = "nodejs";
 // Extend Vercel's default 10s serverless timeout for the LLM stream.
 // Matches /api/reading — LiteLLM's first token can take 10-20s under
 // load; anything less and the stream dies before the reply begins.
-export const maxDuration = 600;
+export const maxDuration = 300;
 
 type Body = {
   locale?: Locale;

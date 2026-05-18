@@ -14,14 +14,13 @@ import { isProUser } from "@/lib/db/subscriptions";
 import { TRUNCATION_NOTE } from "@/lib/reading/truncation";
 
 export const runtime = "nodejs";
-// Vercel's default serverless timeout is 10s — too tight for LiteLLM's
-// time-to-first-token on longer prompts. Extend to 60s (the Hobby-plan
-// ceiling; Pro goes up to 300) so a slow first token doesn't kill the
-// stream before Luna has said anything.
-// 600s to accommodate glm-5.1's long reasoning phase. If your Vercel
-// plan caps below 600 (Pro = 300), drop this; deployment will reject
-// otherwise.
-export const maxDuration = 600;
+// 300s — Hobby plan ceiling, also the Pro plan ceiling on serverless
+// functions. We need every second of it because glm-5.1 is a reasoning
+// model: it can spend 30-90s thinking before the stream begins. If
+// readings still 504 in prod, the only structural fixes are (a) switch
+// off a reasoning model via LITELLM_MODEL=deepseek-v3.2, or (b) move
+// the route off serverless onto Vercel Edge / Fluid Compute.
+export const maxDuration = 300;
 
 const MAX_QUESTION_CHARS = 1000;
 // Luna's reading prompt asks for ~180-260 words (EN) / ~300-400 chars (ZH).
