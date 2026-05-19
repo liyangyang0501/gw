@@ -135,16 +135,18 @@ Generate at 2:3 portrait aspect ratio.
 **原型**：等待寄出去的东西回响，事情已经出发了。
 
 ```
-A quiet illustration for a tarot card: a cloaked figure standing on
-a rocky outlook above a wide valley, seen from behind. Three wooden
-staffs rise from the ground — two planted upright at the figure's
-sides, one held in their right hand. Far below in the valley, a long
-winding road threads into the distance, with three tiny travelers
-moving along it at different points, going outward toward a far
-horizon of low hills. The figure waits, watching what they've sent
-off. A single amber lantern hangs from the held staff at hip height
-— the only warm light, well below the figure's head. Background:
-ink-wash valley, distant rolling hills, cream paper sky.
+A soft ink wash illustration on aged cream paper: a person seated in
+profile on a low stone wall at the edge of a quiet country road, in
+late evening light. They hold a slender wooden walking stave across
+their lap, both hands resting on it. Two more walking staves lean
+against the stone wall beside them — three in total, each weathered
+from a past journey. The person gazes patiently down the road as it
+curves out of sight beyond gentle low hills. A small amber lantern
+hangs from an iron hook on the side of the wall at their hip height,
+the only warm light in the scene. The mood is settled, patient — the
+mood of someone who has sent something off and is waiting on its
+echo. Background: ink-wash road curving away, distant rolling hills,
+cream paper sky.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
