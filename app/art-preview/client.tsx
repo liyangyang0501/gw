@@ -1,9 +1,10 @@
 "use client";
 
-// Client component for /art-preview. Renders all 22 Major Arcana in
-// the order they're declared in lib/tarot.ts. Each card uses the
-// painted face if its id was scanned from public/cards/<pack>/ by the
-// server component — falling back to the code-drawn CardFace otherwise.
+// Client component for /art-preview. Renders all cards from CARDS in
+// lib/tarot.ts (currently 78 — Major Arcana + four Minor suits). Each
+// card uses the painted face if its id was scanned from
+// public/cards/<pack>/ by the server component — falling back to the
+// code-drawn CardFace otherwise.
 //
 // Workflow for the deck owner:
 // 1. Drop a new PNG into public/cards/luna/<card-id>.png
@@ -34,7 +35,7 @@ export function ArtPreviewClient({ paintedIds, artPack }: Props) {
           className="font-display italic text-[var(--color-paper)] mb-3"
           style={{ fontSize: "clamp(1.8rem, 5vw, 2.6rem)" }}
         >
-          {painted.size} / 22 painted
+          {painted.size} / {CARDS.length} painted
         </h1>
         <p className="text-[var(--color-paper-dim)] max-w-[64ch]" style={{ lineHeight: 1.65 }}>
           Drop a PNG into{" "}
@@ -55,11 +56,11 @@ export function ArtPreviewClient({ paintedIds, artPack }: Props) {
         )}
       </header>
 
-      {/* Full 22-card deck in lib/tarot.ts order. Painted ids use PNG,
-          the rest still show the code-drawn face as placeholder. */}
+      {/* Full deck in lib/tarot.ts order. Painted ids use PNG, the rest
+          still show the code-drawn face as placeholder. */}
       <section className="mb-14">
         <h2 className="font-label text-[11px] text-[var(--color-paper-faint)] tracking-[0.12em] uppercase mb-5">
-          All 22 Major Arcana · deck view
+          All {CARDS.length} cards · deck view
         </h2>
         <div className="flex flex-wrap gap-4">
           {CARDS.map((card) => {
