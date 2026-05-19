@@ -53,32 +53,41 @@ Generate at 2:3 portrait aspect ratio.
 
 ```
 A quiet illustration for a tarot card: a single wooden staff emerging
-from a hand reaching down from clouds, held upright against a plain
-cream background. The staff is rough-hewn with small sprouting leaves
-along its length — signs of new life growing from raw wood. A single
-amber glow emanates from the tip of the staff, the only warm light in
-the composition. The hand is strong and certain. Composition centered
-and vertical, the staff occupying the full height of the frame with
-generous negative space around it.
+upward from a soft cloud at the top of the frame, held by a simply
+drawn hand reaching down from within the cloud. The staff is rough-hewn
+with small sprouting leaves and tiny new buds along its length — signs
+of fresh life growing from raw wood. Tiny green-tipped new shoots at
+the staff's top. The hand is simply rendered, plain palm and fingers,
+NO gnarled knuckles, NO exaggerated tendons, NO claw-like fingers —
+think Alan Lee's gentle hands, not Doré's anatomical studies. NO solid
+object at the tip of the staff — no flame, no crystal, no gem, no spark,
+no light orb — just the wood and leaves. The composition is centered
+and vertical, the staff occupying the full height of the frame.
+A very soft, diffuse warm-brown wash spreads at the base of the cloud
+where the hand emerges — the only warm tone, a faint atmospheric glow,
+NOT a discrete light source.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (tip glow only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+Limited palette of deep ink black, faint warm amber wash (atmospheric
+only, no discrete light object), faint warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
 fading, sparse strokes with breathing space — NOT dense engraving
 cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
-Avoid: dense engraving cross-hatching, etched Victorian book-plate
-density, Gustave Doré style, hyperrealistic anatomical detail, crystal
-ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
-3D render, photorealistic, glowing halo, halo behind head, aura, light
-ring, radiant circle, backlit halo, divine light, occult symbols, runes,
-pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
-backgrounds, multiple focal points, color saturation, deckle edge, torn
-paper border, rough paper edges, vintage paper frame, irregular frame.
+Avoid: solid light object at staff tip, crystal at tip, gemstone at tip,
+flame as physical object, claw-like fingers, gnarled witch hands,
+anatomical knuckle detail, dense engraving cross-hatching, etched
+Victorian book-plate density, Gustave Doré style, hyperrealistic
+anatomical detail, crystal ball, gemstones, purple, blue sky, rainbow,
+neon, cyberpunk, anime, 3D render, photorealistic, glowing halo, halo
+behind head, aura, light ring, radiant circle, backlit halo, divine
+light, occult symbols, runes, pentagrams, galaxy, starry sky, lens
+flare, Instagram aesthetic, busy backgrounds, multiple focal points,
+color saturation, deckle edge, torn paper border, rough paper edges,
+vintage paper frame, irregular frame.
 Generate at 2:3 portrait aspect ratio.
 ```
 
@@ -123,16 +132,19 @@ Generate at 2:3 portrait aspect ratio.
 
 ## wands_3 · Three of Wands 权杖三
 
-**原型**：等待从远处归来的船，事情已经出发了。
+**原型**：等待寄出去的东西回响，事情已经出发了。
 
 ```
-A quiet illustration for a tarot card: a solitary figure in a long
-cloak standing on a rocky coastal cliff, three wooden staffs planted
-around them. The figure faces away, watching three small sailing ships
-on the distant sea below. The posture is patient, expectant — someone
-who has already sent something out and is watching for its return.
-A single amber lantern glows near one of the staffs. Background: vast
-ink-wash water and horizon fading to cream paper.
+A quiet illustration for a tarot card: a cloaked figure standing on
+a rocky outlook above a wide valley, seen from behind. Three wooden
+staffs rise from the ground — two planted upright at the figure's
+sides, one held in their right hand. Far below in the valley, a long
+winding road threads into the distance, with three tiny travelers
+moving along it at different points, going outward toward a far
+horizon of low hills. The figure waits, watching what they've sent
+off. A single amber lantern hangs from the held staff at hip height
+— the only warm light, well below the figure's head. Background:
+ink-wash valley, distant rolling hills, cream paper sky.
 
 Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
