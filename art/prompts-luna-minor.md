@@ -1,43 +1,47 @@
-# Luna Deck · MJ Prompts · 56 张小阿卡纳
+# Luna Deck · GPT-Image-2 Prompts · 56 张小阿卡纳
 
-> 使用方法、Style block、负向 prompt、参数与 `prompts-luna.md` 完全一致。
-> 先上传 `public/cards/luna/hermit.png` 作为 style reference anchor，再跑每张牌的 prompt。
-> 完成后保存到 `public/cards/luna/<card-id>.png`，刷新 `/art-preview` 验证。
+> **使用方法（GPT-Image-2）**：
+> 1. 每次生成前**上传 2-3 张参考图**：`public/cards/luna/hermit.png` + `moon.png` + `magician.png`
+> 2. 复制下面对应牌的完整 prompt 粘贴到对话框
+> 3. **输出比例选 2:3 portrait**（在 ChatGPT 里可以指定 "portrait 2:3"）
+> 4. 生成后保存到 `public/cards/luna/<card-id>.png`，刷新 `/art-preview` 验证
+>
+> **关键**：每张 prompt 已经强调"soft ink wash, NOT engraving"。如果生成出来还是
+> 很密的 cross-hatching 线条，在 prompt 末尾再加一句：
+> "Make the linework much softer and less dense, like watercolor wash, NOT etched engraving."
 
 ---
 
 ## 共用 Style block（每张 prompt 都已嵌入）
 
 ```
-Style: ink wash illustration on aged cream paper, in the tradition of
-Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
-simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (for the single focal
-light source only), faint warm brown, cream paper tone. No digital
-gloss, no gradient backgrounds, no particle effects, no glowing auras
-beyond the intended amber focal point. 19th-century book plate
-engraving feel, not modern digital art. Generous negative space,
-at least 40% background breathing room. NO text, NO Roman numerals,
-NO borders — the card frame is added separately in code.
-Clean rectangular bleed to edge, no decorative border or torn paper frame.
+Style: soft ink wash illustration on aged cream paper, in the tradition
+of Penguin Classics book covers and Alan Lee's Tolkien watercolors.
+Confident hand-drawn lines with varying weight, BUT with sparse strokes
+and breathing space between marks — NOT dense cross-hatching, NOT etched
+engraving. Tonal washes done with diluted ink, edges softly fading.
+Limited palette of deep ink black, warm amber (single focal light source
+only), faint warm brown, cream paper tone. No digital gloss, no gradient
+backgrounds, no particle effects, no glowing auras beyond the intended
+amber focal point. Generous negative space, at least 40% background
+breathing room. NO text, NO Roman numerals, NO borders — the card frame
+is added separately in code. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
 ```
 
-## 共用负向 prompt
+## 共用负向（每张 prompt 末尾加一段"Avoid: ..."）
 
 ```
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, Instagram aesthetic, busy
-backgrounds, multiple focal points, color saturation, deckle edge,
-torn paper border, rough paper edges, vintage paper frame, aged paper
-border, irregular frame, uneven edges
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
 ```
-
-## 共用参数
-
-```
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
 
 ---
 
@@ -61,17 +65,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (tip glow only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -93,17 +102,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -124,17 +138,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -155,17 +174,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -186,16 +210,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 35% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 35% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -216,17 +245,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -247,17 +281,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -278,16 +317,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 40% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -308,17 +352,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -339,16 +388,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 35% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 35% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -369,17 +423,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (flame only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -400,17 +459,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -432,17 +496,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -463,17 +532,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (flame only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -496,17 +570,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (cup glow only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -527,17 +606,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (candle only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -558,17 +642,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -589,16 +678,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 40% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -619,16 +713,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 40% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -650,17 +749,20 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (window glow only),
-faint warm brown, cream paper tone. 19th-century book plate engraving
-feel. At least 35% negative space. NO text, NO borders.
+faint warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes — NOT dense engraving cross-hatching. At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -683,17 +785,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (one cup only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -714,16 +821,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 40% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -744,17 +856,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (candle only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -775,17 +892,20 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (window glow only),
-faint warm brown, cream paper tone. 19th-century book plate engraving
-feel. At least 35% negative space. NO text, NO borders.
+faint warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes — NOT dense engraving cross-hatching. At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -805,17 +925,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (cup glow only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -835,17 +960,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (cup glow only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -865,17 +995,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (candle only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -896,17 +1031,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -928,17 +1068,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (crown only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -959,16 +1104,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 40% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -990,16 +1140,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 40% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1021,17 +1176,20 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (window light only),
-faint warm brown, cream paper tone. 19th-century book plate engraving
-feel. At least 35% negative space. NO text, NO borders.
+faint warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes — NOT dense engraving cross-hatching. At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1052,16 +1210,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 35% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 35% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1083,17 +1246,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1114,16 +1282,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 35% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 35% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1145,16 +1318,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 40% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1175,17 +1353,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (candle only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1207,17 +1390,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (horizon only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1237,16 +1425,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 40% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1266,16 +1459,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 35% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 35% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1295,16 +1493,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 40% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1324,16 +1527,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 35% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 35% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1355,17 +1563,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (coin glow only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1386,17 +1599,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1417,17 +1635,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1448,16 +1671,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 35% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 35% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1480,17 +1708,20 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (window light only),
-faint warm brown, cream paper tone. 19th-century book plate engraving
-feel. At least 35% negative space. NO text, NO borders.
+faint warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes — NOT dense engraving cross-hatching. At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1513,17 +1744,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1543,17 +1779,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1573,17 +1814,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (candle only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1603,17 +1849,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1636,17 +1887,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1666,16 +1922,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 40% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1696,16 +1957,21 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-19th-century book plate engraving feel. At least 40% negative space.
+Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1725,17 +1991,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
@@ -1756,17 +2027,22 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. 19th-century book plate engraving feel.
+warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+fading, sparse strokes with breathing space — NOT dense engraving
+cross-hatching, NOT etched book-plate density.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
---no crystal ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk,
-anime, 3D render, photorealistic, glowing halo, halo behind head, aura,
-light ring, radiant circle, backlit halo, divine light, occult symbols,
-runes, galaxy, starry sky, lens flare, deckle edge, torn paper border,
-rough paper edges, vintage paper frame, irregular frame, uneven edges
-
---ar 2:3 --style raw --s 150 --chaos 5 --v 7 --sw 500```
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
+```
 
 ---
 
