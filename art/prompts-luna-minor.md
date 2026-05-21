@@ -706,18 +706,23 @@ Generate at 2:3 portrait aspect ratio.
 
 # 圣杯 Cups（14 张）
 
+> **Cups 视觉签名**：本花色 14 张牌中所有的杯子（chalices/cups）都是**温暖的琥珀铜色**
+> （warm amber bronze），整组牌共享这个统一的暖色调。杯子本身就是 Luna deck 的
+> amber 视觉签名在 Cups 上的体现——不再需要额外的灯笼/蜡烛/火炬作为单一光源。
+
 ## cups_ace · Ace of Cups 圣杯王牌
 
 **原型**：情感的礼物，从云端递来。
 
 ```
-A quiet illustration for a tarot card: a large ornate cup held by
-a hand reaching down from clouds, overflowing gently with water that
-falls in calm streams. A white dove descends toward the cup, carrying
-a small wafer. The cup is simple in form — a chalice, not ornate.
-Below, a still pool reflects the offering. A single amber glow from
-within the cup — the only warm light. Background: cream paper, soft
-ink-wash cloud forms above.
+A quiet illustration for a tarot card: a large warm amber bronze
+chalice held by a hand reaching down from clouds, overflowing gently
+with water that falls in calm streams. A white dove descends toward
+the chalice, carrying a small wafer. The chalice is simple in form
+— amber-colored metal, the warm color reading clearly against the
+cream paper, the only warm element in the composition. Below, a still
+pool reflects the offering. Background: cream paper, soft ink-wash
+cloud forms above.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -757,10 +762,10 @@ Generate at 2:3 portrait aspect ratio.
 
 ```
 A quiet illustration for a tarot card: two figures facing each other,
-each holding a plain cup extended toward the other in a quiet toast
-or exchange. Between them on a low wooden table, a single tall amber
-candle burns — the still center of their meeting, well below their
-faces. Both figures are in three-quarter view, expressions open and
+each holding a warm amber bronze chalice extended toward the other
+in a quiet toast or exchange. The two amber chalices meet at the
+center of the composition between them, the only warm color in the
+scene. Both figures are in three-quarter view, expressions open and
 genuine. Background: simple ink-wash interior, arched doorway fading
 to cream paper.
 
@@ -802,12 +807,13 @@ Generate at 2:3 portrait aspect ratio.
 
 ```
 A quiet illustration for a tarot card: three women in simple dresses
-standing together in a garden, each holding a cup raised toward each
-other in celebration. They face each other in a loose circle, expression
-joyful and easy. Flowers and harvest fruit at their feet. A single
-amber lantern rests on a low garden wall to the side, at hip height
-— the only warm light, kept well below their faces. Background:
-ink-wash garden, vine archway, cream paper sky.
+standing together in a garden, each holding a warm amber bronze
+chalice raised toward each other in celebration. The three amber
+chalices come together at chest height in the center — three points
+of warm light meeting, the only warm color in the composition. They
+face each other in a loose circle, expression joyful and easy.
+Flowers and harvest fruit at their feet. Background: ink-wash garden,
+vine archway, cream paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -848,14 +854,13 @@ Generate at 2:3 portrait aspect ratio.
 ```
 A quiet illustration for a tarot card: a figure seated cross-legged
 beneath a gnarled tree, arms folded, eyes downcast or closed. Three
-plain cups sit on the ground in front of them. From the upper right,
-a hand emerges from a small cloud, offering a fourth cup — but the
-figure does not see it. The mood is inward, absorbed. A warm amber
-lantern sits on the ground beside the figure, burning steadily at
-hip height — the only warm light, well below the figure's head, but
-the figure does not notice it either. The lantern reinforces the
-card's meaning: warmth is right beside them, they simply aren't
-looking. Background: sparse ink-wash hillside, tree trunk, cream paper.
+warm amber bronze chalices sit on the ground in front of them. From
+the upper right, a hand emerges from a small cloud, offering a fourth
+amber chalice — but the figure does not see it. The mood is inward,
+absorbed. The four amber chalices are the only warm color in the
+composition, glowing softly at ground level. They reinforce the card's
+meaning: four warm offerings right in front of them, simply unseen.
+Background: sparse ink-wash hillside, tree trunk, cream paper.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -894,14 +899,15 @@ Generate at 2:3 portrait aspect ratio.
 
 ```
 A quiet illustration for a tarot card: a cloaked figure standing
-with head bowed, facing three spilled cups on the ground before
-them — the liquid pooled and gone. Behind the figure, slightly to
-the side, two cups remain upright and full — unseen. A warm amber
-lantern sits on the ground beside the two upright cups, burning
-steadily — the only warm light, kept low and at the figure's hip
-height. The lantern stands with the two surviving cups, on the side
-the figure has turned away from. Background: ink-wash river bank
-with a distant stone bridge, muted sky fading to cream paper.
+with head bowed, facing three spilled warm amber bronze chalices on
+the ground before them — the amber liquid pooled and gone, soaking
+into the earth. Behind the figure, slightly to the side, two amber
+chalices remain upright and full, glowing softly — unseen. All five
+chalices are the warm amber bronze of the Cups suit, the only warm
+color in the composition. The two upright ones still hold their
+warmth; the three spilled have lost theirs. Background: ink-wash
+river bank with a distant stone bridge, muted sky fading to cream
+paper.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -939,14 +945,15 @@ Generate at 2:3 portrait aspect ratio.
 **原型**：往昔的温柔，被记住的善意。
 
 ```
-A quiet illustration for a tarot card: a small child offering a cup
-filled with white flowers to a slightly older child in a quiet
-courtyard of an old house. Six cups arranged around the scene, each
-containing simple flowers. The light is gentle, the setting old and
-familiar. A single amber lantern glows in a window above — the only
-warm light. The scene has the quality of a memory: soft, slightly
-simplified, unhurried. Background: ink-wash stone courtyard, arched
-doorway, cream paper sky.
+A quiet illustration for a tarot card: a small child offering a warm
+amber bronze chalice filled with white flowers to a slightly older
+child in a quiet courtyard of an old house. Six amber chalices
+arranged around the scene, each containing simple flowers — the
+amber metal is the only warm color in the composition, glowing softly
+at ground level. The light is gentle, the setting old and familiar.
+The scene has the quality of a memory: soft, slightly simplified,
+unhurried. Background: ink-wash stone courtyard, arched doorway,
+cream paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -975,14 +982,15 @@ Generate at 2:3 portrait aspect ratio.
 
 ```
 A quiet illustration for a tarot card: a silhouetted figure standing
-before a soft cloud bank from which seven cups emerge at different
-heights. Three of the cups hold faintly suggested visions — a small
-castle, a laurel wreath, and a coiled rope — rendered very loosely in
-ink wash, almost dissolving into mist. The other four cups remain
-empty or shrouded in cloud, hinting at unseen possibilities. The
-figure's arms are slightly raised, hesitant. A single amber glow lights
-the central cup — the most tempting one. Background: dreamy ink-wash
-cloud bank, cream paper beneath.
+before a soft cloud bank from which seven warm amber bronze chalices
+emerge at different heights. Three of the chalices hold faintly
+suggested visions — a small castle, a laurel wreath, and a coiled
+rope — rendered very loosely in ink wash, almost dissolving into
+mist. The other four chalices remain empty or shrouded in cloud,
+hinting at unseen possibilities. The figure's arms are slightly
+raised, hesitant. The amber chalices are the only warm color in the
+composition. Background: dreamy ink-wash cloud bank, cream paper
+beneath.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -1023,11 +1031,14 @@ Generate at 2:3 portrait aspect ratio.
 ```
 A quiet illustration for a tarot card: a cloaked figure walking away
 up a rocky mountain path by night, back to the viewer, using a staff
-to climb. Eight plain cups are arranged in two rows in the foreground
-— carefully stacked, not abandoned carelessly, but left behind. A
-thin crescent moon lights the scene from above. The figure moves with
-purpose, not desperation. Background: ink-wash mountain silhouette,
-dark sky, cream paper horizon.
+to climb. Eight warm amber bronze chalices are arranged in two rows
+in the foreground — carefully stacked, not abandoned carelessly, but
+left behind. The eight amber chalices glow softly against the dark
+ground, the only warm color in the composition, like eight small
+lanterns the figure has chosen to leave. A thin crescent moon lights
+the scene from above. The figure moves with purpose, not desperation.
+Background: ink-wash mountain silhouette, dark sky, cream paper
+horizon.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -1067,11 +1078,12 @@ Generate at 2:3 portrait aspect ratio.
 ```
 A quiet illustration for a tarot card: a well-fed figure seated on
 a wooden bench, arms crossed with quiet satisfaction, a small smile.
-Behind them on a curved shelf or table, nine cups are arranged in a
-neat proud display — like trophies. The figure is comfortable, content
-in their own world. A single amber candle on the shelf illuminates the
-cups from behind. Background: simple ink-wash interior, cloth backdrop,
-cream paper.
+Behind them on a curved shelf, nine warm amber bronze chalices are
+arranged in a neat proud display — like nine small glowing trophies.
+The amber chalices are the only warm color in the composition, lined
+up in a row of soft warm light. The figure is comfortable, content
+in their own world. Background: simple ink-wash interior, cloth
+backdrop, cream paper.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -1112,10 +1124,12 @@ Generate at 2:3 portrait aspect ratio.
 ```
 A quiet illustration for a tarot card: two adult figures seen from
 behind, standing arm in arm, looking toward a small cottage on a
-distant hillside. Above them in the sky, ten cups are arranged in a
-soft arc — not floating magically, but suggested like a quiet blessing
-in the clouds. The scene is warm and grounded. A single amber light
-glows from the cottage window in the distance. Background: ink-wash
+distant hillside. Above them in the sky, ten warm amber bronze
+chalices are arranged in a soft arc — not floating magically, but
+suggested like a quiet blessing in the clouds, each chalice glowing
+softly. The ten amber chalices form an arc of warm light across the
+sky, like a constellation of warmth, the only warm color in the
+composition. The scene is warm and grounded. Background: ink-wash
 green hillside, simple home, cream paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
@@ -1145,10 +1159,11 @@ Generate at 2:3 portrait aspect ratio.
 
 ```
 A quiet illustration for a tarot card: a young figure in a patterned
-tunic standing at a calm shoreline, holding up a plain cup in one
-hand, gazing at it with surprised delight. From within the cup, a
-small fish peeks out — unexpected, alive. The figure's posture is
-open and gentle. A single amber glow from within the cup. Background:
+tunic standing at a calm shoreline, holding up a warm amber bronze
+chalice in one hand at chest height, gazing at it with surprised
+delight. From within the amber chalice, a small fish peeks out —
+unexpected, alive. The amber chalice is the only warm color in the
+composition. The figure's posture is open and gentle. Background:
 ink-wash sea and sky, soft horizon fading to cream paper.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
@@ -1190,10 +1205,11 @@ Generate at 2:3 portrait aspect ratio.
 ```
 A quiet illustration for a tarot card: a knight on a calm white horse,
 moving at a slow walk through a quiet landscape. The knight holds a
-cup carefully in one gauntleted hand, extended forward as an offering
-— the posture is romantic, deliberate. The horse is unhurried. A
-single amber glow from within the cup. Background: ink-wash river and
-mountains, sparse, fading to cream paper.
+warm amber bronze chalice carefully in one gauntleted hand, extended
+forward as an offering — the posture is romantic, deliberate. The
+amber chalice is the only warm color in the composition. The horse
+is unhurried. Background: ink-wash river and mountains, sparse,
+fading to cream paper.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -1234,10 +1250,11 @@ Generate at 2:3 portrait aspect ratio.
 ```
 A quiet illustration for a tarot card: a queen seated on a stone
 throne at the water's edge, the sea lapping at the base. She holds
-an ornate covered cup in both hands, gazing into it with deep
-contemplation — as if reading the water within. Her posture is still,
-inward, profoundly present. A single amber candle burns on the throne's
-armrest. Background: ink-wash sea and sky, horizon fading to cream.
+an ornate covered warm amber bronze chalice in both hands at lap
+height, gazing into it with deep contemplation — as if reading the
+water within. The amber chalice is the only warm color in the
+composition. Her posture is still, inward, profoundly present.
+Background: ink-wash sea and sky, horizon fading to cream.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -1278,11 +1295,12 @@ Generate at 2:3 portrait aspect ratio.
 ```
 A quiet illustration for a tarot card: a king seated on a stone
 throne in the middle of a rough sea — waves around the throne base,
-the king unmoved. He holds a cup in one hand and a short scepter in
-the other, posture calm and commanding. A small fish amulet hangs
-from his neck. A single amber lantern at the corner of the throne.
-Background: ink-wash turbulent sea, a distant ship barely visible,
-cream paper sky.
+the king unmoved. He holds a warm amber bronze chalice in one hand
+at lap height and a short scepter in the other, posture calm and
+commanding. The amber chalice is the only warm color in the
+composition, glowing steadily despite the turbulent sea. A small fish
+amulet hangs from his neck. Background: ink-wash turbulent sea, a
+distant ship barely visible, cream paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
