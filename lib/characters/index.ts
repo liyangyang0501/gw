@@ -26,13 +26,32 @@ export function getCharacter(id: string | null | undefined): Character {
   return REGISTRY[id] ?? REGISTRY[DEFAULT_CHARACTER_ID];
 }
 
-/** System prompt for a given character × mode × locale. */
+/** System prompt for a given character × mode × locale.
+ *  Character card first, scene second: Luna stays the same person across
+ *  reading/chat/daily; mode only tells her what is happening now.
+ */
 export function systemPromptFor(
   characterId: string | null | undefined,
   mode: PromptMode,
   locale: Locale,
 ): string {
-  return getCharacter(characterId).prompts[mode][locale];
+  const prompts = getCharacter(characterId).prompts;
+  return [
+    prompts.core[locale],
+    prompts.examples[locale],
+    prompts.scenes[mode][locale],
+    prompts.safety[locale],
+  ].join("\n\n———\n\n");
+}
+
+/** Short voice anchor injected after history (or folded into latest user turn)
+ *  to reduce persona drift in long conversations.
+ */
+export function postHistoryHintFor(
+  characterId: string | null | undefined,
+  locale: Locale,
+): string {
+  return getCharacter(characterId).prompts.postHistoryHint[locale];
 }
 
 export { luna, kai };

@@ -259,10 +259,10 @@ export const CARDS: TarotCard[] = [
     nameZh: "审判",
     numeral: "XX",
     glyph: "♇",
-    keywords: ["awakening", "reckoning", "a clear call"],
-    reversedKeywords: ["self-doubt", "avoiding the call", "harsh self-judgment"],
-    keywordsZh: ["觉醒", "与自己和解", "一声清楚的召唤"],
-    reversedKeywordsZh: ["自我怀疑", "躲开那个召唤", "苛责自己"],
+    keywords: ["awakening", "reckoning", "a clear decision point"],
+    reversedKeywords: ["self-doubt", "avoiding the decision", "harsh self-judgment"],
+    keywordsZh: ["觉醒", "与自己和解", "清楚的决断点"],
+    reversedKeywordsZh: ["自我怀疑", "躲开决定", "苛责自己"],
   },
   {
     id: "world",
@@ -447,7 +447,7 @@ export const CARDS: TarotCard[] = [
     keywords: ["something opens", "emotional beginning", "a cup offered"],
     reversedKeywords: ["the gift not received", "overwhelmed by feeling", "closed off"],
     keywordsZh: ["有什么打开了", "情感的开端", "递来的那只杯"],
-    reversedKeywordsZh: ["没接住那份礼物", "被感情淹没", "关上了"],
+    reversedKeywordsZh: ["没有接受那份心意", "被感情淹没", "关上了"],
   },
   {
     id: "cups_2",
@@ -468,7 +468,7 @@ export const CARDS: TarotCard[] = [
     glyph: "∪",
     keywords: ["friendship that holds you", "celebration", "belonging"],
     reversedKeywords: ["surface joy", "isolation dressed as independence", "excess"],
-    keywordsZh: ["接住你的友情", "庆祝", "归属感"],
+    keywordsZh: ["可靠的友情", "庆祝", "归属感"],
     reversedKeywordsZh: ["表面的快乐", "把孤立包装成独立", "过度"],
   },
   {
@@ -521,9 +521,9 @@ export const CARDS: TarotCard[] = [
     nameZh: "圣杯八",
     numeral: "8",
     glyph: "∪",
-    keywords: ["walking away from good enough", "the call that says leave", "honest departure"],
+    keywords: ["leaving an unsatisfying bond", "choosing deeper fulfillment", "honest departure"],
     reversedKeywords: ["afraid to walk", "staying past the point", "returning to what you left"],
-    keywordsZh: ["离开那个勉强够用的", "那个说「走吧」的召唤", "诚实的离开"],
+    keywordsZh: ["离开不满足的关系", "寻找更深的满足", "诚实的离开"],
     reversedKeywordsZh: ["害怕走", "留过了该离开的时间", "回到你曾离开的那里"],
   },
   {
@@ -774,7 +774,7 @@ export const CARDS: TarotCard[] = [
     keywords: ["keeping things moving", "managing what you have", "flexible balance"],
     reversedKeywords: ["dropping a ball", "overextended", "balance becoming impossible"],
     keywordsZh: ["让事情转起来", "管好手头的", "灵活的平衡"],
-    reversedKeywordsZh: ["有一个没接住", "拉得太满了", "平衡变得不可能"],
+    reversedKeywordsZh: ["有一个没处理好", "拉得太满了", "平衡变得不可能"],
   },
   {
     id: "pentacles_3",

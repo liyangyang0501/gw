@@ -1,4 +1,4 @@
-import { getLLMClient, LLM_MODEL } from "@/lib/llm";
+import { getLLMClient, UTILITY_LLM_MODEL } from "@/lib/llm";
 
 export const runtime = "nodejs";
 
@@ -95,7 +95,7 @@ export async function GET(req: Request) {
     // reasoning phase, and (b) adds 10-15s of latency for what should
     // be a near-instant call. v3.2 is non-reasoning and returns in 1-3s.
     const res = await client.chat.completions.create({
-      model: "deepseek-v3.2",
+      model: UTILITY_LLM_MODEL,
       messages: [{ role: "system", content: system }],
       temperature: 0.95,
       max_tokens: 600,

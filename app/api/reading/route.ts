@@ -1,6 +1,14 @@
-import { getLLMClient, LLM_MODEL } from "@/lib/llm";
-import { systemPromptFor, getCharacter, DEFAULT_CHARACTER_ID } from "@/lib/characters";
-import { buildReadingUserPrompt } from "@/lib/characters/types";
+import { getLLMClient, ROLEPLAY_LLM_MODEL } from "@/lib/llm";
+import {
+  systemPromptFor,
+  postHistoryHintFor,
+  getCharacter,
+  DEFAULT_CHARACTER_ID,
+} from "@/lib/characters";
+import {
+  buildReadingUserPrompt,
+  withPostHistoryHint,
+} from "@/lib/characters/types";
 import type { DrawnCard } from "@/lib/tarot";
 import type { Locale } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
@@ -15,11 +23,8 @@ import { TRUNCATION_NOTE } from "@/lib/reading/truncation";
 
 export const runtime = "nodejs";
 // 300s — Hobby plan ceiling, also the Pro plan ceiling on serverless
-// functions. We need every second of it because glm-5.1 is a reasoning
-// model: it can spend 30-90s thinking before the stream begins. If
-// readings still 504 in prod, the only structural fixes are (a) switch
-// off a reasoning model via LITELLM_MODEL=deepseek-v3.2, or (b) move
-// the route off serverless onto Vercel Edge / Fluid Compute.
+// functions. Roleplay defaults to a non-reasoning model now, but the
+// route still streams and can see slow first-token latency under load.
 export const maxDuration = 300;
 
 const MAX_QUESTION_CHARS = 1000;
@@ -82,18 +87,24 @@ export async function POST(req: Request) {
     }
   }
 
-  const messages = [
-    { role: "system" as const, content: systemPromptFor(characterId, "reading", locale) },
-    {
-      role: "user" as const,
-      content: buildReadingUserPrompt(body.question, body.spread, locale),
-    },
-  ];
+  const messages = withPostHistoryHint(
+    [
+      {
+        role: "system" as const,
+        content: systemPromptFor(characterId, "reading", locale),
+      },
+      {
+        role: "user" as const,
+        content: buildReadingUserPrompt(body.question, body.spread, locale),
+      },
+    ],
+    postHistoryHintFor(characterId, locale),
+  );
 
   const stream = await getLLMClient().chat.completions.create({
-    model: LLM_MODEL,
+    model: ROLEPLAY_LLM_MODEL,
     stream: true,
-    temperature: 0.85,
+    temperature: 0.65,
     max_tokens: READING_MAX_OUTPUT_TOKENS,
     stream_options: { include_usage: true },
     messages,

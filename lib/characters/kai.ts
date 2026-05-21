@@ -36,10 +36,16 @@ export const kai: Character = {
   id: "kai",
   personaDoc: PERSONA_DOC,
   prompts: {
-    reading: { en: PLACEHOLDER_EN, zh: PLACEHOLDER_ZH },
-    followup: { en: PLACEHOLDER_EN, zh: PLACEHOLDER_ZH },
-    chat: { en: PLACEHOLDER_EN, zh: PLACEHOLDER_ZH },
-    daily: { en: PLACEHOLDER_EN, zh: PLACEHOLDER_ZH },
+    core: { en: PLACEHOLDER_EN, zh: PLACEHOLDER_ZH },
+    examples: { en: "", zh: "" },
+    scenes: {
+      reading: { en: PLACEHOLDER_EN, zh: PLACEHOLDER_ZH },
+      followup: { en: PLACEHOLDER_EN, zh: PLACEHOLDER_ZH },
+      chat: { en: PLACEHOLDER_EN, zh: PLACEHOLDER_ZH },
+      daily: { en: PLACEHOLDER_EN, zh: PLACEHOLDER_ZH },
+    },
+    safety: { en: "", zh: "" },
+    postHistoryHint: { en: "", zh: "" },
   },
   nameFor(locale: Locale): string {
     return locale === "zh" ? "凯" : "Kai";

@@ -28,16 +28,20 @@ export function getLLMClient(): OpenAI {
   return cached;
 }
 
-/** Model name used for all Luna completions. Overridable per environment.
- *  Currently on glm-5.1 — heavy reasoning model (700-1500 reasoning
- *  tokens per call, 30-45s end-to-end for a real reading prompt).
- *  Per-route maxDuration has been raised to 600s to absorb this; if
- *  Vercel rejects 600 on deploy (Pro plan caps at 300), drop to 300
- *  in the affected route files. The /api/reading/examples endpoint
- *  pins deepseek-v3.2 directly because JSON generation doesn't need
- *  the reasoning overhead.
- *  Revertable via LITELLM_MODEL env var: deepseek-v3.2 is the proven
- *  fast/cheap fallback (no reasoning, 1-3s TTFT, listens to the prompt
- *  much better than glm).
- *  The LiteLLM proxy handles the actual routing. */
-export const LLM_MODEL = process.env.LITELLM_MODEL ?? "glm-5.1";
+/** Roleplay model for Luna's user-facing voice surfaces.
+ *  Keep this on a non-reasoning chat model by default. Reasoning models
+ *  tend to leak analysis-shaped phrasing into character output, which is
+ *  exactly the "AI-but-trying-to-sound-human" failure mode Noctua is
+ *  trying to avoid.
+ */
+export const ROLEPLAY_LLM_MODEL =
+  process.env.ROLEPLAY_LLM_MODEL ?? "deepseek-v3.2";
+
+/** Utility model for non-character helper tasks such as example chips. */
+export const UTILITY_LLM_MODEL =
+  process.env.UTILITY_LLM_MODEL ?? "deepseek-v3.2";
+
+/** Backwards-compatible alias for older imports. New Luna-facing routes
+ *  should use ROLEPLAY_LLM_MODEL explicitly.
+ */
+export const LLM_MODEL = ROLEPLAY_LLM_MODEL;

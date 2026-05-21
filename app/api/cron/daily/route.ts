@@ -1,13 +1,17 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getLLMClient, LLM_MODEL } from "@/lib/llm";
+import { getLLMClient, ROLEPLAY_LLM_MODEL } from "@/lib/llm";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { todayUtcDate } from "@/lib/db/daily";
 import { CARDS, type TarotCard } from "@/lib/tarot";
 import {
   systemPromptFor,
+  postHistoryHintFor,
   DEFAULT_CHARACTER_ID,
 } from "@/lib/characters";
-import { buildDailyUserPrompt } from "@/lib/characters/types";
+import {
+  buildDailyUserPrompt,
+  withPostHistoryHint,
+} from "@/lib/characters/types";
 import type { Locale } from "@/lib/i18n";
 
 // ─────────────────────────────────────────────────────────────
@@ -138,16 +142,14 @@ async function generateInterpretation(
         ? card.reversedKeywords
         : card.keywords;
 
-  const res = await getLLMClient().chat.completions.create({
-    model: LLM_MODEL,
-    temperature: 0.85,
-    messages: [
+  const messages = withPostHistoryHint(
+    [
       {
-        role: "system",
+        role: "system" as const,
         content: systemPromptFor(DEFAULT_CHARACTER_ID, "daily", locale),
       },
       {
-        role: "user",
+        role: "user" as const,
         content: buildDailyUserPrompt(
           card.id,
           cardName,
@@ -158,6 +160,13 @@ async function generateInterpretation(
         ),
       },
     ],
+    postHistoryHintFor(DEFAULT_CHARACTER_ID, locale),
+  );
+
+  const res = await getLLMClient().chat.completions.create({
+    model: ROLEPLAY_LLM_MODEL,
+    temperature: 0.85,
+    messages,
   });
   const text = res.choices[0]?.message?.content?.trim();
   if (!text) throw new Error("empty LLM response");

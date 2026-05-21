@@ -2,19 +2,36 @@ import type { DrawnCard } from "@/lib/tarot";
 import type { Locale } from "@/lib/i18n";
 
 // A Character is one of Noctua's AI readers. Luna is the main one for now;
-// Kai lands in Sprint 3. Each character owns three separate prompts —
-// reading / chat / daily — because the three surfaces call for different
-// pacing and structure, not different voices.
+// Kai lands later. The prompt harness is character-first: the character
+// card defines one persistent person-like instance, while scenes only
+// describe what is happening now (reading / chat / daily / followup).
 //
 // Metadata (name, tagline, portrait, theme color) lives in the Supabase
 // `characters` table so it can change without a deploy. Prompt text lives
 // here in version control so every voice change lands through review.
 
-// - reading:  the full 3-card opening interpretation
+// - reading:  the user is with the character and three cards are on the table
 // - followup: continuing the same reading after the user asks more
-// - chat:     free-form companion chat with no spread context (Sprint 2)
-// - daily:    the single-paragraph "today's card" note
+// - chat:     free-form companion chat, no new spread unless requested
+// - daily:    a public "today's card" note, not a private reading
 export type PromptMode = "reading" | "followup" | "chat" | "daily";
+
+export type CharacterPromptCard = {
+  /** Who this character is: identity, body, life, space, relationship. */
+  core: Record<Locale, string>;
+
+  /** Few-shot dialogue examples. This is the voice anchor; keep hand-written. */
+  examples: Record<Locale, string>;
+
+  /** The short current-scene adapter for each surface. Does not redefine identity. */
+  scenes: Record<PromptMode, Record<Locale, string>>;
+
+  /** Crisis and boundary handling shared across scenes. */
+  safety: Record<Locale, string>;
+
+  /** Short drift-control hint injected after history or into the last user turn. */
+  postHistoryHint: Record<Locale, string>;
+};
 
 /** A single turn in an ongoing conversation. Used by /api/chat history
  *  and by the reading page's in-memory transcript. */
@@ -35,17 +52,44 @@ export type Character = {
    */
   personaDoc: string;
 
-  /**
-   * System prompts, one per mode × locale. Each one is a complete
-   * voice-calibrated instruction; they share themes (voice rules,
-   * forbidden vocab, crisis safety) but differ in length, structure,
-   * and framing by mode.
-   */
-  prompts: Record<PromptMode, Record<Locale, string>>;
+  /** Character harness prompts: one card, many scenes. */
+  prompts: CharacterPromptCard;
 
   /** Locale-appropriate display name. Used in UI + share image. */
   nameFor(locale: Locale): string;
 };
+
+export type PromptMessage = {
+  role: "system" | "user" | "assistant";
+  content: string;
+};
+
+/** Provider-compatible post-history hint injection. Some LiteLLM backends
+ *  dislike multiple system turns or a final system message, so we fold the
+ *  hint into the latest user turn instead of appending a trailing system.
+ *  This preserves the SillyTavern-style "after history" effect while staying
+ *  within OpenAI-compatible chat constraints.
+ */
+export function withPostHistoryHint<T extends PromptMessage>(
+  messages: T[],
+  hint: string,
+): T[] {
+  if (!hint.trim()) return messages;
+  const lastUserIndex = messages.findLastIndex((m) => m.role === "user");
+  if (lastUserIndex === -1) {
+    return [
+      ...messages,
+      { role: "system", content: hint } as T,
+    ];
+  }
+  return messages.map((m, i) => {
+    if (i !== lastUserIndex) return m;
+    return {
+      ...m,
+      content: `${hint.trim()}\n\n---\n\n${m.content}`,
+    };
+  });
+}
 
 /** Convenience: build the user-message payload for a reading. Shared
  *  helper because all characters format the card list the same way;
@@ -63,10 +107,10 @@ export function buildReadingUserPrompt(
         : d.card.keywordsZh.join("、");
       const posZh =
         d.position === "past"
-          ? "过去"
+          ? "第一张（过去背景）"
           : d.position === "present"
-            ? "当下"
-            : "未来";
+            ? "中间这张（当下重心）"
+            : "最后一张（未来走向）";
       return `- ${posZh}：${d.card.nameZh}（${d.card.numeral}），${state}。传统关键词：${keys}。`;
     };
     return [
@@ -75,7 +119,8 @@ export function buildReadingUserPrompt(
       `你抽到的三张牌：`,
       ...spread.map(cardLine),
       ``,
-      `请你以自己的口吻，用自然的中文写出这次解读。扣着 ta 的这个具体问题来回应。`,
+      `请先在心里做牌义校准：每张牌在这个问题里具体指向什么事实、行为、风险或选择；三张牌合起来为什么支持你的判断。不要把这一步写成分析草稿。`,
+      `然后用露娜的口吻认真解读。通常每张牌一小段，最后一小段综合。不要动作描写，不要 markdown 列表，不要固定建议标签。每段至少给出一个具体信息：牌在这个领域的常见含义、它和前后牌的关系、它带来的可能性或风险。信息不足时给合理分支，不要假装知道现实细节。扣着 ta 的具体问题回应。`,
     ].join("\n");
   }
 
@@ -84,7 +129,13 @@ export function buildReadingUserPrompt(
     const keys = d.reversed
       ? d.card.reversedKeywords.join(", ")
       : d.card.keywords.join(", ");
-    return `- ${d.position.toUpperCase()}: ${d.card.name} (${d.card.numeral}), ${state}. traditional keywords: ${keys}.`;
+    const position =
+      d.position === "past"
+        ? "FIRST CARD, past background"
+        : d.position === "present"
+          ? "MIDDLE CARD, present focus"
+          : "LAST CARD, future direction";
+    return `- ${position}: ${d.card.name} (${d.card.numeral}), ${state}. traditional keywords: ${keys}.`;
   };
 
   return [
@@ -93,7 +144,8 @@ export function buildReadingUserPrompt(
     `You drew three cards:`,
     ...spread.map(cardLine),
     ``,
-    `Write your reading for them.`,
+    `First calibrate the card meanings: what concrete fact, behavior, risk, or choice each card points to in this question, and why the spread supports your judgment. Do not output this as scratch analysis.`,
+    `Then give Luna's reading. Usually one short paragraph per card, then one short synthesis. No action beats, no markdown bullets, no fixed advice label. Answer this specific question.`,
   ].join("\n");
 }
 

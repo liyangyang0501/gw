@@ -1,10 +1,14 @@
-import { getLLMClient, LLM_MODEL } from "@/lib/llm";
+import { getLLMClient, ROLEPLAY_LLM_MODEL } from "@/lib/llm";
 import {
   systemPromptFor,
+  postHistoryHintFor,
   getCharacter,
   DEFAULT_CHARACTER_ID,
 } from "@/lib/characters";
-import type { ChatMessage } from "@/lib/characters/types";
+import {
+  withPostHistoryHint,
+  type ChatMessage,
+} from "@/lib/characters/types";
 import type { DrawnCard } from "@/lib/tarot";
 import type { Locale } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
@@ -145,13 +149,16 @@ export async function POST(req: Request) {
       ? body.history.slice(-HISTORY_TURN_CAP)
       : body.history;
 
-  const llmMessages = [
-    { role: "system" as const, content: systemCombined },
-    ...trimmed.map((m) => ({ role: m.role, content: m.content })),
-  ];
+  const llmMessages = withPostHistoryHint(
+    [
+      { role: "system" as const, content: systemCombined },
+      ...trimmed.map((m) => ({ role: m.role, content: m.content })),
+    ],
+    postHistoryHintFor(characterId, locale),
+  );
 
   const stream = await getLLMClient().chat.completions.create({
-    model: LLM_MODEL,
+    model: ROLEPLAY_LLM_MODEL,
     stream: true,
     temperature: 0.9,
     max_tokens: CHAT_MAX_OUTPUT_TOKENS,

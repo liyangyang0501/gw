@@ -1,10 +1,14 @@
-import { getLLMClient, LLM_MODEL } from "@/lib/llm";
+import { getLLMClient, ROLEPLAY_LLM_MODEL } from "@/lib/llm";
 import {
   systemPromptFor,
+  postHistoryHintFor,
   getCharacter,
   DEFAULT_CHARACTER_ID,
 } from "@/lib/characters";
-import { buildReadingUserPrompt } from "@/lib/characters/types";
+import {
+  buildReadingUserPrompt,
+  withPostHistoryHint,
+} from "@/lib/characters/types";
 import type { DrawnCard } from "@/lib/tarot";
 import type { Locale } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
@@ -86,23 +90,26 @@ export async function POST(req: Request) {
       ? "从你刚才停下的地方接着说完。不要重复已经说过的话，也不要重新开头——直接续写下去。"
       : "Pick up exactly where you paused and finish the reading. Don't repeat anything you already said, and don't restart — just continue the thought.";
 
-  const messages = [
-    {
-      role: "system" as const,
-      content: systemPromptFor(characterId, "reading", locale),
-    },
-    {
-      role: "user" as const,
-      content: buildReadingUserPrompt(row.question as string, spread, locale),
-    },
-    { role: "assistant" as const, content: cleanedPrior },
-    { role: "user" as const, content: continuationAsk },
-  ];
+  const messages = withPostHistoryHint(
+    [
+      {
+        role: "system" as const,
+        content: systemPromptFor(characterId, "followup", locale),
+      },
+      {
+        role: "user" as const,
+        content: buildReadingUserPrompt(row.question as string, spread, locale),
+      },
+      { role: "assistant" as const, content: cleanedPrior },
+      { role: "user" as const, content: continuationAsk },
+    ],
+    postHistoryHintFor(characterId, locale),
+  );
 
   const stream = await getLLMClient().chat.completions.create({
-    model: LLM_MODEL,
+    model: ROLEPLAY_LLM_MODEL,
     stream: true,
-    temperature: 0.85,
+    temperature: 0.65,
     max_tokens: CONTINUE_MAX_OUTPUT_TOKENS,
     stream_options: { include_usage: true },
     messages,
