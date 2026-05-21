@@ -395,8 +395,10 @@ diagonal flight across the frame, all moving in the same direction
 with strong forward momentum — like arrows shot from the same bow.
 No figures. The staffs are detailed with small leaf buds. Background:
 open ink-wash landscape below, clear sky above, fading to cream paper.
-The composition is all motion and directionality. No amber light needed
-— this card is about speed, not warmth.
+The composition is all motion and directionality. Far in the lower
+horizon, a tiny warm amber light glows where the staffs are heading
+— a distant settlement or campfire, the destination they are speeding
+toward, very small and far away.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -483,9 +485,10 @@ A quiet illustration for a tarot card: a figure bent forward under
 the weight of ten long wooden staffs bundled in their arms, obscuring
 their face and torso. Only the legs are clearly visible — still
 walking, still moving forward. In the far distance, the ink-wash
-outline of a small village or house. The figure is close to the
-destination but the burden is enormous. No amber light — the weight
-of the card is in the ink and body language.
+outline of a small village. A single tiny warm amber window glows in
+one of the distant houses — home, the warmth he is struggling toward,
+very small and far away. The figure is close to the destination but
+the burden is enormous.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -1367,9 +1370,11 @@ A quiet illustration for a tarot card: a figure seated on a stone
 bench, eyes blindfolded with a simple cloth, holding two swords
 crossed at the chest — arms crossed, swords pointing upward and
 outward. The posture is guarded, still, neither moving forward nor
-back. Behind, a calm sea with a small crescent moon reflected in it.
-No amber light — the scene is deliberately muted. Background: ink-wash
-sea and rocks, cream paper sky.
+back. Behind, a calm sea with a small crescent moon reflected in it. On
+the far shore across the sea, a single tiny warm amber lantern glows
+— very small, very distant, suggesting the lit world that continues
+beyond the figure's chosen darkness. Background: ink-wash sea and
+rocks, cream paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -1582,8 +1587,10 @@ tiptoeing away from a camp of tents, carrying five swords bundled
 under one arm, looking back over their shoulder with a slightly
 cautious expression. Two swords remain planted in the ground behind
 them. The movement is stealthy but not cruel — strategic, pragmatic.
-No amber light — the scene is lit only by diffuse ink-wash daylight.
-Background: ink-wash camp, distant hills, cream paper sky.
+A single tiny warm amber campfire glows in the center of the camp
+behind the figure — the warmth they are quietly leaving, very small
+in the composition. Background: ink-wash camp, distant hills, cream
+paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -1627,7 +1634,9 @@ them — the points in the earth, handles up, forming a fence. The
 figure's eyes are closed, head softly wrapped in a long pale cloth
 that drapes over their shoulders. Hands rest at their sides, free.
 Shallow water at the figure's feet. The circle of swords is wide
-enough to walk out of. No amber light. Background: ink-wash open
+enough to walk out of. Just outside the circle of swords, a single
+tiny warm amber lantern sits on the ground — close, reachable, simply
+unseen because of the cloth over the eyes. Background: ink-wash open
 cliff or field, cream paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
@@ -2069,8 +2078,10 @@ A quiet illustration for a tarot card: a figure seated on a plain
 wooden stool at the edge of a town, clutching one large coin to their
 chest, another balanced on their head, two more pinned beneath their
 feet. The posture is hunched, protective, slightly anxious — holding
-on. In the background, a distant town with people moving freely.
-No amber light — this card is about contraction. Background: ink-wash
+on. In the background, a distant town with people moving freely. A single
+tiny warm amber light glows from a window in the distant town —
+warmth and community he refuses to walk toward, very small in the
+composition. Background: ink-wash
 town gates, cream paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
@@ -2375,8 +2386,10 @@ A quiet illustration for a tarot card: a young figure in a plain
 tunic standing in an open meadow, holding a large pentacle disc up
 in both hands before their face, studying it with focused curiosity —
 as if reading a map or learning a new skill. Their posture is patient
-and grounded. Background: ink-wash open field, trees in the distance,
-cream paper sky. No amber needed — natural diffuse light.
+and grounded. A single warm amber glow rises at the horizon line
+behind them — a soft sunrise or sunset, the warmth of beginning,
+suggesting potential rather than a discrete light object. Background:
+ink-wash open field, trees in the distance, cream paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
