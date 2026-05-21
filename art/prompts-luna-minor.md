@@ -16,7 +16,7 @@
 
 ```
 Style: pen-and-ink line illustration with light watercolor washes on
-aged cream paper. The defining medium is BOLD BLACK INK LINES — clear
+deeply aged tan-cream paper (warm yellow-brown patina, NOT white). The defining medium is BOLD BLACK INK LINES — clear
 contour outlines for figures, faces, drapery folds, hands, architecture,
 and foliage, all drawn with confident pen or fine brush. Selective
 parallel-line hatching for shadow and depth is welcome (just enough to
@@ -29,7 +29,7 @@ Alan Lee's inked Tolkien illustrations, classic Edwardian book
 illustration. NOT pure watercolor painting. NOT formless Chinese ink
 painting (水墨画). NOT pale sepia drawing. NOT dense engraving. Limited
 palette of deep ink black, warm amber (single focal light source only),
-faint warm brown, cream paper tone. No digital gloss, no gradient
+faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. No digital gloss, no gradient
 backgrounds, no particle effects, no glowing auras beyond the intended
 amber focal point. Generous negative space, at least 40% background
 breathing room. NO text, NO Roman numerals, NO borders — the card
@@ -75,11 +75,11 @@ A very soft, diffuse warm-brown wash spreads at the base of the cloud
 where the hand emerges — the only warm tone, a faint atmospheric glow,
 NOT a discrete light source.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm amber wash (atmospheric
-only, no discrete light object), faint warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+only, no discrete light object), faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -124,11 +124,11 @@ lantern hangs from the staff — the only warm light source. Background:
 ink-wash hills and sea fading to cream paper at the horizon.
 Composition: figure in upper-center third, landscape in lower two-thirds.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -161,7 +161,7 @@ Generate at 2:3 portrait aspect ratio.
 **原型**：等待寄出去的东西回响，事情已经出发了。
 
 ```
-A soft ink wash illustration on aged cream paper: a person seated in
+A soft ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white): a person seated in
 profile on a low stone wall at the edge of a quiet country road, in
 late evening light. They hold a slender wooden walking stave across
 their lap, both hands resting on it. Two more walking staves lean
@@ -174,11 +174,11 @@ mood of someone who has sent something off and is waiting on its
 echo. Background: ink-wash road curving away, distant rolling hills,
 cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -219,11 +219,11 @@ and rest. A single amber lantern rests at the base of the right staff,
 near the ground — the only warm light, well below figure heads.
 Background: spare ink-wash open ground, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -264,10 +264,10 @@ bout, a debate made physical. No blood, no anger — just competing
 forces. Background: open ink-wash field, spare. No single amber light;
 the whole scene is rendered in even ink tones.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -308,11 +308,11 @@ rider's posture is proud but not arrogant — earned recognition. A
 single amber torch burns at the front of the procession. Background:
 spare ink-wash buildings, crowd fading to cream paper.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -353,11 +353,11 @@ battle-worn but resolute, still standing. Expression: determined,
 not desperate. A single amber glow from a torch behind the figure
 — the only warm light. Background: dark ink-wash sky fading to cream.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -398,10 +398,10 @@ open ink-wash landscape below, clear sky above, fading to cream paper.
 The composition is all motion and directionality. No amber light needed
 — this card is about speed, not warmth.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -442,11 +442,11 @@ still in it. A single amber lantern at the top of the staff the
 figure grips — the only warm light. Background: ink-wash open ground,
 sparse, fading to cream.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -487,10 +487,10 @@ outline of a small village or house. The figure is close to the
 destination but the burden is enormous. No amber light — the weight
 of the card is in the ink and body language.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -531,11 +531,11 @@ watching. The figure's posture is energetic, poised on the edge
 of movement. A single amber flame flickers at the top of the staff.
 Background: spare ink-wash desert hills, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (flame only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -576,11 +576,11 @@ ground. A single amber torch burns at the tip of the staff. The
 overall feeling is of unstoppable forward motion. Background: ink-wash
 desert dunes and pale cream sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -622,11 +622,11 @@ amber brazier rests on the floor beside the throne, well below her
 shoulders — the only warm light, kept low and to the side. Background:
 ink-wash archway and simple stone chamber, open at the sides.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -667,11 +667,11 @@ inheritance. He looks slightly to the side, thinking ahead. A single
 amber flame burns at the staff's tip. Background: dark ink-wash
 throne room fading to cream paper at the edges.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (flame only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -714,11 +714,11 @@ Below, a still pool reflects the offering. A single amber glow from
 within the cup — the only warm light. Background: cream paper, soft
 ink-wash cloud forms above.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (cup glow only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -759,11 +759,11 @@ faces. Both figures are in three-quarter view, expressions open and
 genuine. Background: simple ink-wash interior, arched doorway fading
 to cream paper.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (candle only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -804,11 +804,11 @@ amber lantern rests on a low garden wall to the side, at hip height
 — the only warm light, kept well below their faces. Background:
 ink-wash garden, vine archway, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -849,10 +849,10 @@ figure does not see it. The mood is inward, absorbed. No amber light;
 the scene is rendered in even ink tones. Background: sparse ink-wash
 hillside, tree trunk, cream paper.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -893,10 +893,10 @@ background, a stone bridge over a narrow river leads toward a small
 distant settlement. No amber light; the scene is muted and sorrowful.
 Background: ink-wash river bank, grey sky fading to cream.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -938,11 +938,11 @@ warm light. The scene has the quality of a memory: soft, slightly
 simplified, unhurried. Background: ink-wash stone courtyard, arched
 doorway, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (window glow only),
-faint warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. Soft ink wash technique with diluted tonal washes, edges softly
 fading, sparse strokes — NOT dense engraving cross-hatching. At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -974,11 +974,11 @@ figure's arms are slightly raised, hesitant. A single amber glow lights
 the central cup — the most tempting one. Background: dreamy ink-wash
 cloud bank, cream paper beneath.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (one cup only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -1019,10 +1019,10 @@ thin crescent moon lights the scene from above. The figure moves with
 purpose, not desperation. Background: ink-wash mountain silhouette,
 dark sky, cream paper horizon.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -1063,11 +1063,11 @@ in their own world. A single amber candle on the shelf illuminates the
 cups from behind. Background: simple ink-wash interior, cloth backdrop,
 cream paper.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (candle only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -1108,11 +1108,11 @@ in the clouds. The scene is warm and grounded. A single amber light
 glows from the cottage window in the distance. Background: ink-wash
 green hillside, simple home, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (window glow only),
-faint warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. Soft ink wash technique with diluted tonal washes, edges softly
 fading, sparse strokes — NOT dense engraving cross-hatching. At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1141,11 +1141,11 @@ small fish peeks out — unexpected, alive. The figure's posture is
 open and gentle. A single amber glow from within the cup. Background:
 ink-wash sea and sky, soft horizon fading to cream paper.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (cup glow only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -1185,11 +1185,11 @@ cup carefully in one gauntleted hand, extended forward as an offering
 single amber glow from within the cup. Background: ink-wash river and
 mountains, sparse, fading to cream paper.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (cup glow only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -1229,11 +1229,11 @@ contemplation — as if reading the water within. Her posture is still,
 inward, profoundly present. A single amber candle burns on the throne's
 armrest. Background: ink-wash sea and sky, horizon fading to cream.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (candle only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -1274,11 +1274,11 @@ from his neck. A single amber lantern at the corner of the throne.
 Background: ink-wash turbulent sea, a distant ship barely visible,
 cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -1320,11 +1320,11 @@ hanging from it. The sword is the focal point — simple, unadorned,
 certain. A single amber glow from the crown. Background: cream paper,
 soft ink-wash clouds parting around the hand.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (crown only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -1365,10 +1365,10 @@ back. Behind, a calm sea with a small crescent moon reflected in it.
 No amber light — the scene is deliberately muted. Background: ink-wash
 sea and rocks, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -1410,10 +1410,10 @@ anatomical. Storm clouds and rain lines rendered in ink behind it. No
 figures, no amber. The heart is the center of the composition, occupying
 the middle third. Background: ink-wash rain and cloud, cream paper.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -1455,11 +1455,11 @@ to the floor beside the figure — the only warmth, an amber tint, kept
 well away from the sleeper's head. The scene is hushed, monastic.
 Background: ink-wash stone chapel interior, arched ceiling.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (window light only),
-faint warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. Soft ink wash technique with diluted tonal washes, edges softly
 fading, sparse strokes — NOT dense engraving cross-hatching. At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1489,10 +1489,10 @@ sky is troubled, ink-wash clouds. The "winner" holds no amber torch
 — the victory is hollow. Background: ink-wash coastal landscape,
 grey sky, cream paper horizon.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -1534,11 +1534,11 @@ Water ahead is calm; water behind is barely disturbed. A single amber
 lantern hangs from the ferryman's pole. Background: ink-wash river,
 distant far bank, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -1579,10 +1579,10 @@ them. The movement is stealthy but not cruel — strategic, pragmatic.
 No amber light — the scene is lit only by diffuse ink-wash daylight.
 Background: ink-wash camp, distant hills, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -1624,10 +1624,10 @@ Shallow water at the figure's feet. The circle of swords is wide
 enough to walk out of. No amber light. Background: ink-wash open
 cliff or field, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -1668,11 +1668,11 @@ table is the only warm light — barely enough to see. The scene is
 spare, dark, the bedroom barely suggested. Background: dark ink-wash
 wall, simple bed frame, cream paper at edges.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (candle only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -1714,11 +1714,11 @@ light begins to appear — dawn, just starting. The composition is
 horizontal, spare, heavy with finality but quiet. Background: flat
 earth, ink-black sky, thin amber horizon line.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (horizon only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -1758,10 +1758,10 @@ Their hair and cloak move in the wind. The posture is alert, not
 aggressive. Background: ink-wash windswept hills, turbulent sky,
 birds in the distance, cream paper horizon.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -1801,10 +1801,10 @@ background bend in the wind. The knight's gaze is fixed ahead — no
 hesitation, no looking back. Background: ink-wash storm sky, windswept
 trees, cream paper at edges.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -1844,10 +1844,10 @@ her side. Her expression is composed and direct — not cold, but clear.
 A single bird flies in the open sky above her. Background: ink-wash
 open sky with a single cloud, hilltop, cream paper at edges.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -1887,10 +1887,10 @@ expression impartial and serious — a judge, not a warrior. Clouds
 move behind him but he is still. Background: ink-wash open sky,
 moving clouds, a distant landscape below the throne, cream paper.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -1932,11 +1932,11 @@ hand, a lush garden path leads through an archway of flowering hedges
 toward open countryside. A single amber glow emanates from the coin.
 Background: ink-wash garden and path, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (coin glow only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -1977,11 +1977,11 @@ ships on rough waves — tiny in the ink-wash sea. A single amber
 lantern beside the figure on the ground. Background: ink-wash port
 town, choppy sea, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -2022,11 +2022,11 @@ consulting, acknowledging the craftsman's work. The craftsman is on
 a low scaffold. A single amber torch on the wall. Background: ink-wash
 cathedral interior, stone arches, cream paper.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -2067,10 +2067,10 @@ on. In the background, a distant town with people moving freely.
 No amber light — this card is about contraction. Background: ink-wash
 town gates, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -2113,11 +2113,11 @@ faintly visible beneath the snow. The figures do not look up at the
 warmth. Background: dark ink-wash snowstorm, stone building wall,
 cream paper at edges.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (window light only),
-faint warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
+faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. Soft ink wash technique with diluted tonal washes, edges softly
 fading, sparse strokes — NOT dense engraving cross-hatching. At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -2149,11 +2149,11 @@ amber lantern rests on the corner of the ledge, at hip height,
 to the right side of the composition. Background: ink-wash open
 market or plaza, cream paper.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -2193,11 +2193,11 @@ evaluative — not impatient, but genuinely uncertain. The vines are
 heavy with growth. A single amber lantern beside the figure. Background:
 ink-wash open field, distant hills, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -2237,11 +2237,11 @@ on the bench around them; the eighth is in their hands. Their posture
 is focused, methodical. A single amber candle burns on the workbench.
 Background: ink-wash workshop interior, stone wall, cream paper.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (candle only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -2281,11 +2281,11 @@ comfortable in her own abundance. Grape vines and flowering plants
 around her. A single amber lantern on a garden post nearby. Background:
 ink-wash garden, manor house visible in the far distance, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -2328,11 +2328,11 @@ Everything is settled, generational. A single amber lantern hangs by
 the archway base, at ground level. Background: ink-wash stone
 courtyard, old family home, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -2372,10 +2372,10 @@ as if reading a map or learning a new skill. Their posture is patient
 and grounded. Background: ink-wash open field, trees in the distance,
 cream paper sky. No amber needed — natural diffuse light.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -2416,10 +2416,10 @@ The horse is patient. Everything about the scene is deliberate and
 unhurried. Background: ink-wash plowed field, distant tree line,
 cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, faint warm brown, cream paper tone.
+Limited palette of deep ink black, faint warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige.
 BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -2459,11 +2459,11 @@ rabbit sits at the base of the throne among the plants. Her expression
 is warm, grounded, deeply at home. A single amber lantern on a post
 nearby. Background: ink-wash garden, arching trees, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
@@ -2504,11 +2504,11 @@ castle and fertile lands. His posture is settled, utterly secure —
 someone who built this. A single amber torch at the throne corner.
 Background: ink-wash castle walls, fertile estate, cream paper sky.
 
-Style: ink wash illustration on aged cream paper, in the tradition of
+Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
 Selective parallel-line hatching for shadow and depth is welcome
