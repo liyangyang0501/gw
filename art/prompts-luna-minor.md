@@ -15,18 +15,21 @@
 ## 共用 Style block（每张 prompt 都已嵌入）
 
 ```
-Style: soft ink wash illustration on aged cream paper, in the tradition
-of Penguin Classics book covers and Alan Lee's Tolkien watercolors.
-Confident hand-drawn lines with varying weight, BUT with sparse strokes
-and breathing space between marks — NOT dense cross-hatching, NOT etched
-engraving. Tonal washes done with diluted ink, edges softly fading.
-Limited palette of deep ink black, warm amber (single focal light source
-only), faint warm brown, cream paper tone. No digital gloss, no gradient
-backgrounds, no particle effects, no glowing auras beyond the intended
-amber focal point. Generous negative space, at least 40% background
-breathing room. NO text, NO Roman numerals, NO borders — the card frame
-is added separately in code. Clean rectangular bleed to edge, no
-decorative border or torn paper frame.
+Style: pen-and-ink line illustration with diluted ink tonal washes on
+aged cream paper, in the tradition of Alan Lee's Tolkien watercolors
+and Arthur Rackham's pen-and-ink illustration with washes. The DEFINED
+INK CONTOUR LINES are essential — figures, faces, objects, and
+architecture must have clearly visible hand-drawn outlines. Diluted
+ink washes are added on top of the linework for atmosphere and shadow,
+but NEVER replace the lines. NOT pure watercolor painting. NOT
+formless Chinese ink painting (水墨画). NOT dense engraving
+cross-hatching. Limited palette of deep ink black, warm amber (single
+focal light source only), faint warm brown, cream paper tone. No
+digital gloss, no gradient backgrounds, no particle effects, no glowing
+auras beyond the intended amber focal point. Generous negative space,
+at least 40% background breathing room. NO text, NO Roman numerals,
+NO borders — the card frame is added separately in code. Clean
+rectangular bleed to edge, no decorative border or torn paper frame.
 ```
 
 ## 共用负向（每张 prompt 末尾加一段"Avoid: ..."）
@@ -71,9 +74,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm amber wash (atmospheric
-only, no discrete light object), faint warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+only, no discrete light object), faint warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -111,9 +118,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -152,9 +163,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -188,9 +203,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -224,9 +243,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 35% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 35% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -259,9 +282,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -295,9 +322,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -331,9 +362,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 40% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -366,9 +401,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -402,9 +441,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 35% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 35% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -437,9 +480,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (flame only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -473,9 +520,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -510,9 +561,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -546,9 +601,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (flame only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -584,9 +643,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (cup glow only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -620,9 +683,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (candle only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -656,9 +723,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -692,9 +763,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 40% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -727,9 +802,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 40% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -799,9 +878,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (one cup only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -835,9 +918,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 40% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -870,9 +957,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (candle only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -939,9 +1030,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (cup glow only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -974,9 +1069,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (cup glow only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1009,9 +1108,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (candle only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1045,9 +1148,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1082,9 +1189,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (crown only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1118,9 +1229,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 40% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -1154,9 +1269,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 40% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -1224,9 +1343,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 35% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 35% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -1260,9 +1383,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1296,9 +1423,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 35% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 35% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -1332,9 +1463,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 40% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -1367,9 +1502,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (candle only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1404,9 +1543,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (horizon only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1439,9 +1582,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 40% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -1473,9 +1620,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 35% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 35% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -1507,9 +1658,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 40% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -1541,9 +1696,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 35% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 35% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -1577,9 +1736,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (coin glow only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1613,9 +1776,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1649,9 +1816,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1685,9 +1856,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 35% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 35% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -1758,9 +1933,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1793,9 +1972,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 40% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1828,9 +2011,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (candle only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1863,9 +2050,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1901,9 +2092,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -1936,9 +2131,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 40% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -1971,9 +2170,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, faint warm brown, cream paper tone.
-Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density. At least 40% negative space.
+Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching. At least 40% negative space.
 NO text, NO borders. Clean rectangular bleed to edge.
 
 Avoid: dense engraving cross-hatching, etched Victorian book-plate
@@ -2005,9 +2208,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (lantern only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
@@ -2041,9 +2248,13 @@ Style: ink wash illustration on aged cream paper, in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
 Limited palette of deep ink black, warm amber (torch only), faint
-warm brown, cream paper tone. Soft ink wash technique with diluted tonal washes, edges softly
-fading, sparse strokes with breathing space — NOT dense engraving
-cross-hatching, NOT etched book-plate density.
+warm brown, cream paper tone. Hand-drawn pen-and-ink CONTOUR LINES for all figures, faces, objects,
+and architecture — the linework must be clearly visible. Diluted ink
+tonal washes are added on top of the lines for atmosphere and shadow,
+but NEVER replace the line work. Like Alan Lee's Tolkien watercolors
+or Arthur Rackham's pen-and-ink with washes. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT dense
+engraving cross-hatching.
 At least 35% negative space. NO text, NO borders.
 Clean rectangular bleed to edge, no decorative border or torn paper frame.
 
