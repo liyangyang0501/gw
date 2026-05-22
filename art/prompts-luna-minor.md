@@ -1961,16 +1961,17 @@ Generate at 2:3 portrait aspect ratio.
 
 ```
 A quiet illustration for a tarot card: a hand reaching down from
-clouds holding a single large golden coin or pentacle disk — a plain
-circle with a simple five-pointed star engraved on it. Below the
-hand, a lush garden path leads through an archway of flowering hedges
-toward open countryside. A single amber glow emanates from the coin.
-Background: ink-wash garden and path, cream paper sky.
+clouds holding a single large warm amber pentacle disc (glowing
+amber-gold, the deck's signature warm color) — a plain circle with
+a simple five-pointed star engraved on it. The disc IS the warm
+focal element of the composition. Below the hand, a lush garden
+path leads through an archway of flowering hedges toward open
+countryside. Background: ink-wash garden and path, cream paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (coin glow only), faint
+Limited palette of deep ink black, warm amber (pentacle disc only, the deck's signature), faint
 warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -2005,17 +2006,17 @@ Generate at 2:3 portrait aspect ratio.
 
 ```
 A quiet illustration for a tarot card: a young figure in a simple
-tunic dancing or stepping lightly, juggling two large coin discs
+tunic dancing or stepping lightly, juggling two large warm amber coin discs (glowing amber-gold, the deck's signature warm color)
 connected by a looping ribbon that forms a figure-eight between them.
-The figure is nimble, focused, almost playful. In the background, two
-ships on rough waves — tiny in the ink-wash sea. A single amber
-lantern beside the figure on the ground. Background: ink-wash port
-town, choppy sea, cream paper sky.
+The figure is nimble, focused, almost playful. The two amber discs
+are the warm focal element of the composition. In the background, two
+ships on rough waves — tiny in the ink-wash sea. Background: ink-wash
+port town, choppy sea, cream paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (lantern only), faint
+Limited palette of deep ink black, warm amber (pentacle discs only, the deck's signature), faint
 warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -2050,17 +2051,18 @@ Generate at 2:3 portrait aspect ratio.
 
 ```
 A quiet illustration for a tarot card: a craftsman or stonemason
-at work on a carved archway in a cathedral or abbey, chisel in hand,
-three pentacle symbols visible in the carved stonework above. Two
-figures — one holding a scroll or plan, one observing — stand nearby
-consulting, acknowledging the craftsman's work. The craftsman is on
-a low scaffold. A single amber torch on the wall. Background: ink-wash
-cathedral interior, stone arches, cream paper.
+at work on a carved archway in a cathedral or abbey, chisel in hand.
+Three warm amber pentacle discs (glowing amber-gold, the deck's
+signature warm color) are inlaid into the carved stonework above the
+arch, the focal warm element. Two figures — one holding a scroll or
+plan, one observing — stand nearby consulting, acknowledging the
+craftsman's work. The craftsman is on a low scaffold. Background:
+ink-wash cathedral interior, stone arches, cream paper.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (torch only), faint
+Limited palette of deep ink black, warm amber (pentacle discs only, the deck's signature), faint
 warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -2095,14 +2097,13 @@ Generate at 2:3 portrait aspect ratio.
 
 ```
 A quiet illustration for a tarot card: a figure seated on a plain
-wooden stool at the edge of a town, clutching one large coin to their
-chest, another balanced on their head, two more pinned beneath their
-feet. The posture is hunched, protective, slightly anxious — holding
-on. A warm amber lantern hangs on a hook beside the stool at hip
-height — the only warm light, close enough to warm them, but they
-are too busy guarding their coins to extend a hand toward it. In the
-background, a distant town with people moving freely. Background:
-ink-wash town gates, cream paper sky.
+wooden stool at the edge of a town, clutching one large warm amber
+pentacle disc (glowing amber-gold, the deck's signature warm color)
+to their chest, another balanced on their head, two more pinned
+beneath their feet. The four amber discs are the only warm color
+in the composition. The posture is hunched, protective, slightly
+anxious — holding on. In the background, a distant town with people
+moving freely. Background: ink-wash town gates, cream paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -2178,18 +2179,18 @@ Generate at 2:3 portrait aspect ratio.
 ```
 A quiet illustration for a tarot card: a robed figure standing,
 holding a pair of scales balanced in one hand, using the other to
-hand coins to two figures kneeling on one knee at their feet. Six
-pentacle discs are arranged on a low stone ledge to the side of the
-scene — placed, not floating. The giver's posture is generous but
-deliberate. The scene is not humiliating — it is exchange. A single
-amber lantern rests on the corner of the ledge, at hip height,
-to the right side of the composition. Background: ink-wash open
-market or plaza, cream paper.
+hand a warm amber pentacle disc to two figures kneeling on one knee
+at their feet. Six warm amber pentacle discs (glowing amber-gold,
+the deck's signature warm color) are arranged on a low stone ledge
+to the side of the scene — placed, not floating. The amber discs
+are the warm focal element. The giver's posture is generous but
+deliberate. The scene is not humiliating — it is exchange.
+Background: ink-wash open market or plaza, cream paper.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (lantern only), faint
+Limited palette of deep ink black, warm amber (pentacle discs only, the deck's signature), faint
 warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -2224,16 +2225,17 @@ Generate at 2:3 portrait aspect ratio.
 
 ```
 A quiet illustration for a tarot card: a farmer or gardener leaning
-on a long-handled hoe, pausing to look at seven large pentacle discs
+on a long-handled hoe, pausing to look at seven large warm amber pentacle discs (glowing amber-gold, the deck's signature warm color)
 growing on vines like ripe fruit. The figure's posture is patient,
 evaluative — not impatient, but genuinely uncertain. The vines are
-heavy with growth. A single amber lantern beside the figure. Background:
-ink-wash open field, distant hills, cream paper sky.
+heavy with growth. The amber discs are the warm focal element of the
+composition. Background: ink-wash open field, distant hills, cream
+paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (lantern only), faint
+Limited palette of deep ink black, warm amber (pentacle discs only, the deck's signature), faint
 warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -2268,16 +2270,17 @@ Generate at 2:3 portrait aspect ratio.
 
 ```
 A quiet illustration for a tarot card: a craftsman seated on a low
-stool at a workbench, carefully engraving or carving a pentacle disc,
+stool at a workbench, carefully engraving or carving a warm amber pentacle disc (glowing amber-gold, the deck's signature warm color),
 fully absorbed. Seven completed discs hang on the wall or are arranged
 on the bench around them; the eighth is in their hands. Their posture
-is focused, methodical. A single amber candle burns on the workbench.
-Background: ink-wash workshop interior, stone wall, cream paper.
+is focused, methodical. The amber discs are the warm focal element of
+the composition. Background: ink-wash workshop interior, stone wall,
+cream paper.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (candle only), faint
+Limited palette of deep ink black, warm amber (pentacle discs only, the deck's signature), faint
 warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -2312,16 +2315,17 @@ Generate at 2:3 portrait aspect ratio.
 
 ```
 A quiet illustration for a tarot card: a woman in a fine robe standing
-in a lush garden of vines laden with pentacle discs, a hooded falcon
+in a lush garden of vines laden with warm amber pentacle discs (glowing amber-gold, the deck's signature warm color), a hooded falcon
 perched on her gloved hand. Her posture is relaxed, self-possessed —
 comfortable in her own abundance. Grape vines and flowering plants
-around her. A single amber lantern on a garden post nearby. Background:
-ink-wash garden, manor house visible in the far distance, cream paper sky.
+around her. The amber discs hanging from the vines are the warm focal
+element of the composition. Background: ink-wash garden, manor house
+visible in the far distance, cream paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (lantern only), faint
+Limited palette of deep ink black, warm amber (pentacle discs only, the deck's signature), faint
 warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -2359,16 +2363,16 @@ A quiet illustration for a tarot card: an elderly figure seated near
 the entrance of an old stone house, a single dog resting at their
 feet. In the far distance through an archway, a younger couple walks
 together, barely sketched in ink wash — suggested rather than detailed.
-Ten pentacle discs are arranged in a soft pattern carved into the
+Ten warm amber pentacle discs (glowing amber-gold, the deck's signature warm color) are arranged in a soft pattern carved into the
 stone archway above the elder, like a heraldic crest of the family.
-Everything is settled, generational. A single amber lantern hangs by
-the archway base, at ground level. Background: ink-wash stone
-courtyard, old family home, cream paper sky.
+The amber discs in the crest are the warm focal element. Everything is
+settled, generational. Background: ink-wash stone courtyard, old
+family home, cream paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (lantern only), faint
+Limited palette of deep ink black, warm amber (pentacle discs only, the deck's signature), faint
 warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -2403,13 +2407,11 @@ Generate at 2:3 portrait aspect ratio.
 
 ```
 A quiet illustration for a tarot card: a young figure in a plain
-tunic standing in an open meadow, holding a large pentacle disc up
+tunic standing in an open meadow, holding a large warm amber pentacle disc (glowing amber-gold, the deck's signature warm color) up
 in both hands at chest height, studying it with focused curiosity —
 as if reading a map or learning a new skill. Their posture is patient
-and grounded. A warm amber lantern sits on the ground beside their
-feet, burning steadily — the only warm light, kept low and close,
-matching the grounded humility of the student stance. Background:
-ink-wash open field, trees in the distance, cream paper sky.
+and grounded. The amber disc in their hands is the warm focal element.
+Background: ink-wash open field, trees in the distance, cream paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
@@ -2449,7 +2451,7 @@ Generate at 2:3 portrait aspect ratio.
 ```
 A quiet illustration for a tarot card: a knight on a heavy, still
 draft horse — neither galloping nor resting, but paused in the middle
-of a plowed field. The knight looks down at a single pentacle disc
+of a plowed field. The knight looks down at a single warm amber pentacle disc (glowing amber-gold, the deck's signature warm color)
 held carefully in both gauntleted hands, contemplating, methodical.
 The horse is patient. Everything about the scene is deliberate and
 unhurried. Background: ink-wash plowed field, distant tree line,
@@ -2493,15 +2495,16 @@ Generate at 2:3 portrait aspect ratio.
 ```
 A quiet illustration for a tarot card: a queen seated on a low stone
 throne surrounded by flowering plants and dense foliage, a large
-pentacle disc resting in her lap, held with both hands. A small
+warm amber pentacle disc (glowing amber-gold, the deck's signature warm color) resting in her lap, held with both hands. A small
 rabbit sits at the base of the throne among the plants. Her expression
-is warm, grounded, deeply at home. A single amber lantern on a post
-nearby. Background: ink-wash garden, arching trees, cream paper sky.
+is warm, grounded, deeply at home. The amber disc in her lap is the
+warm focal element. Background: ink-wash garden, arching trees, cream
+paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (lantern only), faint
+Limited palette of deep ink black, warm amber (pentacle disc only, the deck's signature), faint
 warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
@@ -2537,16 +2540,17 @@ Generate at 2:3 portrait aspect ratio.
 ```
 A quiet illustration for a tarot card: a mature king seated on a
 massive stone throne decorated with carved bulls and vines, a large
-pentacle disc resting on one knee, held with casual authority. He
+warm amber pentacle disc (glowing amber-gold, the deck's signature warm color) resting on one knee, held with casual authority. He
 wears a robe patterned with vines and grapes. In the background, a
 castle and fertile lands. His posture is settled, utterly secure —
-someone who built this. A single amber torch at the throne corner.
-Background: ink-wash castle walls, fertile estate, cream paper sky.
+someone who built this. The amber disc on his knee is the warm focal
+element. Background: ink-wash castle walls, fertile estate, cream
+paper sky.
 
 Style: ink wash illustration on deeply aged tan-cream paper (warm yellow-brown patina, NOT white), in the tradition of
 Penguin Classics book covers, Alan Lee's Tolkien illustrations, and
 simplified Art Nouveau. Confident hand-drawn lines with varying weight.
-Limited palette of deep ink black, warm amber (torch only), faint
+Limited palette of deep ink black, warm amber (pentacle disc only, the deck's signature), faint
 warm brown, deeply aged warm cream/tan paper tone — saturated yellow-brown patina like an old book page, NOT white, NOT bright beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
 contour lines for figures, faces, drapery folds, hands, architecture,
 foliage — the inkwork must read as the primary element of the image.
