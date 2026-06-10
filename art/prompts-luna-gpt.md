@@ -7,7 +7,7 @@
 >    - `public/cards/luna/wands_3.png`（深米黄底 + 强墨线 + 远景的标杆）
 >    - `public/cards/luna/wands_queen.png`（人物 + 王座 + amber）
 >    - `public/cards/luna/cups_8.png` 或 `pentacles_9.png`（深底 + 多元素）
-> 2. 复制下面对应牌的完整 prompt 粘贴到对话框
+> 2. 复制下面对应牌的整段代码块（已经拼好，直接粘贴）
 > 3. **输出比例选 2:3 portrait**
 > 4. 生成后保存到 `public/cards/luna/<card-id>.png`，刷新 `/art-preview` 验证
 >
@@ -16,48 +16,6 @@
 >
 > **如果线条太软变水彩画**，补一句：
 > "The black ink linework should be bold and clearly defined, not soft watercolor — like Arthur Rackham's pen-and-ink."
-
----
-
-## 共用 Style block（每张 prompt 都已嵌入）
-
-```
-Style: ink wash illustration on deeply aged tan-cream paper (warm
-yellow-brown patina, NOT white), in the tradition of Penguin Classics
-book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
-pen-and-ink with watercolor, and simplified Art Nouveau. Confident
-hand-drawn lines with varying weight. Limited palette of deep ink
-black, warm amber (single focal light source, clearly visible), faint
-warm brown, deeply aged warm cream/tan paper tone — saturated
-yellow-brown patina like an old book page, NOT white, NOT bright
-beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
-contour lines for figures, faces, drapery folds, hands, architecture,
-foliage — the inkwork must read as the primary element of the image.
-Selective parallel-line hatching for shadow and depth is welcome
-(NOT full cross-hatching density — just enough to define form).
-Light watercolor washes are added ON TOP of the linework for
-atmosphere only (sky, distant landscape, ground tone). The contrast
-between dark ink and cream paper is essential. NOT pure watercolor
-painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
-drawing. NOT dense engraving. At least 40% negative space. NO text,
-NO Roman numerals, NO borders — the card frame is added separately
-in code. Clean rectangular bleed to edge, no decorative border or
-torn paper frame.
-```
-
-## 共用负向（每张 prompt 末尾加一段"Avoid: ..."）
-
-```
-Avoid: dense engraving cross-hatching, etched Victorian book-plate
-density, Gustave Doré style, hyperrealistic anatomical detail, crystal
-ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
-3D render, photorealistic, glowing halo, halo behind head, aura, light
-ring, radiant circle, backlit halo, divine light, occult symbols, runes,
-pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
-backgrounds, multiple focal points, color saturation, deckle edge, torn
-paper border, rough paper edges, vintage paper frame, irregular frame.
-Generate at 2:3 portrait aspect ratio.
-```
 
 ---
 
@@ -79,7 +37,36 @@ sparse grass and a single stone. Background: soft ink-wash distant
 hills fading to cream paper. Composition centered, figure occupies
 central 60%, generous negative space above and below.
 
-[共用 Style block + 共用 Avoid]
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -102,8 +89,37 @@ figure's head. Background: dark ink-wash room interior fading to
 cream paper at the edges. Composition centered, figure vertical,
 altar anchors the lower third.
 
-[共用 Style block + 共用 Avoid + extra: infinity symbol, floating
-objects, craftsman workbench, carpenter tools, casual clothing]
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, infinity symbol, floating
+objects, craftsman workbench, carpenter tools, casual clothing, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -126,8 +142,37 @@ warm accent, kept at ground level well below her head. Composition
 symmetrical, figure centered between pillars, generous negative space
 above.
 
-[共用 Style block + 共用 Avoid + extra: Torah text, pomegranate
-pattern, Egyptian crown, ornate robes, exposed face]
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Torah text, pomegranate
+pattern, Egyptian crown, ornate robes, exposed face, busy backgrounds,
+multiple focal points, color saturation, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -159,10 +204,39 @@ ink-wash empty space fading to cream paper at the edges — NO garden,
 NO pedestal, NO wall, NO plants, NO outdoor scenery, NO sculpture
 base. Composition centered, tall vertical figure, strong upright axis.
 
-[共用 Style block + 共用 Avoid + extra: stone statue, sculpture,
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, stone statue, sculpture,
 statue on pedestal, carved stone figure, orb in hand, fruit in hand,
 wheat sheaf, garden, peasant woman, pregnant figure, mother goddess,
-elaborate jeweled crown, golden crown, gem-encrusted crown]
+elaborate jeweled crown, golden crown, gem-encrusted crown, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -191,11 +265,39 @@ small but clearly visible warm amber medallion hangs at his chest —
 the only warm accent, at chest level well below the chin. Composition
 centered, tall vertical figure, strong upright axis.
 
-[共用 Style block + 共用 Avoid + extra: long flowing beard, thick
-beard, full beard, dwarf, Tolkien dwarf, mountain dwarf, stocky
-figure, short figure, prophet, sage, monk, mountains in background,
-rocky terrain, elaborate jeweled crown, golden crown, armor,
-breastplate]
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, long flowing beard, thick
+beard, full beard, dwarf, Tolkien dwarf, mountain dwarf, stocky figure,
+short figure, prophet, sage, monk, mountains in background, rocky
+terrain, elaborate jeweled crown, golden crown, armor, breastplate,
+busy backgrounds, multiple focal points, color saturation, deckle edge,
+torn paper border, rough paper edges, vintage paper frame, irregular
+frame. Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -222,10 +324,38 @@ well below the figure's head. Background: faint ink-wash temple walls
 fading to cream paper. Composition centered, strong vertical axis,
 figure occupies upper two-thirds of frame.
 
-[共用 Style block + 共用 Avoid + extra: papal tiara, triple crown,
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, papal tiara, triple crown,
 acolytes, two kneeling figures, ornate gold scepter, stained glass,
-classroom, religious leader portrait, book on lap (identical to
-High Priestess)]
+classroom, religious leader portrait, book on lap (identical to High
+Priestess), busy backgrounds, multiple focal points, color saturation,
+deckle edge, torn paper border, rough paper edges, vintage paper frame,
+irregular frame. Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -250,9 +380,37 @@ witnessing presence. Background fades to cream paper. Composition
 perfectly symmetrical left-right, the two figures equal in size and
 visual weight, the light between them dead center.
 
-[共用 Style block + 共用 Avoid + extra: angel, wings, apple, serpent,
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, angel, wings, apple, serpent,
 Adam and Eve, unclothed subjects, hearts, Eden, two men, two women,
-identical figures]
+identical figures, busy backgrounds, multiple focal points, color
+saturation, deckle edge, torn paper border, rough paper edges, vintage
+paper frame, irregular frame. Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -276,9 +434,37 @@ beneath the wheels, the chariot has left whatever city it came from.
 Composition centered, strong vertical axis, figure upright and
 dominant.
 
-[共用 Style block + 共用 Avoid + extra: full medieval armor, helmet,
-city walls, sphinxes, crown of stars, military banner, rustic farm
-cart]
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, full medieval armor, helmet,
+city walls, sphinxes, crown of stars, military banner, rustic farm cart,
+busy backgrounds, multiple focal points, color saturation, deckle edge,
+torn paper border, rough paper edges, vintage paper frame, irregular
+frame. Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -302,9 +488,38 @@ chin. Background: faint ink-wash grasses fading to cream paper.
 Composition centered, woman upright on the central vertical axis,
 lion anchoring the lower half beside her.
 
-[共用 Style block + 共用 Avoid + extra: infinity symbol, flower
-wreath, kneeling figure, pure white gown, roaring lion, gore,
-woman patting pet dog, farm scene]
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, infinity symbol, flower
+wreath, kneeling figure, pure white gown, roaring lion, gore, woman
+patting pet dog, farm scene, busy backgrounds, multiple focal points,
+color saturation, deckle edge, torn paper border, rough paper edges,
+vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -328,7 +543,36 @@ faint ink-wash distant mountains below, deep ink sky fading to cream
 paper at the edges. Composition centered, the figure occupies the
 central vertical axis, generous negative space.
 
-[共用 Style block + 共用 Avoid]
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, Instagram aesthetic, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -359,10 +603,39 @@ the figure is tiny. Background: bare windswept ground, thin ink-wash
 horizon, fading to cream paper. Composition: wheel dominates the
 upper two-thirds of the frame, figure small in the lower third.
 
-[共用 Style block + 共用 Avoid + extra: sphinx, serpent, jackal,
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, sphinx, serpent, jackal,
 winged creatures in corners, Hebrew letters, zodiac signs, carved
 inscription, stone archway, portal, doorway, gateway, hollow stone
-ring, standing stone monument, dolmen, henge]
+ring, standing stone monument, dolmen, henge, busy backgrounds, multiple
+focal points, color saturation, deckle edge, torn paper border, rough
+paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -385,8 +658,37 @@ blade at shoulder height. Background: faint ink-wash stone column or
 wall behind, fading to cream paper. Composition perfectly centered
 and vertically symmetric.
 
-[共用 Style block + 共用 Avoid + extra: red cape, purple robe, golden
-crown, ornate throne, courtroom, famous judge]
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, red cape, purple robe,
+golden crown, ornate throne, courtroom, famous judge, busy backgrounds,
+multiple focal points, color saturation, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -436,11 +738,40 @@ height.
 STRICT — the entire image must contain ZERO letters, ZERO numbers,
 ZERO written symbols anywhere in the frame.
 
-[共用 Style block + 共用 Avoid + extra: right-side-up figure, upright
-figure, execution scene, noose around neck, gallows, hanged by the
-neck, dead body, corpse, mummy, wrapped in bandages, burial shroud,
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, right-side-up figure,
+upright figure, execution scene, noose around neck, gallows, hanged by
+the neck, dead body, corpse, mummy, wrapped in bandages, burial shroud,
 hooded figure, anatomy errors, twisted body, impossible pose, feet
-facing opposite direction from face]
+facing opposite direction from face, busy backgrounds, multiple focal
+points, color saturation, deckle edge, torn paper border, rough paper
+edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -464,8 +795,37 @@ Background: sparse dead grasses along the path, hills fading to
 cream paper. Composition: path curves slightly, figure occupies
 central 50% vertical axis, horizon at upper third.
 
-[共用 Style block + 共用 Avoid + extra: skeleton face, visible skull,
-horse, fallen king, gothic horror, black flag with bones]
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, skeleton face, visible
+skull, horse, fallen king, gothic horror, black flag with bones, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -496,10 +856,39 @@ few sparse grasses at her feet, fading to cream paper at the edges
 ground. Composition centered, figure vertical, the two jugs and the
 brief stream between them anchor the chest-level middle of the image.
 
-[共用 Style block + 共用 Avoid + extra: angel, wings, forehead crown,
-background sun, flower mosaics, hooded figure, monk, lantern on
-chain, single jug pouring into pond, figure standing on a small
-island stone, long vertical waterfall]
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, angel, wings, forehead
+crown, background sun, flower mosaics, hooded figure, monk, lantern
+on chain, single jug pouring into pond, figure standing on a small
+island stone, long vertical waterfall, busy backgrounds, multiple focal
+points, color saturation, deckle edge, torn paper border, rough paper
+edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -526,9 +915,37 @@ in ink wash fading to cream paper at edges. Composition: huge figure
 dominates upper two-thirds vertically, smaller figures tiny in lower
 third — strong scale contrast.
 
-[共用 Style block + 共用 Avoid + extra: pentagram, inverted star,
-unclothed subjects, gothic horror, fire, flames, red eyes, gore,
-blood, satanic imagery]
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, inverted star, unclothed subjects, gothic horror, fire,
+flames, red eyes, gore, blood, satanic imagery, galaxy, starry sky,
+lens flare, busy backgrounds, multiple focal points, color saturation,
+deckle edge, torn paper border, rough paper edges, vintage paper frame,
+irregular frame. Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -553,9 +970,38 @@ of the moment. Background fades to cream paper at edges. Composition:
 tower center, strong vertical, dust/broken stones mid-air in upper
 third, figure small in lower third.
 
-[共用 Style block + 共用 Avoid + extra: lightning bolt, falling human
-figures, storm clouds, crown flying, intact pristine tower, modern
-demolition, explosion debris, realistic disaster scene]
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, lightning bolt, falling
+human figures, storm clouds, crown flying, intact pristine tower,
+modern demolition, explosion debris, realistic disaster scene, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -578,8 +1024,36 @@ below. Background: a few dark reeds along the pond's edge, sky
 fading from deep ink at top to cream paper at edges. Composition
 vertical: stars in upper third, figure in lower two-thirds.
 
-[共用 Style block + 共用 Avoid + extra: dense galaxy, full starry
-night sky, unclothed subject, bird on tree]
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, dense galaxy, full starry night sky, lens flare, unclothed
+subject, bird on tree, busy backgrounds, multiple focal points, color
+saturation, deckle edge, torn paper border, rough paper edges, vintage
+paper frame, irregular frame. Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -603,8 +1077,37 @@ ink-wash distant hills, deep ink sky fading to cream paper.
 Composition vertical: moon upper third, pillars middle, dog and pool
 lower third.
 
-[共用 Style block + 共用 Avoid + extra: full moon face, anthropomorphic
-moon, two dogs, crayfish in water, droplets falling from moon]
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, full starry night sky, lens flare, full moon face,
+anthropomorphic moon, two dogs, crayfish in water, droplets falling
+from moon, busy backgrounds, multiple focal points, color saturation,
+deckle edge, torn paper border, rough paper edges, vintage paper frame,
+irregular frame. Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -632,9 +1135,38 @@ the sky distinctly separate from the child below. Background: tall
 sparse grasses, ink-wash distant horizon, fading to cream paper.
 Composition: sun upper third, child lower center, open field between.
 
-[共用 Style block + 共用 Avoid + extra: sun with face, anthropomorphic
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, sun with face, anthropomorphic
 sun, smiling sun, four sunflower wall, horse, unclothed subject, red
-flag, crown of flowers, flat disc, soft glowing aura around sun]
+flag, crown of flowers, flat disc, soft glowing aura around sun, busy
+backgrounds, multiple focal points, color saturation, deckle edge, torn
+paper border, rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -659,11 +1191,39 @@ strong morning light at horizon level NOT a halo. The water around
 the figure shows a radial ripple, as if the bird's passing has
 disturbed it. Background: soft ink-wash distant hills below the
 dawn line, fading to cream paper. Composition centered, figure in
-lower middle with arms open, bird upper center, dawn line at
-horizon.
+lower middle with arms open, bird upper center, dawn line at horizon.
 
-[共用 Style block + 共用 Avoid + extra: angel, trumpet, coffins,
-crosses, cross-banner flag, religious iconography]
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, angel, trumpet, coffins,
+crosses, cross-banner flag, religious iconography, busy backgrounds,
+multiple focal points, color saturation, deckle edge, torn paper border,
+rough paper edges, vintage paper frame, irregular frame.
+Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
@@ -687,9 +1247,37 @@ the chin. Background: soft ink-wash empty space outside the wreath,
 fading to cream paper. Composition perfectly centered, mandorla
 oval vertical.
 
-[共用 Style block + 共用 Avoid + extra: unclothed dancer, full lion,
+Style: ink wash illustration on deeply aged tan-cream paper (warm
+yellow-brown patina, NOT white), in the tradition of Penguin Classics
+book covers, Alan Lee's Tolkien illustrations, Arthur Rackham's
+pen-and-ink with watercolor, and simplified Art Nouveau. Confident
+hand-drawn lines with varying weight. Limited palette of deep ink
+black, warm amber (single focal light source, clearly visible), faint
+warm brown, deeply aged warm cream/tan paper tone — saturated
+yellow-brown patina like an old book page, NOT white, NOT bright
+beige. BOLD BLACK INK is the dominant medium. Strong dark pen-and-ink
+contour lines for figures, faces, drapery folds, hands, architecture,
+foliage — the inkwork must read as the primary element of the image.
+Selective parallel-line hatching for shadow and depth is welcome
+(NOT full cross-hatching density — just enough to define form).
+Light watercolor washes are added ON TOP of the linework for
+atmosphere only (sky, distant landscape, ground tone). The contrast
+between dark ink and cream paper is essential. NOT pure watercolor
+painting. NOT formless Chinese ink painting (水墨画). NOT pale sepia
+drawing. NOT dense engraving. At least 40% negative space. NO text,
+NO Roman numerals, NO borders. Clean rectangular bleed to edge, no
+decorative border or torn paper frame.
+
+Avoid: dense engraving cross-hatching, etched Victorian book-plate
+density, Gustave Doré style, hyperrealistic anatomical detail, crystal
+ball, gemstones, purple, blue sky, rainbow, neon, cyberpunk, anime,
+3D render, photorealistic, glowing halo, halo behind head, aura, light
+ring, radiant circle, backlit halo, divine light, occult symbols, runes,
+pentagrams, galaxy, starry sky, lens flare, unclothed dancer, full lion,
 full bull, full eagle, full human face in corners, flying ribbons,
-ornate decoration]
+ornate decoration, busy backgrounds, multiple focal points, color
+saturation, deckle edge, torn paper border, rough paper edges, vintage
+paper frame, irregular frame. Generate at 2:3 portrait aspect ratio.
 ```
 
 ---
