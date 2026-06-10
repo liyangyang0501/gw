@@ -26,7 +26,7 @@ export function ArtPreviewClient({ paintedIds, artPack }: Props) {
   const painted = new Set(paintedIds);
 
   return (
-    <main className="min-h-screen px-5 py-10 mx-auto max-w-[1400px]">
+    <main className="min-h-screen w-full flex-1 px-5 py-10 mx-auto max-w-[1400px]">
       <header className="mb-12">
         <p className="font-label text-[10px] text-[var(--color-paper-faint)] tracking-[0.15em] uppercase mb-2">
           art preview · {artPack} deck

@@ -277,6 +277,19 @@ type Dict = {
   "readers.house_note": string; // "First one's on the house"
   "readers.drawer.label": string;
   "readers.drawer.close": string;
+  // Journal (readings list + detail) — page chrome, filters, side rail
+  "journal.kicker": string;
+  "journal.count.label": string;
+  "journal.filter.search.placeholder": string;
+  "journal.filter.time.label": string;
+  "journal.filter.time.all": string;
+  "journal.filter.time.7d": string;
+  "journal.filter.time.30d": string;
+  "journal.filter.empty": string;
+  "journal.rail.reader": string;
+  "journal.rail.stay": string;
+  "journal.rail.note.title": string; // "\n"-separated lines
+  "journal.rail.note.empty": string;
   // App-shell sidebar (desktop nav rail) + quota stat cards
   "sidebar.nav.home": string;
   "sidebar.nav.table": string;
@@ -610,6 +623,19 @@ const EN: Dict = {
   "readers.drawer.label": "reader",
   "readers.drawer.close": "close",
 
+  "journal.kicker": "noctua archive",
+  "journal.count.label": "Every reading you've drawn",
+  "journal.filter.search.placeholder": "Search your journal",
+  "journal.filter.time.label": "Time range",
+  "journal.filter.time.all": "All time",
+  "journal.filter.time.7d": "Last 7 days",
+  "journal.filter.time.30d": "Last 30 days",
+  "journal.filter.empty": "Nothing matches that search.",
+  "journal.rail.reader": "Tonight's reader",
+  "journal.rail.stay": "Stay with Luna",
+  "journal.rail.note.title": "Three cards.\nOne question.\nRight now.",
+  "journal.rail.note.empty": "Keep coming back to what matters.",
+
   "sidebar.nav.home": "Home",
   "sidebar.nav.table": "Table",
   "sidebar.nav.chat": "Chat with Luna",
@@ -932,6 +958,19 @@ const ZH: Dict = {
   "readers.house_note": "第一次算我请",
   "readers.drawer.label": "塔罗师",
   "readers.drawer.close": "关闭",
+
+  "journal.kicker": "noctua 档案",
+  "journal.count.label": "每一次抽牌都会留在这里",
+  "journal.filter.search.placeholder": "搜索你的占卜记录",
+  "journal.filter.time.label": "时间范围",
+  "journal.filter.time.all": "全部时间",
+  "journal.filter.time.7d": "最近 7 天",
+  "journal.filter.time.30d": "最近 30 天",
+  "journal.filter.empty": "没有找到匹配的记录。",
+  "journal.rail.reader": "今晚的塔罗师",
+  "journal.rail.stay": "和露娜多坐一会儿",
+  "journal.rail.note.title": "三张牌。\n一个问题。\n就现在。",
+  "journal.rail.note.empty": "重要的事，值得一问再问。",
 
   "sidebar.nav.home": "首页",
   "sidebar.nav.table": "牌桌",

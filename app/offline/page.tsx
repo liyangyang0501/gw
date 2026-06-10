@@ -6,7 +6,7 @@ import { Wordmark } from "@/components/Wordmark";
 export default function OfflinePage() {
   return (
     <>
-      <header className="w-full px-5 pt-5 pb-3">
+      <header className="app-shell-header w-full px-5 pt-5 pb-3">
         <Wordmark />
       </header>
       <main className="flex-1 px-5 pb-20 mx-auto w-full max-w-[560px] pt-20 sm:pt-28">

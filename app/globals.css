@@ -332,43 +332,32 @@ html[lang="zh"] .letter-body .dropcap {
 }
 .borrowed-slip {
   position: relative;
-  min-height: 86px;
+  min-height: 104px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px 20px;
-  border: 0;
-  background:
-    radial-gradient(ellipse 80% 45% at 50% 18%, rgb(255 236 196 / 0.22), transparent 70%),
-    linear-gradient(180deg, #d7bb82 0%, #b89154 100%);
-  border-radius: 3px;
-  box-shadow:
-    inset 0 0 0 1px rgb(70 42 18 / 0.24),
-    inset 0 0 22px rgb(73 41 15 / 0.18);
+  padding: 6px 8px;
+  /* Real torn-paper slips from the art pack, 9-sliced so the deckled
+     edges stay crisp at any button aspect (3-up desktop grid AND the
+     full-width stacked mobile layout). Center slice is uniform paper,
+     so it stretches invisibly. */
+  border: 22px solid transparent;
+  border-image: url("/art/web-redesign/web-question-slip-1.png") 56 fill stretch;
+  background: none;
   color: #2d1c0c;
   font-family: var(--font-body);
   font-style: italic;
   font-size: 1rem;
   line-height: 1.18;
   text-align: center;
-  filter: drop-shadow(0 16px 18px oklch(0% 0 0 / 0.26));
+  filter: drop-shadow(0 14px 16px oklch(0% 0 0 / 0.22));
   transition: transform 160ms ease, filter 160ms ease;
 }
-.borrowed-slip::before,
-.borrowed-slip::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  pointer-events: none;
+.borrowed-slip:nth-child(2) {
+  border-image-source: url("/art/web-redesign/web-question-slip-2.png");
 }
-.borrowed-slip::before {
-  border: 2px solid rgb(50 29 12 / 0.16);
-  clip-path: polygon(0 10%, 4% 0, 11% 2%, 18% 0, 25% 3%, 34% 0, 43% 2%, 52% 0, 61% 3%, 70% 0, 79% 2%, 88% 0, 96% 3%, 100% 12%, 97% 22%, 100% 34%, 97% 45%, 100% 58%, 97% 71%, 100% 88%, 93% 100%, 82% 97%, 72% 100%, 62% 97%, 52% 100%, 43% 97%, 33% 100%, 22% 97%, 12% 100%, 0 93%, 3% 80%, 0 66%, 3% 55%, 0 42%, 3% 30%);
-}
-.borrowed-slip::after {
-  background: url("/art/web-redesign/web-auth-slip.png") center / 100% 100% no-repeat;
-  opacity: 0.38;
-  mix-blend-mode: multiply;
+.borrowed-slip:nth-child(3) {
+  border-image-source: url("/art/web-redesign/web-question-slip-3.png");
 }
 .borrowed-slip:hover {
   transform: translateY(-2px);
@@ -588,6 +577,10 @@ html[lang="zh"] .letter-body .dropcap {
     grid-template-columns: 1fr;
     gap: 12px;
   }
+  .borrowed-slip {
+    min-height: 88px;
+    border-width: 18px;
+  }
   .reading-compose__footer {
     align-items: stretch;
     flex-direction: column;
@@ -717,7 +710,7 @@ html[lang="zh"] .letter-body .dropcap {
 }
 .journal-filter-row {
   display: grid;
-  grid-template-columns: minmax(220px, 1fr) 150px 140px;
+  grid-template-columns: minmax(220px, 1fr) 170px;
   gap: 12px;
   margin-bottom: 28px;
 }
@@ -732,6 +725,41 @@ html[lang="zh"] .letter-body .dropcap {
   color: var(--color-paper-faint);
   background: rgb(12 8 5 / 0.34);
   font-size: 0.9rem;
+  transition: border-color 160ms ease;
+}
+.journal-filter-row > div:focus-within {
+  border-color: rgb(231 162 48 / 0.5);
+}
+.journal-filter-row input,
+.journal-filter-row select {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-paper-dim);
+  font: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.journal-filter-row input::placeholder {
+  color: var(--color-paper-faint);
+}
+.journal-filter-row input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+.journal-filter-row select {
+  cursor: pointer;
+}
+.journal-filter-row select option {
+  background: #16100a;
+  color: var(--color-paper);
+}
+.journal-filter-empty {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--color-paper-faint);
+  font-style: italic;
 }
 .journal-side-rail,
 .reading-detail-side {

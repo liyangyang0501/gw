@@ -21,11 +21,15 @@ import { stripTruncationNote } from "@/lib/reading/truncation";
 // excerpt from Luna's interpretation. Tapping an entry opens the full
 // detail view at /readings/{id}.
 
+type TimeRange = "all" | "7d" | "30d";
+
 export default function ReadingsListPage() {
   const { t, locale } = useLocale();
   const { user, loading: authLoading } = useAuth();
   const supabase = useMemo(() => createClient(), []);
   const [readings, setReadings] = useState<ReadingRow[] | null>(null);
+  const [query, setQuery] = useState("");
+  const [range, setRange] = useState<TimeRange>("all");
 
   useEffect(() => {
     if (authLoading || !user) return;
@@ -46,19 +50,36 @@ export default function ReadingsListPage() {
     return () => window.clearTimeout(timer);
   }, [authLoading, user, readings]);
 
+  // Question-text search + time-range filter, applied client-side over
+  // the already-loaded rows (the journal is small — quota caps it at
+  // 3/day — so there's no need to push filtering to the DB).
+  const filtered = useMemo(() => {
+    if (!readings) return null;
+    const q = query.trim().toLowerCase();
+    const cutoffMs =
+      range === "all"
+        ? 0
+        : Date.now() - (range === "7d" ? 7 : 30) * 86_400_000;
+    return readings.filter(
+      (r) =>
+        (!q || r.question.toLowerCase().includes(q)) &&
+        (!cutoffMs || new Date(r.created_at).getTime() >= cutoffMs),
+    );
+  }, [readings, query, range]);
+
   // Group rows by their local-date string. The DB returns rows ordered
   // newest-first, so reduce preserves that order across groups too.
   const groups = useMemo(() => {
-    if (!readings) return [];
+    if (!filtered) return [];
     const map = new Map<string, ReadingRow[]>();
-    for (const r of readings) {
+    for (const r of filtered) {
       const key = localDateKey(r.created_at);
       const list = map.get(key);
       if (list) list.push(r);
       else map.set(key, [r]);
     }
     return [...map.entries()].map(([key, items]) => ({ key, items }));
-  }, [readings]);
+  }, [filtered]);
 
   return (
     <>
@@ -74,7 +95,7 @@ export default function ReadingsListPage() {
         <section className="journal-list-main">
           <div className="journal-page-head">
             <p className="font-label text-[10px] text-[var(--color-amber)] mb-4">
-              noctua archive
+              {t("journal.kicker")}
             </p>
             <h1 className="font-display italic text-[var(--color-paper)] leading-[1.05]">
               {t("readings.title")}
@@ -84,26 +105,49 @@ export default function ReadingsListPage() {
             </p>
           </div>
 
-          <div className="journal-filter-row" aria-hidden>
-            <div>⌕ <span>{locale === "zh" ? "搜索你的占卜记录" : "Search your journal"}</span></div>
-            <div>◇ <span>{locale === "zh" ? "所有读者" : "All readers"}</span></div>
-            <div>⌄ <span>{locale === "zh" ? "全部时间" : "All time"}</span></div>
+          {/* Reader filter intentionally absent — Luna is the only reader
+              until Kai ships, so there's nothing to filter by yet. */}
+          <div className="journal-filter-row">
+            <div>
+              <span aria-hidden>⌕</span>
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t("journal.filter.search.placeholder")}
+                aria-label={t("journal.filter.search.placeholder")}
+              />
+            </div>
+            <div>
+              <span aria-hidden>⌄</span>
+              <select
+                value={range}
+                onChange={(e) => setRange(e.target.value as TimeRange)}
+                aria-label={t("journal.filter.time.label")}
+              >
+                <option value="all">{t("journal.filter.time.all")}</option>
+                <option value="7d">{t("journal.filter.time.7d")}</option>
+                <option value="30d">{t("journal.filter.time.30d")}</option>
+              </select>
+            </div>
           </div>
 
           <section className="journal-main">
             <div className="journal-main__head">
               <p className="font-label text-[10px] text-[var(--color-paper-faint)]">
-                {locale === "zh" ? "每一次抽牌都会留在这里" : "Every reading you've drawn"}
+                {t("journal.count.label")}
               </p>
               <p className="font-label text-[10px] text-[var(--color-amber)]">
-                {readings ? `${readings.length}` : "—"}
+                {filtered ? `${filtered.length}` : "—"}
               </p>
             </div>
             <div className="journal-scroll">
-              {readings === null ? (
+              {readings === null || filtered === null ? (
                 <ListSkeleton />
               ) : readings.length === 0 ? (
                 <EmptyState />
+              ) : filtered.length === 0 ? (
+                <p className="journal-filter-empty">{t("journal.filter.empty")}</p>
               ) : (
                 <div className="space-y-10">
                   {groups.map((g) => (
@@ -122,11 +166,13 @@ export default function ReadingsListPage() {
 }
 
 function JournalSideRail({ readings }: { readings: ReadingRow[] | null }) {
+  const { t } = useLocale();
   const latest = readings?.[0] ?? null;
+  const noteLines = t("journal.rail.note.title").split("\n");
   return (
     <aside className="journal-side-rail">
       <section className="journal-luna-card">
-        <p className="font-display italic">Tonight&apos;s reader</p>
+        <p className="font-display italic">{t("journal.rail.reader")}</p>
         <div className="journal-luna-card__body">
           <div className="journal-luna-card__lamp" aria-hidden />
           <Image
@@ -139,15 +185,22 @@ function JournalSideRail({ readings }: { readings: ReadingRow[] | null }) {
         </div>
         <h2 className="font-display italic">Luna</h2>
         <Link href="/reading/new" className="btn-ghost">
-          Stay with Luna
+          {t("journal.rail.stay")}
         </Link>
       </section>
 
       <ReadingQuotaCard />
 
       <section className="journal-note-card">
-        <p className="font-display italic">Three cards.<br />One question.<br />Right now.</p>
-        <span>{latest ? `“${truncate(latest.question, 58)}”` : "Keep coming back to what matters."}</span>
+        <p className="font-display italic">
+          {noteLines.map((line, i) => (
+            <span key={i}>
+              {line}
+              {i < noteLines.length - 1 && <br />}
+            </span>
+          ))}
+        </p>
+        <span>{latest ? `“${truncate(latest.question, 58)}”` : t("journal.rail.note.empty")}</span>
       </section>
     </aside>
   );

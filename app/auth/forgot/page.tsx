@@ -34,7 +34,7 @@ export default function ForgotPage() {
 
   return (
     <>
-      <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
+      <header className="app-shell-header w-full px-5 pt-5 pb-3 flex items-center justify-between">
         <Wordmark />
         <div className="flex items-center gap-4">
           <LocaleSwitcher />
@@ -47,7 +47,7 @@ export default function ForgotPage() {
         </div>
       </header>
 
-      <main className="flex-1 px-5 pb-20 mx-auto w-full max-w-[480px] pt-16 sm:pt-24">
+      <main className="auth-workspace flex-1 px-5 pb-20 mx-auto w-full pt-16 sm:pt-24">
         <AnimatePresence mode="wait">
           {sent ? (
             <motion.div
@@ -56,6 +56,7 @@ export default function ForgotPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.5 }}
+              className="auth-panel"
             >
               <p className="font-label text-[10px] text-[var(--color-paper-faint)] mb-5">
                 ✦
@@ -87,6 +88,7 @@ export default function ForgotPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.5 }}
+              className="auth-panel"
             >
               <p className="font-label text-[10px] text-[var(--color-paper-faint)] mb-5">
                 ✦

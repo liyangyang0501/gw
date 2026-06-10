@@ -335,10 +335,11 @@ function ReadingDetailSide({
   canShare: boolean;
   onShare: () => void;
 }) {
+  const { t } = useLocale();
   return (
     <aside className="reading-detail-side">
       <section className="journal-luna-card">
-        <p className="font-display italic">Tonight&apos;s reader</p>
+        <p className="font-display italic">{t("journal.rail.reader")}</p>
         <div className="journal-luna-card__body">
           <div className="journal-luna-card__lamp" aria-hidden />
           <Image
@@ -351,7 +352,7 @@ function ReadingDetailSide({
         </div>
         <h2 className="font-display italic">Luna</h2>
         <Link href="/chat" className="btn-ink">
-          Stay with Luna
+          {t("journal.rail.stay")}
         </Link>
       </section>
 
@@ -359,10 +360,10 @@ function ReadingDetailSide({
 
       <section className="reading-detail-actions">
         <Link href="/chat" className="btn-ink">
-          Stay with Luna
+          {t("journal.rail.stay")}
         </Link>
         <button type="button" onClick={onShare} disabled={!canShare} className="btn-ghost">
-          Share
+          {t("share.button")}
         </button>
       </section>
 

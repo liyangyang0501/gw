@@ -91,7 +91,7 @@ export default async function SharePage({
 
   return (
     <main
-      className="min-h-screen w-full flex flex-col items-center px-5 sm:px-8 py-12 sm:py-20"
+      className="min-h-screen w-full flex-1 flex flex-col items-center px-5 sm:px-8 py-12 sm:py-20"
       style={{
         background: "var(--color-bg)",
         color: "var(--color-paper)",
