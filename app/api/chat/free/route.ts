@@ -160,7 +160,7 @@ export async function POST(req: Request) {
   const stream = await getLLMClient().chat.completions.create({
     model: ROLEPLAY_LLM_MODEL,
     stream: true,
-    temperature: 0.9,
+    temperature: 0.75,
     max_tokens: CHAT_MAX_OUTPUT_TOKENS,
     // Ask for usage in the final chunk. LiteLLM passes this through
     // on backends that support it; if we don't get it we fall back to
