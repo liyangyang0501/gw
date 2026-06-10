@@ -10,6 +10,7 @@ import { UserMenu } from "@/components/UserMenu";
 import { TarotCard } from "@/components/TarotCard";
 import { useAuth } from "@/components/AuthProvider";
 import { useLocale } from "@/components/LocaleProvider";
+import { ReadingQuotaCard } from "@/components/ReadingQuotaCard";
 import { createClient } from "@/lib/supabase/client";
 import { listReadings, type ReadingRow } from "@/lib/db/readings";
 import { stripTruncationNote } from "@/lib/reading/truncation";
@@ -114,19 +115,13 @@ export default function ReadingsListPage() {
           </section>
         </section>
 
-        <JournalSideRail readings={readings} locale={locale} />
+        <JournalSideRail readings={readings} />
       </main>
     </>
   );
 }
 
-function JournalSideRail({
-  readings,
-  locale,
-}: {
-  readings: ReadingRow[] | null;
-  locale: string;
-}) {
+function JournalSideRail({ readings }: { readings: ReadingRow[] | null }) {
   const latest = readings?.[0] ?? null;
   return (
     <aside className="journal-side-rail">
@@ -148,12 +143,7 @@ function JournalSideRail({
         </Link>
       </section>
 
-      <section className="journal-stat-card">
-        <p className="font-display italic">Daily reading</p>
-        <div><strong>3</strong><span>/ 10</span></div>
-        <p>{locale === "zh" ? "readings used" : "readings used"}</p>
-        <em>{locale === "zh" ? "Resets in 6 days" : "Resets in 6 days"}</em>
-      </section>
+      <ReadingQuotaCard />
 
       <section className="journal-note-card">
         <p className="font-display italic">Three cards.<br />One question.<br />Right now.</p>

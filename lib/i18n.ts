@@ -277,6 +277,18 @@ type Dict = {
   "readers.house_note": string; // "First one's on the house"
   "readers.drawer.label": string;
   "readers.drawer.close": string;
+  // App-shell sidebar (desktop nav rail) + quota stat cards
+  "sidebar.nav.home": string;
+  "sidebar.nav.table": string;
+  "sidebar.nav.chat": string;
+  "sidebar.nav.journal": string;
+  "sidebar.nav.readers": string;
+  "sidebar.nav.pricing": string;
+  "sidebar.new_reading": string;
+  "sidebar.quota.title": string;
+  "sidebar.quota.used": string;
+  "sidebar.quota.resets": string; // "{n}" = whole hours until UTC midnight
+  "sidebar.motto": string;
   // Metadata
   "meta.title": string;
   "meta.description": string;
@@ -598,6 +610,18 @@ const EN: Dict = {
   "readers.drawer.label": "reader",
   "readers.drawer.close": "close",
 
+  "sidebar.nav.home": "Home",
+  "sidebar.nav.table": "Table",
+  "sidebar.nav.chat": "Chat with Luna",
+  "sidebar.nav.journal": "Journal",
+  "sidebar.nav.readers": "Readers",
+  "sidebar.nav.pricing": "Pricing",
+  "sidebar.new_reading": "New reading",
+  "sidebar.quota.title": "Tonight's readings",
+  "sidebar.quota.used": "used tonight",
+  "sidebar.quota.resets": "Resets in {n}h",
+  "sidebar.motto": "After dark is when the answers speak.",
+
   "meta.title": "Noctua — Three cards. One question. After dark.",
   "meta.description":
     "A quiet place to ask what you can't ask anyone else. Luna is waiting.",
@@ -908,6 +932,18 @@ const ZH: Dict = {
   "readers.house_note": "第一次算我请",
   "readers.drawer.label": "塔罗师",
   "readers.drawer.close": "关闭",
+
+  "sidebar.nav.home": "首页",
+  "sidebar.nav.table": "牌桌",
+  "sidebar.nav.chat": "和露娜聊聊",
+  "sidebar.nav.journal": "占卜日记",
+  "sidebar.nav.readers": "占卜师",
+  "sidebar.nav.pricing": "定价",
+  "sidebar.new_reading": "新的解读",
+  "sidebar.quota.title": "今晚的解读",
+  "sidebar.quota.used": "今晚已用",
+  "sidebar.quota.resets": "{n} 小时后重置",
+  "sidebar.motto": "天黑以后，答案才开口。",
 
   "meta.title": "Noctua · 三张牌。一个问题。天黑以后。",
   "meta.description":

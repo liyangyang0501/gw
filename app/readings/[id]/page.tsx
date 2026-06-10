@@ -12,6 +12,7 @@ import { TarotCard } from "@/components/TarotCard";
 import { ShareSheet } from "@/components/ShareSheet";
 import { useAuth } from "@/components/AuthProvider";
 import { useLocale } from "@/components/LocaleProvider";
+import { ReadingQuotaCard } from "@/components/ReadingQuotaCard";
 import { createClient } from "@/lib/supabase/client";
 import {
   getReading,
@@ -354,12 +355,7 @@ function ReadingDetailSide({
         </Link>
       </section>
 
-      <section className="journal-stat-card">
-        <p className="font-display italic">Daily reading</p>
-        <div><strong>3</strong><span>/ 10</span></div>
-        <p>readings used</p>
-        <em>Resets in 6 days</em>
-      </section>
+      <ReadingQuotaCard />
 
       <section className="reading-detail-actions">
         <Link href="/chat" className="btn-ink">
