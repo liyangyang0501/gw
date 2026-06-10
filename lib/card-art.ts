@@ -32,6 +32,23 @@ const LUNA_ART: ReadonlySet<string> = new Set([
   "sun",            // XIX — 2026-04-20
   "judgement",      // XX — 2026-04-20
   "world",          // XXI — 2026-04-20
+  // Minor arcana — GPT-Image-2 batch, landed 2026-06-10.
+  // Wands (complete)
+  "wands_ace", "wands_2", "wands_3", "wands_4", "wands_5", "wands_6",
+  "wands_7", "wands_8", "wands_9", "wands_10",
+  "wands_page", "wands_knight", "wands_queen", "wands_king",
+  // Cups (complete)
+  "cups_ace", "cups_2", "cups_3", "cups_4", "cups_5", "cups_6",
+  "cups_7", "cups_8", "cups_9", "cups_10",
+  "cups_page", "cups_knight", "cups_queen", "cups_king",
+  // Swords — swords_3 not yet generated; it stays code-drawn until then
+  "swords_ace", "swords_2", "swords_4", "swords_5", "swords_6",
+  "swords_7", "swords_8", "swords_9", "swords_10",
+  "swords_page", "swords_knight", "swords_queen", "swords_king",
+  // Pentacles (complete)
+  "pentacles_ace", "pentacles_2", "pentacles_3", "pentacles_4", "pentacles_5",
+  "pentacles_6", "pentacles_7", "pentacles_8", "pentacles_9", "pentacles_10",
+  "pentacles_page", "pentacles_knight", "pentacles_queen", "pentacles_king",
 ]);
 
 /** Readonly view for /art-preview to iterate over. */
