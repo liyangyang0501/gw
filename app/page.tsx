@@ -109,7 +109,7 @@ export default function Home() {
 
   return (
     <>
-      <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
+      <header className="app-shell-header w-full px-5 pt-5 pb-3 flex items-center justify-between">
         <Wordmark />
         <div className="flex items-center gap-3">
           <LocaleSwitcher />
@@ -117,14 +117,14 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="w-full flex-1">
+      <main className="home-workspace w-full flex-1">
         {/* HERO — N card stays the iconic right-hand element. On scroll it
             parallaxes up, dims, and rotates a touch — the object feels
             like it's being left behind as we move into the room. */}
-        <section className="relative px-5 pt-8 pb-12 sm:pt-12 sm:pb-16 mx-auto max-w-[680px] md:max-w-none md:pl-[7vw] md:pr-0 md:grid md:grid-cols-[1.1fr_1fr] md:gap-16 md:items-center md:min-h-[85vh]">
+        <section className="home-hero relative px-5 pt-8 pb-12 sm:pt-12 sm:pb-16 mx-auto max-w-[680px] md:max-w-none md:pl-[7vw] md:pr-0 md:grid md:grid-cols-[1.1fr_1fr] md:gap-16 md:items-center md:min-h-[85vh]">
           <motion.div
             aria-hidden
-            className="flex justify-center md:order-2 mb-6 md:mb-0 md:justify-start md:pr-[5vw]"
+            className="home-hero__card flex justify-center md:order-2 mb-6 md:mb-0 md:justify-start md:pr-[5vw]"
             style={{ y: cardY, opacity: cardOpacity, rotate: cardRotate }}
           >
             <div
@@ -147,7 +147,7 @@ export default function Home() {
             </div>
           </motion.div>
 
-          <div className="md:order-1">
+          <div className="home-hero__copy md:order-1">
             <p className="font-label text-[11px] text-[var(--color-paper-faint)] mb-5">
               {t("landing.kicker")}
             </p>
@@ -234,6 +234,7 @@ export default function Home() {
           whileInView={REVEAL_VIEW}
           viewport={REVEAL_VP}
           transition={REVEAL_T}
+          id="readers"
         >
           <ReadersSection />
         </motion.div>

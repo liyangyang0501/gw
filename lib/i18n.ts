@@ -400,10 +400,9 @@ const EN: Dict = {
   "pro.upgrade.error": "Something went wrong. Try again.",
   "pro.manage": "Manage subscription",
 
-  "pricing.kicker": "Two ways to sit with Luna",
-  "pricing.title": "Sit longer with Luna.",
-  "pricing.subtitle":
-    "Free is enough for most nights. Pro is for when one isn't.",
+  "pricing.kicker": "Noctua plans",
+  "pricing.title": "Pricing",
+  "pricing.subtitle": "Choose the experience that's right for you.",
   "pricing.cta.signin": "Sign in to go Pro",
 
   "pricing.free.kicker": "what you have",
@@ -721,9 +720,9 @@ const ZH: Dict = {
   "pro.upgrade.error": "出了点问题，请重试。",
   "pro.manage": "管理订阅",
 
-  "pricing.kicker": "和露娜，两种方式",
-  "pricing.title": "和露娜，多坐一会儿。",
-  "pricing.subtitle": "免费够大多数夜晚。Pro 是给——一晚不够的时候。",
+  "pricing.kicker": "Noctua 方案",
+  "pricing.title": "定价",
+  "pricing.subtitle": "选择适合你的体验。",
   "pricing.cta.signin": "登录后升级",
 
   "pricing.free.kicker": "你现在拥有的",

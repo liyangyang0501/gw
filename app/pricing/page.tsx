@@ -15,7 +15,7 @@ import { track } from "@/lib/analytics";
 // hero depends on auth + subscription state, both of which live in
 // the browser.
 export default function PricingPage() {
-  const { t, locale } = useLocale();
+  const { t } = useLocale();
   const { user, isAnonymous, loading } = useAuth();
   const [isPro, setIsPro] = useState(false);
   const [ctaLoading, setCtaLoading] = useState(false);
@@ -23,8 +23,8 @@ export default function PricingPage() {
 
   useEffect(() => {
     if (!user || isAnonymous) {
-      setIsPro(false);
-      return;
+      const timer = window.setTimeout(() => setIsPro(false), 0);
+      return () => window.clearTimeout(timer);
     }
     fetch("/api/stripe/status")
       .then((r) => r.json())
@@ -104,7 +104,7 @@ export default function PricingPage() {
 
   return (
     <>
-      <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
+      <header className="app-shell-header w-full px-5 pt-5 pb-3 flex items-center justify-between">
         <Wordmark />
         <div className="flex items-center gap-3">
           <LocaleSwitcher />
@@ -112,9 +112,9 @@ export default function PricingPage() {
         </div>
       </header>
 
-      <main className="flex-1 px-5 pb-20 mx-auto w-full max-w-[920px] pt-10 sm:pt-16">
+      <main className="pricing-workspace flex-1 px-5 pb-20 mx-auto w-full max-w-[1040px] pt-8 sm:pt-12">
         {/* Hero */}
-        <div className="text-center mb-12 sm:mb-16">
+        <div className="pricing-hero text-center mb-10 sm:mb-12">
           <p className="font-label text-[10px] tracking-[0.3em] text-[var(--color-amber)] uppercase mb-4">
             ✦ {t("pricing.kicker")}
           </p>
@@ -137,7 +137,7 @@ export default function PricingPage() {
         </div>
 
         {/* Two tier cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mb-16">
+        <div className="pricing-tiers grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mb-12">
           {/* Free */}
           <TierCard
             kicker={t("pricing.free.kicker")}
@@ -189,7 +189,7 @@ export default function PricingPage() {
         </div>
 
         {/* FAQ */}
-        <section className="max-w-[640px] mx-auto">
+        <section className="pricing-faq max-w-[640px] mx-auto">
           <h2
             className="font-display italic text-center text-[var(--color-paper)] mb-8"
             style={{ fontSize: "1.5rem" }}
@@ -268,7 +268,7 @@ function TierCard({
 }) {
   return (
     <div
-      className="rounded-[6px] p-7 sm:p-8 flex flex-col"
+      className={highlight ? "tier-card tier-card--highlight rounded-[6px] p-6 sm:p-7 flex flex-col" : "tier-card rounded-[6px] p-6 sm:p-7 flex flex-col"}
       style={{
         background: highlight
           ? "oklch(20% 0.018 52)"
@@ -298,7 +298,7 @@ function TierCard({
       <div className="flex items-baseline gap-2 mb-4">
         <span
           className="font-display text-[var(--color-paper)]"
-          style={{ fontSize: "2.6rem", lineHeight: 1, letterSpacing: "-0.02em" }}
+          style={{ fontSize: "2.35rem", lineHeight: 1, letterSpacing: 0 }}
         >
           {price}
         </span>

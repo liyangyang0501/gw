@@ -178,7 +178,8 @@ export default function NewReading() {
   // via the "re-tell" button (which sets readingLocale = locale).
   useEffect(() => {
     if (phase === "reading" && readingLocale === null) {
-      setReadingLocale(locale);
+      const timer = window.setTimeout(() => setReadingLocale(locale), 0);
+      return () => window.clearTimeout(timer);
     }
   }, [phase, locale, readingLocale]);
 
@@ -321,7 +322,7 @@ export default function NewReading() {
 
   return (
     <>
-      <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
+      <header className="app-shell-header w-full px-5 pt-5 pb-3 flex items-center justify-between">
         <Wordmark />
         <div className="flex items-center gap-3">
           <LocaleSwitcher />
@@ -329,42 +330,51 @@ export default function NewReading() {
         </div>
       </header>
 
-      <main className="flex-1 px-5 pb-20 mx-auto w-full max-w-[720px]">
-        <AnimatePresence mode="wait">
-          {phase === "compose" && (
-            <ComposeView
-              key="compose"
-              question={question}
-              setQuestion={setQuestion}
-              canSubmit={canSubmit}
-              onBegin={handleBegin}
-              textareaRef={textareaRef}
-              readingsUsed={readingsUsed}
-              isOwner={user ? isOwnerEmail(user.email) : false}
-            />
-          )}
+      <main
+        className={
+          phase === "reading" || phase === "revealing"
+            ? "reading-workspace reading-workspace--result"
+            : "reading-workspace"
+        }
+      >
+        <div className="reading-workspace__shade" />
+        <div className="reading-workspace__inner">
+          <AnimatePresence mode="wait">
+            {phase === "compose" && (
+              <ComposeView
+                key="compose"
+                question={question}
+                setQuestion={setQuestion}
+                canSubmit={canSubmit}
+                onBegin={handleBegin}
+                textareaRef={textareaRef}
+                readingsUsed={readingsUsed}
+                isOwner={user ? isOwnerEmail(user.email) : false}
+              />
+            )}
 
-          {phase === "shuffling" && <ShufflingView key="shuffling" />}
+            {phase === "shuffling" && <ShufflingView key="shuffling" />}
 
-          {(phase === "revealing" || phase === "reading") && spread && (
-            <ReadingView
-              key="reading"
-              phase={phase}
-              question={question}
-              spread={spread}
-              flipped={flipped}
-              interpText={interpText}
-              streaming={phase === "reading" && !textComplete}
-              complete={textComplete}
-              continuing={continuing}
-              locale={locale}
-              readingLocale={readingLocale}
-              onRetell={handleRetell}
-              onContinue={onContinue}
-              onShare={() => setShareOpen(true)}
-            />
-          )}
-        </AnimatePresence>
+            {(phase === "revealing" || phase === "reading") && spread && (
+              <ReadingView
+                key="reading"
+                phase={phase}
+                question={question}
+                spread={spread}
+                flipped={flipped}
+                interpText={interpText}
+                streaming={phase === "reading" && !textComplete}
+                complete={textComplete}
+                continuing={continuing}
+                locale={locale}
+                readingLocale={readingLocale}
+                onRetell={handleRetell}
+                onContinue={onContinue}
+                onShare={() => setShareOpen(true)}
+              />
+            )}
+          </AnimatePresence>
+        </div>
       </main>
 
       <InstallPrompt triggered={installPromptTriggered} />
@@ -411,16 +421,14 @@ function ComposeView({
     () => [t("compose.example.1"), t("compose.example.2"), t("compose.example.3")],
     [t],
   );
-  // Examples are LLM-generated server-side and edge-cached for an hour.
-  // `null` = still fetching → show the loading skeleton in render.
-  // Anything else (LLM payload or fallback) renders as real chips.
-  // Showing the i18n fallback up front before the fetch resolves felt
-  // like a bait-and-switch (real human strings, then a flicker to
-  // different ones); a brief loading state is the honest UX.
-  const [examples, setExamples] = useState<string[] | null>(null);
+  // Start with the local prompts so the paper slips always read like
+  // finished UI even if the generated examples endpoint is still warming.
+  const [examples, setExamples] = useState<{
+    locale: Locale;
+    items: string[];
+  } | null>(null);
   useEffect(() => {
     const ac = new AbortController();
-    setExamples(null);
     fetch(`/api/reading/examples?locale=${locale}`, { signal: ac.signal })
       .then((r) => r.json())
       .then((d: { examples?: unknown }) => {
@@ -429,9 +437,9 @@ function ComposeView({
           d.examples.length >= 3 &&
           d.examples.every((s) => typeof s === "string" && s.trim().length > 0)
         ) {
-          setExamples((d.examples as string[]).slice(0, 3));
+          setExamples({ locale, items: (d.examples as string[]).slice(0, 3) });
         } else {
-          setExamples(fallback);
+          setExamples({ locale, items: fallback });
         }
       })
       .catch((err) => {
@@ -439,10 +447,12 @@ function ComposeView({
         // because the next request will resolve and a fallback flicker
         // here would look broken.
         if ((err as { name?: string })?.name === "AbortError") return;
-        setExamples(fallback);
+        setExamples({ locale, items: fallback });
       });
     return () => ac.abort();
   }, [locale, fallback]);
+  const visibleExamples =
+    examples?.locale === locale ? examples.items : fallback;
   // Derive a friendly "X/3 left" string. On the last one (remaining=1) we
   // swap in a heavier nudge — scarcity makes the single remaining draw
   // feel like it's worth holding. Owners bypass the quota entirely, so
@@ -458,19 +468,29 @@ function ComposeView({
         : t("quota.reading.remaining").replace("{n}", String(remaining));
   return (
     <motion.div
-      initial={{ opacity: 0, y: 8 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="pt-6 sm:pt-12"
+      className="reading-compose"
     >
-      <div className="flex items-baseline justify-between gap-4 flex-wrap mb-5">
-        <p className="font-label text-[10px] text-[var(--color-paper-faint)]">
+      <aside className="reading-compose__rail">
+        <p className="font-label text-[10px] text-[var(--color-amber)] mb-5">
           {t("compose.kicker")}
         </p>
-        {counterText && (
+        <h1 className="font-display italic text-[var(--color-paper)] leading-[1.02]">
+          {t("compose.h1.line1")}
+          <br />
+          <span style={{ color: "var(--color-amber)" }}>
+            {t("compose.h1.line2")}
+          </span>
+        </h1>
+        <p className="reading-compose__intro">
+          {t("compose.intro")}
+        </p>
+        {counterText ? (
           <p
-            className="font-label text-[9px]"
+            className="font-label text-[9px] mt-8"
             style={{
               color:
                 remaining === 1
@@ -480,115 +500,69 @@ function ComposeView({
           >
             {counterText}
           </p>
-        )}
-      </div>
-      <h1
-        className="font-display italic text-[var(--color-paper)] leading-[1.05] mb-4"
-        style={{ fontSize: "clamp(2rem, 8vw, 3.4rem)" }}
-      >
-        {t("compose.h1.line1")}
-        <br />
-        <span style={{ color: "var(--color-amber)" }}>
-          {t("compose.h1.line2")}
-        </span>
-      </h1>
-      <p
-        className="text-[var(--color-paper-dim)] mb-8 max-w-[40ch]"
-        style={{ fontSize: "1.05rem", lineHeight: 1.6 }}
-      >
-        {t("compose.intro")}
-      </p>
+        ) : null}
+      </aside>
 
-      <textarea
-        ref={textareaRef}
-        value={question}
-        onChange={(e) => setQuestion(e.target.value)}
-        onKeyDown={(e) => {
-          // Enter submits (matches /chat + modern messaging apps).
-          // Shift+Enter and the IME composition state still let users
-          // type newlines / commit Chinese input without accidentally
-          // firing the reading. `isComposing` guards against
-          // finalizing pinyin/IME candidates triggering submit.
-          if (
-            e.key === "Enter" &&
-            !e.shiftKey &&
-            !e.nativeEvent.isComposing &&
-            canSubmit
-          ) {
-            e.preventDefault();
-            onBegin();
-          }
-        }}
-        placeholder={t("compose.placeholder")}
-        className="journal-input"
-        rows={5}
-        autoFocus
-      />
-
-      <div className="mt-6">
-        <p className="font-label text-[9px] text-[var(--color-paper-faint)] mb-3">
-          {t("compose.borrow")}
-        </p>
-        <div className="flex flex-col sm:flex-row gap-2">
-          {examples === null
-            ? // Loading state — three skeleton chips with a staggered
-              // amber dot wave. Same border/padding as the real chips so
-              // layout doesn't jump much when content lands.
-              [0, 1, 2].map((i) => (
-                <div
-                  key={i}
-                  aria-label="loading"
-                  aria-busy="true"
-                  className="flex-1 px-3 border border-[var(--color-line)] rounded-[2px] flex items-center justify-center"
-                  style={{ minHeight: "2.6rem" }}
-                >
-                  <div className="flex gap-1.5">
-                    {[0, 1, 2].map((j) => (
-                      <motion.span
-                        key={j}
-                        className="inline-block w-[4px] h-[4px] rounded-full"
-                        style={{ background: "var(--color-amber)" }}
-                        animate={{ opacity: [0.2, 0.9, 0.2] }}
-                        transition={{
-                          duration: 1.4,
-                          repeat: Infinity,
-                          // Diagonal wave: each chip's dots offset from the
-                          // previous chip's, each dot offset from the prior.
-                          delay: i * 0.18 + j * 0.18,
-                        }}
-                      />
-                    ))}
-                  </div>
-                </div>
-              ))
-            : examples.map((ex) => (
-            <button
-              key={ex}
-              onClick={() => {
-                setQuestion(ex);
-                textareaRef.current?.focus();
-              }}
-              className="text-left px-3 py-2 border border-[var(--color-line)] hover:border-[var(--color-amber-deep)] transition-colors rounded-[2px] text-[0.9rem] italic text-[var(--color-paper-dim)] hover:text-[var(--color-paper)]"
-              style={{ fontFamily: "var(--font-body)" }}
-            >
-              &ldquo;{ex}&rdquo;
-            </button>
-          ))}
+      <section className="reading-compose__table" aria-label={t("compose.kicker")}>
+        <div className="question-paper">
+          <textarea
+            ref={textareaRef}
+            value={question}
+            onChange={(e) => setQuestion(e.target.value)}
+            onKeyDown={(e) => {
+              // Enter submits (matches /chat + modern messaging apps).
+              // Shift+Enter and the IME composition state still let users
+              // type newlines / commit Chinese input without accidentally
+              // firing the reading. `isComposing` guards against
+              // finalizing pinyin/IME candidates triggering submit.
+              if (
+                e.key === "Enter" &&
+                !e.shiftKey &&
+                !e.nativeEvent.isComposing &&
+                canSubmit
+              ) {
+                e.preventDefault();
+                onBegin();
+              }
+            }}
+            placeholder={t("compose.placeholder")}
+            className="question-paper__input"
+            rows={5}
+            autoFocus
+          />
         </div>
-      </div>
 
-      <div className="mt-10 flex items-center gap-4 flex-wrap">
-        <span className="font-label text-[10px] text-[var(--color-paper-faint)]">
-          {t("compose.ppp")}
-        </span>
-        <button
-          onClick={onBegin}
-          disabled={!canSubmit}
-          className="btn-ink ml-auto"
-        >
-          {t("compose.cta")}
-        </button>
-      </div>
+        <div className="borrowed-block">
+          <p className="font-label text-[9px] text-[var(--color-paper-faint)] mb-3">
+            {t("compose.borrow")}
+          </p>
+          <div className="borrowed-slips">
+            {visibleExamples.map((ex) => (
+              <button
+                key={ex}
+                onClick={() => {
+                  setQuestion(ex);
+                  textareaRef.current?.focus();
+                }}
+                className="borrowed-slip"
+                type="button"
+              >
+                &ldquo;{ex}&rdquo;
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="reading-compose__footer">
+          <button
+            onClick={onBegin}
+            disabled={!canSubmit}
+            className="btn-ink"
+          >
+            {t("compose.cta")}
+          </button>
+        </div>
+      </section>
     </motion.div>
   );
 }
@@ -600,36 +574,54 @@ function ShufflingView() {
   const { t } = useLocale();
   return (
     <motion.div
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
-      className="min-h-[60vh] flex flex-col items-center justify-center gap-10"
+      className="reading-shuffle"
     >
-      <div className="relative" style={{ width: 140, height: 210 }}>
+      <div className="reading-shuffle__halo" aria-hidden />
+      <div className="reading-shuffle__deck" aria-hidden>
         {[0, 1, 2, 3, 4].map((i) => (
           <motion.div
             key={i}
-            className="absolute inset-0"
-            initial={{ x: 0, y: 0, rotate: 0 }}
+            className={`reading-shuffle__card reading-shuffle__card--${i + 1}`}
+            initial={{ x: 0, y: 0, rotate: 0, opacity: 0.92 }}
             animate={{
-              x: [0, i % 2 === 0 ? -10 : 10, 0, i % 2 === 0 ? 14 : -14, 0],
-              y: [0, -4, 0, -2, 0],
-              rotate: [0, i % 2 === 0 ? -3 : 3, 0, i % 2 === 0 ? 4 : -4, 0],
+              x: [
+                0,
+                i % 2 === 0 ? -42 - i * 4 : 42 + i * 4,
+                0,
+                i === 2 ? 0 : i < 2 ? -118 + i * 32 : 118 - (4 - i) * 32,
+              ],
+              y: [0, -10, 0, i === 2 ? -18 : 26 + Math.abs(2 - i) * 8],
+              rotate: [
+                i * 1.5 - 3,
+                i % 2 === 0 ? -12 : 12,
+                i * 1.5 - 3,
+                i === 2 ? 0 : i < 2 ? -8 - i * 2 : 8 + (4 - i) * 2,
+              ],
+              opacity: [0.9, 1, 0.94, i > 0 && i < 4 ? 1 : 0.42],
             }}
             transition={{
-              duration: 1.2,
+              duration: 1.7,
               repeat: Infinity,
+              repeatType: "mirror",
               ease: "easeInOut",
-              delay: i * 0.08,
+              delay: i * 0.05,
             }}
           >
             <TarotCard size="md" />
           </motion.div>
         ))}
       </div>
+      <div className="reading-shuffle__slots" aria-hidden>
+        <span />
+        <span />
+        <span />
+      </div>
       <motion.p
-        className="font-display italic text-[var(--color-paper-dim)]"
+        className="reading-shuffle__copy font-display italic text-[var(--color-paper-dim)]"
         style={{ fontSize: "1.2rem" }}
         initial={{ opacity: 0 }}
         animate={{ opacity: [0, 1, 1, 0.6] }}
@@ -693,46 +685,56 @@ function ReadingView({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="pt-6"
+      className="reading-result"
     >
-      {/* Echoed question — small, italic, quoted */}
-      <div className="mb-8 max-w-[55ch]">
-        <p className="font-label text-[10px] text-[var(--color-paper-faint)] mb-2">
-          {t("reading.asked")}
-        </p>
-        <p
-          className="font-display italic text-[var(--color-paper-dim)]"
-          style={{ fontSize: "1.1rem", lineHeight: 1.5 }}
-        >
-          &ldquo;{question}&rdquo;
-        </p>
-      </div>
+      <section className="reading-result__spread-panel">
+        {/* Echoed question — centered above the spread like the app result screen */}
+        <div className="reading-result__question">
+          <p className="font-label text-[10px] text-[var(--color-paper-faint)] mb-3">
+            {t("reading.asked")}
+          </p>
+          <p className="font-display italic text-[var(--color-amber)]">
+            &ldquo;{question}&rdquo;
+          </p>
+        </div>
 
-      {/* Three cards */}
-      <div className="flex justify-center sm:justify-between items-start gap-3 sm:gap-5 mb-14 flex-wrap">
-        {spread.map((d, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: -40, rotate: -10 }}
-            animate={{ opacity: 1, y: 0, rotate: 0 }}
-            transition={{
-              delay: i * 0.25,
-              duration: 0.7,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-          >
-            <TarotCard
-              drawn={d}
-              flipped={flipped[i]}
-              size="md"
-              showPositionLabel
-            />
-          </motion.div>
-        ))}
-      </div>
+        {/* Three cards */}
+        <div className="reading-result__cards">
+          {spread.map((d, i) => (
+            <motion.div
+              key={i}
+              className={`reading-result__card reading-result__card--${i + 1}`}
+              initial={{ opacity: 0, y: -48, rotate: i === 0 ? -13 : i === 1 ? 2 : 13 }}
+              animate={{
+                opacity: 1,
+                y: i === 0 ? 12 : i === 1 ? -6 : 18,
+                rotate: i === 0 ? -5 : i === 1 ? 0.75 : 7,
+              }}
+              transition={{
+                delay: i * 0.25,
+                duration: 0.75,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              <TarotCard
+                drawn={d}
+                flipped={flipped[i]}
+                size="md"
+                showPositionLabel
+              />
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="reading-result__reader-rule" aria-hidden>
+          <span />
+          <strong>{t("reading.luna")}</strong>
+          <span />
+        </div>
+      </section>
 
       {/* Luna's interpretation — letter-style */}
       {(interpText || waiting) && (
@@ -740,7 +742,7 @@ function ReadingView({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
-          className="max-w-[58ch] mx-auto"
+          className="reading-result__letter"
         >
           <div className="flex items-center gap-4 mb-6">
             <div
@@ -829,26 +831,21 @@ function ReadingView({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}
-              className="mt-12 border-t border-[var(--color-line)] pt-8"
+              className="reading-result__actions"
             >
-              <div className="flex items-center gap-4 flex-wrap">
-                <Link href="/chat" className="btn-ink">
-                  {t("reading.followup.chat")}
-                </Link>
-                <button
-                  type="button"
-                  onClick={onShare}
-                  className="font-label text-[10px] text-[var(--color-amber)] hover:text-[var(--color-paper)] transition-colors"
-                >
-                  {t("share.button")} ↗
-                </button>
-                <Link
-                  href="/"
-                  className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors ml-auto"
-                >
-                  {t("reading.followup.end")}
-                </Link>
-              </div>
+              <Link href="/chat" className="btn-ink">
+                {t("reading.followup.chat")}
+              </Link>
+              <button
+                type="button"
+                onClick={onShare}
+                className="reading-result__icon-action"
+              >
+                {t("share.button")}
+              </button>
+              <Link href="/" className="reading-result__icon-action">
+                {t("reading.followup.end")}
+              </Link>
             </motion.div>
           )}
         </motion.div>

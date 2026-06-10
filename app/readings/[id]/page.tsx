@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { motion } from "motion/react";
@@ -55,12 +56,9 @@ export default function ReadingDetailPage() {
     };
   }, [authLoading, user, id, supabase]);
 
-  // Drop-cap split on the opening interpretation
-  const { leadChar, rest } = useMemo(() => {
-    if (!reading?.interpretation) return { leadChar: "", rest: "" };
-    const first = reading.interpretation[0] ?? "";
-    return { leadChar: first, rest: reading.interpretation.slice(1) };
-  }, [reading?.interpretation]);
+  const interpretation = reading?.interpretation ?? "";
+  const leadChar = interpretation[0] ?? "";
+  const rest = interpretation.slice(1);
 
   const canContinue =
     !!reading?.interpretation &&
@@ -107,7 +105,7 @@ export default function ReadingDetailPage() {
 
   return (
     <>
-      <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
+      <header className="app-shell-header w-full px-5 pt-5 pb-3 flex items-center justify-between">
         <Wordmark />
         <div className="flex items-center gap-3">
           <LocaleSwitcher />
@@ -115,90 +113,94 @@ export default function ReadingDetailPage() {
         </div>
       </header>
 
-      <main className="flex-1 px-5 pb-20 mx-auto w-full max-w-[720px]">
-        <div className="pt-6 flex items-center justify-between">
+      <main className="journal-workspace journal-workspace--detail">
+        <section className="reading-record-main">
           <Link
             href="/readings"
-            className="font-label text-[10px] text-[var(--color-paper-faint)] hover:text-[var(--color-paper)] transition-colors"
+            className="font-label text-[10px] text-[var(--color-amber)] hover:text-[var(--color-paper)] transition-colors"
           >
-            {t("readings.detail.back")}
+            ← {t("readings.detail.back")}
           </Link>
-          {reading && (
-            <button
-              type="button"
-              onClick={() => setShareOpen(true)}
-              className="font-label text-[10px] text-[var(--color-amber)] hover:text-[var(--color-paper)] transition-colors"
+
+          {notFound ? (
+            <div className="pt-12">
+              <p className="text-[var(--color-paper-dim)]">
+                404 — {t("readings.detail.back")}
+              </p>
+            </div>
+          ) : reading === null ? (
+            <DetailSkeleton />
+          ) : (
+            <motion.div
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="reading-detail-grid"
             >
-              {t("share.button")} ↗
-            </button>
-          )}
-        </div>
+              <div className="reading-record-meta font-label">
+                Three cards ·{" "}
+                {new Date(reading.created_at).toLocaleDateString(
+                  locale === "zh" ? "zh-CN" : "en-US",
+                )}
+              </div>
 
-        {notFound ? (
-          <div className="pt-12">
-            <p className="text-[var(--color-paper-dim)]">
-              404 — {t("readings.detail.back")}
-            </p>
-          </div>
-        ) : reading === null ? (
-          <DetailSkeleton />
-        ) : (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="pt-6"
-          >
-            {/* Echoed question */}
-            <div className="mb-8 max-w-[55ch]">
-              <p className="font-label text-[10px] text-[var(--color-paper-faint)] mb-2">
-                {t("reading.asked")}
-              </p>
-              <p
-                className="font-display italic text-[var(--color-paper-dim)]"
-                style={{ fontSize: "1.1rem", lineHeight: 1.5 }}
-              >
-                &ldquo;{reading.question}&rdquo;
-              </p>
-            </div>
-
-            {/* Cards (already flipped) */}
-            <div className="flex justify-center sm:justify-between items-start gap-3 sm:gap-5 mb-14 flex-wrap">
-              {reading.spread.map((d, i) => (
-                <TarotCard
-                  key={i}
-                  drawn={d}
-                  flipped
-                  size="md"
-                  showPositionLabel
-                />
-              ))}
-            </div>
-
-            {/* Opening reading */}
-            {reading.interpretation && (
-              <div className="max-w-[58ch] mx-auto">
-                <div className="flex items-center gap-4 mb-6">
-                  <div
-                    className="h-[1px] flex-1"
-                    style={{ background: "var(--color-line)" }}
-                    aria-hidden
-                  />
-                  <p
-                    className="font-display italic"
-                    style={{
-                      color: "var(--color-amber)",
-                      fontSize: "1rem",
-                    }}
-                  >
-                    {t("reading.luna")}
+              <section className="reading-detail-spread-panel">
+                <div className="reading-detail-question">
+                  <p className="font-label text-[10px] text-[var(--color-paper-faint)] mb-3">
+                    {t("reading.asked")}
                   </p>
-                  <div
-                    className="h-[1px] flex-1"
-                    style={{ background: "var(--color-line)" }}
-                    aria-hidden
-                  />
+                  <p className="font-display italic text-[var(--color-amber)]">
+                    &ldquo;{reading.question}&rdquo;
+                  </p>
                 </div>
+
+                <div className="reading-detail-cards">
+                  {reading.spread.map((d, i) => (
+                    <div
+                      key={i}
+                      className={`reading-detail-card reading-detail-card--${i + 1}`}
+                    >
+                      <TarotCard
+                        drawn={d}
+                        flipped
+                        size="md"
+                        showPositionLabel
+                        staticFace
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                <div className="reading-result__reader-rule" aria-hidden>
+                  <span />
+                  <strong>{t("reading.luna")}</strong>
+                  <span />
+                </div>
+              </section>
+
+              {reading.interpretation && (
+                <div className="reading-detail-letter">
+                  <div className="flex items-center gap-4 mb-6">
+                    <div
+                      className="h-[1px] flex-1"
+                      style={{ background: "var(--color-line)" }}
+                      aria-hidden
+                    />
+                    <p
+                      className="font-display italic"
+                      style={{
+                        color: "var(--color-amber)",
+                        fontSize: "1rem",
+                      }}
+                    >
+                      {t("reading.luna")}
+                    </p>
+                    <div
+                      className="h-[1px] flex-1"
+                      style={{ background: "var(--color-line)" }}
+                      aria-hidden
+                    />
+                  </div>
 
                 <div
                   className="letter-body text-[var(--color-paper)] whitespace-pre-line"
@@ -235,75 +237,80 @@ export default function ReadingDetailPage() {
                     journal's "opening reading" page closes before the
                     chat picks up. Avoids the old hairline-divider feel
                     where transcripts ran straight into the body. */}
-                {messages.length > 0 && (
-                  <div className="mt-16">
-                    <div className="flex items-center gap-4 mb-10">
-                      <div
-                        className="h-[1px] flex-1"
-                        style={{ background: "var(--color-line)" }}
-                        aria-hidden
-                      />
-                      <p
-                        className="font-label text-[10px] tracking-[0.2em] uppercase text-[var(--color-paper-faint)]"
-                      >
-                        {t("readings.detail.followup")}
-                      </p>
-                      <div
-                        className="h-[1px] flex-1"
-                        style={{ background: "var(--color-line)" }}
-                        aria-hidden
-                      />
-                    </div>
-                  <div className="space-y-8">
-                    {messages.map((m) => (
-                      <div key={m.id}>
-                        <p
-                          className="font-label text-[10px] mb-2"
-                          style={{
-                            color:
-                              m.role === "user"
-                                ? "var(--color-paper-faint)"
-                                : "var(--color-amber)",
-                          }}
-                        >
-                          {m.role === "user"
-                            ? t("reading.asked")
-                            : t("reading.luna")}
+                  {messages.length > 0 && (
+                    <div className="mt-16">
+                      <div className="flex items-center gap-4 mb-10">
+                        <div
+                          className="h-[1px] flex-1"
+                          style={{ background: "var(--color-line)" }}
+                          aria-hidden
+                        />
+                        <p className="font-label text-[10px] tracking-[0.2em] uppercase text-[var(--color-paper-faint)]">
+                          {t("readings.detail.followup")}
                         </p>
-                        {m.role === "user" ? (
-                          <p
-                            className="font-display italic text-[var(--color-paper-dim)] whitespace-pre-line"
-                            style={{ fontSize: "1.05rem", lineHeight: 1.55 }}
-                          >
-                            &ldquo;{m.content}&rdquo;
-                          </p>
-                        ) : (
-                          <div
-                            className="text-[var(--color-paper)] whitespace-pre-line"
-                            style={{
-                              fontSize:
-                                locale === "zh" ? "1.02rem" : "1.06rem",
-                              lineHeight: locale === "zh" ? 1.85 : 1.7,
-                              fontFamily:
-                                locale === "zh"
-                                  ? "var(--font-hand)"
-                                  : "var(--font-body)",
-                              fontStyle:
-                                locale === "zh" ? "normal" : "italic",
-                            }}
-                          >
-                            {m.content}
-                          </div>
-                        )}
+                        <div
+                          className="h-[1px] flex-1"
+                          style={{ background: "var(--color-line)" }}
+                          aria-hidden
+                        />
                       </div>
-                    ))}
-                  </div>
-                  </div>
-                )}
-              </div>
-            )}
-          </motion.div>
-        )}
+                      <div className="space-y-8">
+                        {messages.map((m) => (
+                          <div key={m.id}>
+                            <p
+                              className="font-label text-[10px] mb-2"
+                              style={{
+                                color:
+                                  m.role === "user"
+                                    ? "var(--color-paper-faint)"
+                                    : "var(--color-amber)",
+                              }}
+                            >
+                              {m.role === "user"
+                                ? t("reading.asked")
+                                : t("reading.luna")}
+                            </p>
+                            {m.role === "user" ? (
+                              <p
+                                className="font-display italic text-[var(--color-paper-dim)] whitespace-pre-line"
+                                style={{ fontSize: "1.05rem", lineHeight: 1.55 }}
+                              >
+                                &ldquo;{m.content}&rdquo;
+                              </p>
+                            ) : (
+                              <div
+                                className="text-[var(--color-paper)] whitespace-pre-line"
+                                style={{
+                                  fontSize:
+                                    locale === "zh" ? "1.02rem" : "1.06rem",
+                                  lineHeight: locale === "zh" ? 1.85 : 1.7,
+                                  fontFamily:
+                                    locale === "zh"
+                                      ? "var(--font-hand)"
+                                      : "var(--font-body)",
+                                  fontStyle:
+                                    locale === "zh" ? "normal" : "italic",
+                                }}
+                              >
+                                {m.content}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </motion.div>
+          )}
+        </section>
+
+        <ReadingDetailSide
+          reading={reading}
+          canShare={!!reading}
+          onShare={() => setShareOpen(true)}
+        />
       </main>
 
       {id && (
@@ -315,6 +322,60 @@ export default function ReadingDetailPage() {
         />
       )}
     </>
+  );
+}
+
+function ReadingDetailSide({
+  reading,
+  canShare,
+  onShare,
+}: {
+  reading: ReadingRow | null;
+  canShare: boolean;
+  onShare: () => void;
+}) {
+  return (
+    <aside className="reading-detail-side">
+      <section className="journal-luna-card">
+        <p className="font-display italic">Tonight&apos;s reader</p>
+        <div className="journal-luna-card__body">
+          <div className="journal-luna-card__lamp" aria-hidden />
+          <Image
+            src="/readers/luna.jpg"
+            alt="Luna"
+            width={180}
+            height={225}
+            className="journal-luna-card__portrait"
+          />
+        </div>
+        <h2 className="font-display italic">Luna</h2>
+        <Link href="/chat" className="btn-ink">
+          Stay with Luna
+        </Link>
+      </section>
+
+      <section className="journal-stat-card">
+        <p className="font-display italic">Daily reading</p>
+        <div><strong>3</strong><span>/ 10</span></div>
+        <p>readings used</p>
+        <em>Resets in 6 days</em>
+      </section>
+
+      <section className="reading-detail-actions">
+        <Link href="/chat" className="btn-ink">
+          Stay with Luna
+        </Link>
+        <button type="button" onClick={onShare} disabled={!canShare} className="btn-ghost">
+          Share
+        </button>
+      </section>
+
+      {reading ? (
+        <p className="reading-detail-side__quote">
+          “{reading.question}”
+        </p>
+      ) : null}
+    </aside>
   );
 }
 

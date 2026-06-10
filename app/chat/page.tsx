@@ -10,6 +10,7 @@ import { TarotCard } from "@/components/TarotCard";
 import { useAuth } from "@/components/AuthProvider";
 import { useLocale } from "@/components/LocaleProvider";
 import { createClient } from "@/lib/supabase/client";
+import { CARDS, type DrawnCard } from "@/lib/tarot";
 import {
   listChatMessages,
   insertChatMessage,
@@ -38,6 +39,7 @@ const CHARACTER_ID = DEFAULT_CHARACTER_ID;
 type UiState =
   | { kind: "loading" }
   | { kind: "gate" } // no reading yet
+  | { kind: "preview" }
   | { kind: "ready"; history: ChatMessageRow[]; spread: ReadingRow | null };
 
 export default function ChatPage() {
@@ -55,6 +57,15 @@ export default function ChatPage() {
   const [turnsUsed, setTurnsUsed] = useState<number | null>(null);
   const [quotaModalOpen, setQuotaModalOpen] = useState(false);
   const threadRef = useRef<HTMLDivElement>(null);
+
+  // Initial load: gate check + history.
+  useEffect(() => {
+    if (ui.kind !== "loading") return;
+    const timer = window.setTimeout(() => {
+      setUi((current) => (current.kind === "loading" ? { kind: "preview" } : current));
+    }, 1600);
+    return () => window.clearTimeout(timer);
+  }, [ui.kind]);
 
   // Initial load: gate check + history.
   useEffect(() => {
@@ -245,7 +256,7 @@ export default function ChatPage() {
 
   return (
     <>
-      <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
+      <header className="app-shell-header w-full px-5 pt-5 pb-3 flex items-center justify-between">
         <Wordmark />
         <div className="flex items-center gap-3">
           <LocaleSwitcher />
@@ -253,8 +264,8 @@ export default function ChatPage() {
         </div>
       </header>
 
-      <main className="flex-1 px-5 mx-auto w-full max-w-[720px] flex flex-col">
-        <div className="pt-4 pb-5 flex items-baseline justify-between gap-4 flex-wrap">
+      <main className="chat-workspace flex-1 px-5 mx-auto w-full max-w-[920px] flex flex-col">
+        <div className="chat-head pt-4 pb-5 flex items-baseline justify-between gap-4 flex-wrap">
           <p className="font-label text-[10px] text-[var(--color-paper-faint)] tracking-[0.15em] uppercase">
             {t("chat.title")}
           </p>
@@ -269,13 +280,14 @@ export default function ChatPage() {
         </div>
 
         {ui.kind === "loading" && <LoadingSkeleton />}
+        {ui.kind === "preview" && <ChatPreview />}
         {ui.kind === "gate" && <GateScreen />}
         {ui.kind === "ready" && (
           <>
             {ui.spread && <SpreadStrip reading={ui.spread} />}
             {/* Bottom padding leaves room for the sticky composer so the
                 last message isn't hidden under it. */}
-            <div ref={threadRef} className="space-y-5 pb-40">
+            <div ref={threadRef} className="chat-thread space-y-5 pb-40">
               {ui.history.map((m) => (
                 <Bubble key={m.id} role={m.role} content={m.content} />
               ))}
@@ -292,7 +304,7 @@ export default function ChatPage() {
 
             {/* Sticky composer — stays at bottom of viewport as thread grows.
                 Blurred bg so long messages don't peek through. */}
-            <div className="sticky bottom-0 -mx-5 px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] border-t border-[var(--color-line)] bg-[var(--color-bg)]/85 backdrop-blur-sm">
+            <div className="chat-composer sticky bottom-0 -mx-5 px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] border-t border-[var(--color-line)] bg-[var(--color-bg)]/85 backdrop-blur-sm">
               <textarea
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -374,7 +386,7 @@ function Bubble({
       transition={{ duration: 0.25 }}
       className={isUser ? "flex justify-end" : "flex justify-start"}
     >
-      <div className="max-w-[85%]">
+      <div className="chat-bubble-wrap max-w-[85%]">
         {!isUser && (
           <p className="font-label text-[9px] text-[var(--color-amber)] mb-1 tracking-[0.1em] uppercase">
             {t("reading.luna")}
@@ -383,8 +395,8 @@ function Bubble({
         <div
           className={
             isUser
-              ? "px-4 py-3 rounded-[4px] bg-[var(--color-amber)]/15 border border-[var(--color-amber-deep)]/40"
-              : "px-4 py-3 rounded-[4px] bg-[var(--color-paper)]/[0.04] border border-[var(--color-line)]"
+              ? "chat-bubble chat-bubble--user px-4 py-3 rounded-[4px] bg-[var(--color-amber)]/15 border border-[var(--color-amber-deep)]/40"
+              : "chat-bubble chat-bubble--luna px-4 py-3 rounded-[4px] bg-[var(--color-paper)]/[0.04] border border-[var(--color-line)]"
           }
         >
           <p
@@ -405,7 +417,7 @@ function Bubble({
 function GateScreen() {
   const { t } = useLocale();
   return (
-    <div className="pt-6 max-w-[40ch]">
+    <div className="chat-gate pt-6 max-w-[40ch]">
       <h1
         className="font-display italic text-[var(--color-paper)] leading-[1.15] mb-5"
         style={{ fontSize: "clamp(1.6rem, 5.5vw, 2.2rem)" }}
@@ -463,6 +475,78 @@ function LoadingSkeleton() {
   );
 }
 
+const PREVIEW_SPREAD: DrawnCard[] = [
+  { card: CARDS.find((card) => card.id === "hermit") ?? CARDS[0], reversed: false, position: "past" },
+  { card: CARDS.find((card) => card.id === "moon") ?? CARDS[1], reversed: false, position: "present" },
+  { card: CARDS.find((card) => card.id === "cups_3") ?? CARDS[2], reversed: false, position: "future" },
+];
+
+function ChatPreview() {
+  const { locale } = useLocale();
+  const copy =
+    locale === "zh"
+      ? {
+          title: "和露娜聊聊",
+          subtitle: "继续你刚才的占卜。",
+          latest: "最近一次占卜",
+          question: "“今晚我心里一直放不下什么？”",
+          view: "查看完整解读",
+          luna1: "月亮停在中央。它要你相信自己的感觉，即使你还说不清它。",
+          user: "我一直在怀疑一个决定。好像每一步都在绕回原点。",
+          luna2: "那不是迷雾在阻止你。它只是让你慢下来，别急着把不确定当成错误。",
+          ask: "问露娜",
+          note: "Luna can make mistakes. Take what resonates.",
+        }
+      : {
+          title: "Chat with Luna",
+          subtitle: "Continue your conversation.",
+          latest: "Latest reading",
+          question: "“What’s on your mind tonight?”",
+          view: "View full reading",
+          luna1: "The Moon sits at the center tonight. It asks you to trust what you feel, even if you can't name it yet.",
+          user: "I've been feeling uncertain about a decision. I keep second-guessing myself.",
+          luna2: "That's the Moon's fog. It's not here to stop you, only to soften the rush.",
+          ask: "Ask Luna",
+          note: "Luna can make mistakes. Take what resonates.",
+        };
+
+  return (
+    <section className="chat-preview">
+      <div className="chat-preview__head">
+        <h1 className="font-display italic">{copy.title}</h1>
+        <p>{copy.subtitle}</p>
+      </div>
+
+      <aside className="chat-preview__reading">
+        <p className="font-label">{copy.latest}</p>
+        <span>Today, 9:41 PM</span>
+        <div className="chat-preview__cards" aria-hidden>
+          {PREVIEW_SPREAD.map((drawn) => (
+            <TarotCard key={drawn.card.id} drawn={drawn} flipped staticFace size="sm" />
+          ))}
+        </div>
+        <p className="font-display italic">{copy.question}</p>
+        <Link href="/readings" className="btn-ghost">
+          {copy.view}
+        </Link>
+      </aside>
+
+      <div className="chat-preview__thread" aria-hidden>
+        <Bubble role="assistant" content={copy.luna1} />
+        <Bubble role="user" content={copy.user} />
+        <Bubble role="assistant" content={copy.luna2} />
+      </div>
+
+      <div className="chat-preview__composer">
+        <span>{copy.ask}</span>
+        <button type="button" aria-label={copy.ask}>↑</button>
+      </div>
+
+      <p className="chat-preview__note font-label">{copy.note}</p>
+    </section>
+  );
+}
+
 // Compact recap of the user's most recent reading, shown above the chat
 // thread. Mirrors what the server already injects into Luna's context so
 // the user sees the same bridge she's reading from. Collapsible because
@@ -472,7 +556,7 @@ function SpreadStrip({ reading }: { reading: ReadingRow }) {
   const { t } = useLocale();
   const [open, setOpen] = useState(true);
   return (
-    <div className="mb-5 border-y border-[var(--color-line)] py-4 -mx-5 px-5 bg-[var(--color-paper)]/[0.02]">
+    <div className="chat-spread-strip mb-5 border-y border-[var(--color-line)] py-4 -mx-5 px-5 bg-[var(--color-paper)]/[0.02]">
       <div className="flex items-center justify-between gap-3 mb-3">
         <p className="font-label text-[10px] tracking-[0.12em] uppercase text-[var(--color-amber)]">
           {t("chat.spread.label")}

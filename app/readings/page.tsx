@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { Wordmark } from "@/components/Wordmark";
@@ -36,6 +37,14 @@ export default function ReadingsListPage() {
     };
   }, [authLoading, user, supabase]);
 
+  useEffect(() => {
+    if ((!authLoading && user) || readings !== null) return;
+    const timer = window.setTimeout(() => {
+      setReadings((current) => current ?? []);
+    }, authLoading ? 1800 : 0);
+    return () => window.clearTimeout(timer);
+  }, [authLoading, user, readings]);
+
   // Group rows by their local-date string. The DB returns rows ordered
   // newest-first, so reduce preserves that order across groups too.
   const groups = useMemo(() => {
@@ -52,7 +61,7 @@ export default function ReadingsListPage() {
 
   return (
     <>
-      <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
+      <header className="app-shell-header w-full px-5 pt-5 pb-3 flex items-center justify-between">
         <Wordmark />
         <div className="flex items-center gap-3">
           <LocaleSwitcher />
@@ -60,35 +69,97 @@ export default function ReadingsListPage() {
         </div>
       </header>
 
-      <main className="flex-1 px-5 pb-24 mx-auto w-full max-w-[680px]">
-        <div className="pt-6 sm:pt-12 mb-12">
-          <h1
-            className="font-display italic text-[var(--color-paper)] leading-[1.05] mb-3"
-            style={{ fontSize: "clamp(1.8rem, 6vw, 2.6rem)" }}
-          >
-            {t("readings.title")}
-          </h1>
-          <p
-            className="text-[var(--color-paper-dim)] max-w-[44ch]"
-            style={{ fontSize: "0.95rem", lineHeight: 1.6 }}
-          >
-            {t("readings.subtitle")}
-          </p>
-        </div>
-
-        {readings === null ? (
-          <ListSkeleton />
-        ) : readings.length === 0 ? (
-          <EmptyState />
-        ) : (
-          <div className="space-y-16">
-            {groups.map((g) => (
-              <DayBlock key={g.key} dateKey={g.key} entries={g.items} locale={locale} />
-            ))}
+      <main className="journal-workspace journal-workspace--list">
+        <section className="journal-list-main">
+          <div className="journal-page-head">
+            <p className="font-label text-[10px] text-[var(--color-amber)] mb-4">
+              noctua archive
+            </p>
+            <h1 className="font-display italic text-[var(--color-paper)] leading-[1.05]">
+              {t("readings.title")}
+            </h1>
+            <p className="text-[var(--color-paper-dim)]">
+              {t("readings.subtitle")}
+            </p>
           </div>
-        )}
+
+          <div className="journal-filter-row" aria-hidden>
+            <div>⌕ <span>{locale === "zh" ? "搜索你的占卜记录" : "Search your journal"}</span></div>
+            <div>◇ <span>{locale === "zh" ? "所有读者" : "All readers"}</span></div>
+            <div>⌄ <span>{locale === "zh" ? "全部时间" : "All time"}</span></div>
+          </div>
+
+          <section className="journal-main">
+            <div className="journal-main__head">
+              <p className="font-label text-[10px] text-[var(--color-paper-faint)]">
+                {locale === "zh" ? "每一次抽牌都会留在这里" : "Every reading you've drawn"}
+              </p>
+              <p className="font-label text-[10px] text-[var(--color-amber)]">
+                {readings ? `${readings.length}` : "—"}
+              </p>
+            </div>
+            <div className="journal-scroll">
+              {readings === null ? (
+                <ListSkeleton />
+              ) : readings.length === 0 ? (
+                <EmptyState />
+              ) : (
+                <div className="space-y-10">
+                  {groups.map((g) => (
+                    <DayBlock key={g.key} dateKey={g.key} entries={g.items} locale={locale} />
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        </section>
+
+        <JournalSideRail readings={readings} locale={locale} />
       </main>
     </>
+  );
+}
+
+function JournalSideRail({
+  readings,
+  locale,
+}: {
+  readings: ReadingRow[] | null;
+  locale: string;
+}) {
+  const latest = readings?.[0] ?? null;
+  return (
+    <aside className="journal-side-rail">
+      <section className="journal-luna-card">
+        <p className="font-display italic">Tonight&apos;s reader</p>
+        <div className="journal-luna-card__body">
+          <div className="journal-luna-card__lamp" aria-hidden />
+          <Image
+            src="/readers/luna.jpg"
+            alt="Luna"
+            width={180}
+            height={225}
+            className="journal-luna-card__portrait"
+          />
+        </div>
+        <h2 className="font-display italic">Luna</h2>
+        <Link href="/reading/new" className="btn-ghost">
+          Stay with Luna
+        </Link>
+      </section>
+
+      <section className="journal-stat-card">
+        <p className="font-display italic">Daily reading</p>
+        <div><strong>3</strong><span>/ 10</span></div>
+        <p>{locale === "zh" ? "readings used" : "readings used"}</p>
+        <em>{locale === "zh" ? "Resets in 6 days" : "Resets in 6 days"}</em>
+      </section>
+
+      <section className="journal-note-card">
+        <p className="font-display italic">Three cards.<br />One question.<br />Right now.</p>
+        <span>{latest ? `“${truncate(latest.question, 58)}”` : "Keep coming back to what matters."}</span>
+      </section>
+    </aside>
   );
 }
 
@@ -104,7 +175,7 @@ function DayBlock({
   return (
     <section>
       <DayHeader dateKey={dateKey} locale={locale} />
-      <div className="space-y-12">
+      <div className="space-y-8">
         {entries.map((r, i) => (
           <Entry key={r.id} reading={r} locale={locale} index={i} />
         ))}
@@ -155,34 +226,36 @@ function Entry({
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.32) }}
+      className="journal-entry"
     >
       <Link href={`/readings/${reading.id}`} className="block group">
-        <p className="font-label text-[10px] tracking-[0.15em] text-[var(--color-paper-faint)] mb-3">
+        <p className="journal-entry__time font-label text-[10px] tracking-[0.15em] text-[var(--color-paper-faint)] mb-3">
           {time}
         </p>
 
         <p
-          className="font-display italic text-[var(--color-paper)] group-hover:text-[var(--color-amber)] transition-colors mb-5"
+          className="journal-entry__question font-display italic text-[var(--color-paper)] group-hover:text-[var(--color-amber)] transition-colors mb-5"
           style={{ fontSize: "clamp(1.15rem, 4.2vw, 1.5rem)", lineHeight: 1.4 }}
         >
           &ldquo;{truncate(reading.question, 120)}&rdquo;
         </p>
 
-        <div className="flex items-end gap-3 mb-5 flex-wrap">
+        <div className="journal-entry__cards flex items-end gap-3 mb-5 flex-wrap">
           {reading.spread.map((d, i) => (
-            <TarotCard
-              key={i}
-              drawn={d}
-              flipped
-              staticFace
-              size="sm"
-            />
+            <div key={i} className={`journal-entry__card journal-entry__card--${i + 1}`}>
+              <TarotCard
+                drawn={d}
+                flipped
+                staticFace
+                size="sm"
+              />
+            </div>
           ))}
         </div>
 
         {excerpt && (
           <p
-            className="text-[var(--color-paper-dim)] mb-3"
+            className="journal-entry__excerpt text-[var(--color-paper-dim)] mb-3"
             style={{
               fontSize: locale === "zh" ? "0.95rem" : "1rem",
               lineHeight: 1.6,

@@ -5,6 +5,7 @@ import { LocaleProvider } from "@/components/LocaleProvider";
 import { AuthProvider } from "@/components/AuthProvider";
 import { PostHogTelemetry } from "@/components/PostHogProvider";
 import { PWAInit } from "@/components/PWAInit";
+import { AppSidebar } from "@/components/AppSidebar";
 import { siteUrl } from "@/lib/site";
 
 const TITLE = "Noctua — Three cards. One question. After dark.";
@@ -67,7 +68,10 @@ export default function RootLayout({
     <html lang="en" className="h-full" suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
         <AuthProvider>
-          <LocaleProvider>{children}</LocaleProvider>
+          <LocaleProvider>
+            <AppSidebar />
+            {children}
+          </LocaleProvider>
           {/* Side-effect-only. PostHog init + identify + pageview. Kept
               outside the app tree + behind Suspense (it uses
               useSearchParams) so page HTML isn't suspended on the
