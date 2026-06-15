@@ -20,6 +20,16 @@ import {
 import { hasChatQuota, isOwnerEmail } from "@/lib/db/quota";
 import { isProUser } from "@/lib/db/subscriptions";
 
+
+export namespace AuthApi {
+  /** 登录接口参数 */
+  export interface LoginParams {
+    password?: string;
+    username?: string;
+  }
+}
+
+
 const MAX_USER_MESSAGE_CHARS = 2000;
 // Cap is generous on purpose. Luna's chat system prompt already tells
 // her to keep replies short (30-80 Chinese chars typical), so most
